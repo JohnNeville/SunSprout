@@ -24344,7 +24344,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "bf276da2-a934-469c-a14b-6d2edeb698fa")
-		(property "Sheetname" "TPS631000 Power Regulation"
+		(property "Sheetname" "TPS Power Regulation"
 			(at 220.98 253.2884 0)
 			(show_name no)
 			(do_not_autoplace no)
