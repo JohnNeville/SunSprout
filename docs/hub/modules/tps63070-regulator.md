@@ -7,7 +7,7 @@
 | Package | VQFN-HR, 15 pin, 2.5 × 3 mm |
 | Schematic sheet | `sheets/TPS631000_PowerRegulation_v2.kicad_sch` |
 
-The board layout still carries the earlier regulator. Boards up to now are fitted with a TPS631000.
+Boards built before this change are fitted with a TPS631000.
 
 ## Function
 
@@ -102,8 +102,8 @@ output is in regulation.
 
 ## Enable and power-save pins
 
-`EN` and `PS/SYNC` connect to the SYS rail through `R12`, 100 kΩ. The datasheet asks for a series
-resistor when `PS/SYNC` is tied to the input.
+`EN` and `PS/SYNC` connect to the SYS rail through `R12`, 10 kΩ. The datasheet layout section requires this series resistor when a digital
+input is tied to the input supply.
 
 - A high `EN` starts the regulator as soon as it has an input voltage. A GPIO cannot control this
   pin, because the regulator makes the rail that powers the MCU.
