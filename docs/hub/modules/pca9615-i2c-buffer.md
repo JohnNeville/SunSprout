@@ -50,8 +50,19 @@ add parts and cost with no benefit, so the buffer takes its power from the exist
 
 ## Power
 
-Both supply pins, `VDD(A)` and `VDD(B)`, connect to the 3V3_USER rail. The `EN` pin also
-connects to that rail, so the buffer is enabled whenever the rail is on.
+Both supply pins, `VDD(A)` and `VDD(B)`, connect to the 3V3_USER rail. The `EN` pin connects
+to that rail through the jumper `JUMP_BUF_EN1`, so the buffer is enabled whenever the rail is on.
+
+### Disabling the buffer
+
+| `JUMP_BUF_EN1` | `EN` pin | Use |
+|---|---|---|
+| 1-2 bridged (as built) | 3V3_USER | Normal. At least one satellite or adapter is connected. |
+| 1-2 cut, 2-3 bridged | Ground | No cable is connected. The buffer stays off the user I2C bus. |
+
+With no cable connected, the differential lines float. The datasheet needs a defined idle level on
+them. A bench test with no satellite showed no bus lock-up, so the jumper is a precaution. Cut
+1-2 before you bridge 2-3, or the jumper shorts 3V3_USER to ground.
 
 The load switch controls the rail. See [tps22918-load-switch.md](tps22918-load-switch.md).
 

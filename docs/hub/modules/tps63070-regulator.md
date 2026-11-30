@@ -5,7 +5,7 @@
 | Reference | `U4` |
 | Part | Texas Instruments TPS63070RNMR |
 | Package | VQFN-HR, 15 pin, 2.5 × 3 mm |
-| Schematic sheet | `sheets/TPS631000_PowerRegulation_v2.kicad_sch` |
+| Schematic sheet | `sheets/TPS63070_PowerRegulation_v2.kicad_sch` |
 
 Boards built before this change are fitted with a TPS631000.
 

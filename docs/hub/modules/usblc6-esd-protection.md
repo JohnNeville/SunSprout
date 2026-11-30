@@ -104,4 +104,4 @@ firmware flashing.
 
 With the pads empty the charger gets no BC1.2 signalling from the host. Fit a resistor on each
 pad to bring it back. See the [charger notes](bq25798-charger.md#usb-data-line-isolation) for the
-effect on the input current limit and for `JUMP_CHGR_GND2`.
+effect on the input current limit.

@@ -314,18 +314,13 @@ USB port.
 
 The charger therefore sees no BC1.2 signalling from the host, and its D+/D- detection cannot
 identify the adapter. The input current limit does not rely on it: the hardware clamp set by
-`R302`/`R303` on `ILIM_HIZ` still caps the input at roughly 2 A. The datasheet does not say whether
-unused D+/D- pins should float or be grounded. They are analog I/O pins, so a floating input can
-read as anything. Ground them with `JUMP_CHGR_GND2` if you want a defined state.
-
-`JUMP_CHGR_GND2` is a 3-pad solder jumper, open by default. It ties both charger data pins to
-ground. Only close it while `R9` and `R11` are unpopulated. If either one is fitted, closing the
-jumper shorts that USB data line to ground.
+`R302`/`R303` on `ILIM_HIZ` still caps the input at roughly 2 A. The charger data pins
+are left floating, and bench boards work this way.
 
 The first prototype (commit `1645733`) fitted 0 Ω links in these positions. They caused USB enumeration failures (`error -71` disconnect loops) when flashing over the native USB port, and removing them fixed it. Testing 10 kΩ in these positions is tracked in `hardware/hub/TODO.md`.
 
 To restore charger detection, fit a resistor on each pad. Use 10 kΩ if you want the charger
-isolated from the signal path, and leave `JUMP_CHGR_GND2` open.
+isolated from the signal path.
 
 ## Charge enable
 

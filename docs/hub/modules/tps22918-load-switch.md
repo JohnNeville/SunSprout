@@ -5,7 +5,7 @@
 | Reference | `U5` |
 | Part | Texas Instruments TPS22918DBVR |
 | Package | SOT-23, 6 pin |
-| Schematic sheet | `sheets/TPS631000_PowerRegulation_v2.kicad_sch` |
+| Schematic sheet | `sheets/TPS63070_PowerRegulation_v2.kicad_sch` |
 
 ## Function
 

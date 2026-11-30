@@ -37,7 +37,10 @@ antenna cannot meet that need.
 
 | Reference | Value | Function |
 |---|---|---|
-| `C1` | 1 µF | Decoupling on the 3.3 V supply pin. |
+| `C1` | 100 nF | High-frequency decoupling, nearest the 3.3 V supply pin. |
+| `C26` | 22 µF | Bulk capacitance on the 3.3 V supply pin. |
+
+These two values follow the peripheral schematic in the module datasheet.
 
 The module runs from the always-on 3V3_SYS rail. It therefore stays on while the board charges.
 

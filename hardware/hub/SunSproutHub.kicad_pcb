@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(rev "Rev 1.1")
+		(rev "Rev 2.0")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -177,7 +177,7 @@
 			(outputdirectory "")
 		)
 	)
-	(property "REV_NUM" "1.1")
+	(property "REV_NUM" "2.0")
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "02ab620d-b3bc-40ff-a18b-cccfc0e3a9e5")
@@ -1943,7 +1943,7 @@
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/6ab89642-2f26-4d38-a224-afc9203e4267")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3701,7 +3701,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/12ae99ef-0b6b-4860-8cad-4cfa48f25f60")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8908,7 +8908,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/676f44c6-0374-4971-954a-a789ff454455")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10189,7 +10189,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/44a6526a-83eb-4f03-aa3f-7046e5f0d8f5")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13938,7 +13938,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/af5af209-93e4-4139-97dd-33673843fde9")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15059,7 +15059,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/0e25cf65-8616-40e0-a09e-ee31016c6e18")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15579,7 +15579,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/13e6cc2b-ba5a-471c-a649-1b847c63536f")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -16214,7 +16214,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/c6c3766c-a9b0-45c2-856f-7f5298eecec7")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -17494,7 +17494,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/fb862e16-e48b-4a07-b928-2ecbf3ceb944")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -18003,7 +18003,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/cff50284-210d-44db-95d9-d3f2285ea76a")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -18914,7 +18914,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/7b79db6d-2aa9-40bf-a948-5491c9a326e4")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -21407,7 +21407,7 @@
 		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/db796337-7806-4bcc-a995-4e1906b5b804")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -22671,7 +22671,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/730ba12c-fb30-449c-853c-1950e1a2c39f")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(solder_mask_margin 0.038)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -26579,7 +26579,7 @@
 		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/0b5e6f71-f4e1-4f75-9ce7-8c458a13f628")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -27907,7 +27907,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/a69e7f77-22e6-4089-96c6-e1bc234ec392")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -30784,7 +30784,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/17c88e59-4229-4e48-959f-b1d131290149")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -41548,7 +41548,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/e48492a2-2cb1-4c4c-92ed-d80391cf3801")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -43193,7 +43193,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/8562d10c-0cc1-49bf-a17d-e82a3e77887d")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -45453,7 +45453,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/abc393b8-362f-4fb4-a02e-3c712ae6775d")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46431,7 +46431,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/53dec480-9dd9-4947-a842-34b86d470702")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -46537,7 +46537,7 @@
 		(property ki_fp_filters "Pin* Test*")
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/a7d3cc46-9fa8-4fa8-a990-ccefa2709a6e")
 		(sheetname "/TPS Power Regulation/")
-		(sheetfile "sheets/TPS631000_PowerRegulation_v2.kicad_sch")
+		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
 		(units
 			(unit
 				(name "A")

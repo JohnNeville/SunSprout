@@ -110,17 +110,6 @@ The charger therefore gets no BC1.2 detection from the host. Its input current l
 depend on that: the hardware clamp on `ILIM_HIZ` still caps the input at roughly 2 A. To bring
 detection back, hand-solder a 10 kΩ 0603 resistor onto each pad.
 
-`JUMP_CHGR_GND2` is a three-way solder jumper that grounds the charger-side pins: bridge the
-centre pad to one outer pad to ground D+, to the other to ground D-. The datasheet does not say
-whether unused D+/D- pins should float or be grounded. They are analog I/O pins, so grounding
-them gives a defined state, but it is optional.
-
-:::warning Leave R9 and R11 empty before you ground
-Bridging `JUMP_CHGR_GND2` while a resistor is fitted on `R9` or `R11` shorts that live USB data
-line to ground and kills the port. Close the jumper only while both positions are empty. Nothing
-on the board prevents this, so neither DRC nor the ratsnest will flag the mistake.
-:::
-
 ## Thermistors are required, not optional, for full charger/fuel-gauge behavior
 
 The charger and the fuel gauge each have their own thermistor input (`J302` and `J401`), and
