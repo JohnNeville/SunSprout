@@ -53,9 +53,8 @@ negligible error. A resistor of 100 kΩ here would add a gain error of several p
 Layout rules that apply:
 
 - Place `R404` close to the battery connector, in the direct battery return path.
-- Take the `SRP` and `SRN` taps from the two pads of `R404` itself, from the side of each pad away
-  from where the load current leaves. This is the Kelvin connection. Keep the tap copper separate
-  from the high-current return path.
+- Take the `SRP` and `SRN` taps from the inner edge of each `R404` pad, one mirroring the other.
+  This is the Kelvin connection. Keep the tap copper separate from the high-current return path.
 - Place `R402` and `R403` symmetrically about `R404`, with traces of equal length and width.
 - Place `C403` as close as possible to the `SRP` and `SRN` pins, on the gauge side of the resistors.
 

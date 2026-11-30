@@ -4269,7 +4269,7 @@
 				)
 			)
 		)
-		(property "Placement" "TI BQ34Z100 SS10.2.1-10.2.3 / Fig 10-2: place close to the battery connector J4, in the direct battery-return path. U3 SRP/SRN must Kelvin-sense at this resistor's own two pads through the 100 ohm filter resistors R403 (BATT_RTN pad) and R402 (GND pad); take the taps from the side of each pad opposite the load-current exit and keep them off the high-current return copper."
+		(property "Placement" "TI BQ34Z100 SS10.2.1-10.2.3 / Fig 10-2: place close to the battery connector J4, in the direct battery-return path. U3 SRP/SRN must Kelvin-sense at this resistor's own two pads through the 100 ohm filter resistors R403 (BATT_RTN pad) and R402 (GND pad); take the taps from the inner edge of each pad, one mirroring the other, and keep them off the high-current return copper."
 			(at 344.17 228.6 0)
 			(hide yes)
 			(show_name no)
