@@ -124,6 +124,7 @@ is below 3 V it needs 3.0 V at the input to start.
 - Run a wide copper area from the charger's SYS capacitors to the `VIN` pins.
 - Keep the `L1` and `L2` traces short and wide.
 - Connect `PGND` and `GND` at the ground plane under the part.
-- The footprint follows TI drawing RNM0015A. It uses the drawn opening sizes as copper pads with a
-  normal mask expansion, where TI shows mask-defined pads for pins 7 to 13.
+- The footprint and symbol are SnapMagic's `TPS63070RNMR`. The footprint follows TI drawing
+  RNM0015A, with mask-defined pads for pins 7 to 13. Pins 7 and 8 share the pad `7_8`, and pins
+  12 and 13 share the pad `12_13`.
 - Check the part's rotation in the assembly preview before an order.
