@@ -42,7 +42,7 @@ battery pack itself.
 
 ## J7 / J8 — expansion headers (optional)
 
-- **Connectors:** 2.54mm pin headers (1x08 and 1x10), both marked DNP — the board ships without
+- **Connectors:** 2.54mm pin headers (two 1x09), both marked DNP — the board ships without
   them.
 - **Required part:** standard 2.54mm pin header strip, hand-soldered, only if you want the free
   GPIOs or the debug UART broken out. See [docs/modules/esp32-c5-mcu.md](modules/esp32-c5-mcu.md)

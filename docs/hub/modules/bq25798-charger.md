@@ -67,9 +67,10 @@ to the bill of materials.
 
 ### Why the design added a ship FET
 
-An earlier revision had no ship FET. It fitted `C319`, a 1 nF capacitor, from `SDRV` to ground.
-That is the no-ship-FET variant in the datasheet. Ship mode, shutdown mode and the system power
-reset were all unavailable in that revision. The design deleted `C319` and fitted `Q3`. See
+An earlier revision had no ship FET. It fitted a 1 nF capacitor from `SDRV` to ground. That is
+the no-ship-FET variant in the datasheet. Ship mode, shutdown mode and the system power reset were
+all unavailable in that revision. The design removed that capacitor and fitted `Q3`. The reference
+`C319` now belongs to a `BAT` capacitor. See
 [Ship mode, shutdown mode and the system power reset](#ship-mode-shutdown-mode-and-the-system-power-reset).
 
 ## Configuration resistors
@@ -190,7 +191,7 @@ of the datasheet. Each capacitor carries its own placement note in the schematic
 | `SYS` | `C313` | 100 nF | Highest placement priority. `C308` pairs in parallel with it. |
 | `VBUS` | `C301`, `C302` | 10 µF each | Bulk capacitors. The datasheet allows them further from the pin. |
 | `VBUS` | `C303` | 100 nF | Must sit close to the pin. |
-| `BAT` | `C314`, `C315` | 10 µF each | Both sit close to the `BAT` and ground pins. |
+| `BAT` | `C314`, `C315`, `C319` | 10 µF each | `C314` and `C315` sit close to the `BAT` and ground pins. The datasheet asks for two, so `C319` is extra and harmless. |
 | `REGN` | `C316` | 4.7 µF | Decouples the internal LDO. `REGN` drives the gate drivers and biases the `ILIM_HIZ`, `TS` and `STAT` pins. |
 | `BTST1` | `C317` | 47 nF | Bootstrap capacitor for the buck-side high-side FET driver. |
 | `BTST2` | `C318` | 47 nF | Bootstrap capacitor for the boost-side high-side FET driver. |
@@ -239,6 +240,13 @@ writes these values while an adapter supplies the board, the charger ignores the
 Three events end ship mode: firmware writes `SDRV_CTRL[1:0]` back to `00`, the user plugs in an
 adapter, or the `QON` pin goes low for the exit time. The charger then turns `Q3` on and resets
 `SDRV_CTRL[1:0]` to `00`.
+
+### Shutdown or ship mode
+
+Shutdown stops the I2C interface, and only an adapter wakes the charger from it. Ship mode keeps
+the interface alive and also wakes on the `QON` button, `SW3`. Shutdown draws less current, but it
+gives up the button wake. Choose shutdown only when an adapter will be available to wake the board.
+The firmware offers both and changes neither by default.
 
 ### The system power reset
 

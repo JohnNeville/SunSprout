@@ -94,7 +94,7 @@ this bus means their registers remain reachable while the main processor is off.
 
 ## Free pins
 
-GPIO1, GPIO5, GPIO7, GPIO24, GPIO25, GPIO26, GPIO27 and GPIO28 have no board function. They go
+GPIO0, GPIO1, GPIO5, GPIO7, GPIO24, GPIO25, GPIO26 and GPIO27 have no board function. They go
 to the two expansion headers, `J7` and `J8`. The debug UART pins also go to `J8`.
 
 Both headers are DNP. The board ships without them. Solder a header to use these pins.
@@ -104,8 +104,8 @@ Both headers are DNP. The board ships without them. Solder a header to use these
 Some free pins are strapping pins. The MCU samples them at reset to select a boot mode. Check
 what each strap does before you load it at reset time.
 
-GPIO28 has a 10 kΩ pull-up, `R2`, to the 3.3 V rail. This reinforces the default state of that
-strap.
+GPIO28 is not a free pin. It drives the boot button `SW2`. Its 10 kΩ pull-up, `R2`, to the 3.3 V
+rail reinforces the default state of that strap.
 
 The expansion headers expose several strapping pins. This follows the precedent of the module
 manufacturer's own development board, which does the same.
@@ -114,16 +114,3 @@ manufacturer's own development board, which does the same.
 
 GPIO15 is the chip-select line of the in-package PSRAM on this module variant. It is not
 available for any other use. The pin is left unconnected on this board.
-
-## Antenna tuning placeholder — C3
-
-| Item | Value |
-|---|---|
-| Reference | `C3` |
-| Footprint | 0603 |
-| Status | **DNP. The board ships without this capacitor.** |
-
-`C3` is a placeholder on GPIO28. It has no value. The board ships without it.
-
-The footprint stays available for tuning after the first build. Do not fit a part here without a
-measurement that shows the need.

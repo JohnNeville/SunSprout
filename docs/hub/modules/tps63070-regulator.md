@@ -26,9 +26,10 @@ requirement of the LiFePO4 cell, and not a preference.
 ## Why this part: the input rating
 
 The charger's Minimum System Voltage register accepts values up to 16 V. A wrong setting
-therefore puts that voltage on the SYS rail. The earlier TPS631000 is rated for 6 V at most.
-Firmware once allowed the full register range, and one prototype was destroyed during solar
-testing in a way that matches this fault. The cause was not proven.
+therefore puts that voltage on the SYS rail. The earlier TPS631000 is rated for 6 V at most, and
+firmware once allowed the full register range. The TPS63070 adds margin against such a fault.
+
+One prototype was destroyed during solar testing. The cause of that failure is unknown.
 
 The TPS63070 operates from 2 V to 16 V and survives 20 V. It needs no protection part in front
 of it. The firmware limit on the setting stays, because 16 V is also the top of the operating

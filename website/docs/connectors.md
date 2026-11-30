@@ -31,6 +31,14 @@ not intermate.
 To see where each connector sits on the board, open the [interactive BOM](pathname:///ibom/).
 Names in parentheses are printed on the board.
 
+## Solar panel voltage and handling
+
+- Keep the panel's open-circuit voltage in the coldest weather it will see at 24 V or below. That
+  is the charger's recommended maximum. Its overvoltage protection trips at about 26 V, and the
+  parts on this input are rated 30 V. Open-circuit voltage rises as the panel gets colder.
+- A panel in daylight is live. Cover it before you connect or disconnect it, or tighten the screw
+  terminals. Connecting a live source can ring above the input rating.
+
 ## Pinouts
 
 Pin 1 is the pin marked on the board's silkscreen. Check it against the silkscreen before

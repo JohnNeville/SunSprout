@@ -136,7 +136,7 @@ in parallel as devices are chained. A long chain therefore lowers the total pull
 
 ## ESD protection
 
-`U202` protects the four differential lines. See
+`D201` protects the four differential lines. See
 [usblc6-esd-protection.md](usblc6-esd-protection.md).
 
 The two 8P8C jacks are the only connectors on this board that are designed to carry a cable to
