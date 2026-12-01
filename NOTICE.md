@@ -23,13 +23,18 @@ License: **CC BY-SA 4.0 with the Design Exception 1.0**, © SnapMagic and the re
 original authors.
 Used for: the footprints and 3D models of most of the board's ICs, MOSFETs and the 8P8C jacks
 (the parts whose footprint library is `Snapeda` in the PCB), and as the basis for
-`project:USB-C_TYPE-C-31-M-12`.
+`project:USB-C_TYPE-C-31-M-12` and `project:TPS63070RNMR_VQFN-HR-15_2.5x3mm_PadMask`.
 
-That last one is a modified derivative of SnapMagic's `SAMESKY_UJ20-C-H-G-SMT-2A-P16-TR`,
+The USB-C one is a modified derivative of SnapMagic's `SAMESKY_UJ20-C-H-G-SMT-2A-P16-TR`,
 retargeted to the HRO `TYPE-C-31-M-12` connector this board actually uses. The twelve signal
 pads were moved 0.15 mm toward the locating holes so they start exactly 0.50 mm from the hole
 centres per HRO's drawing, and lengthened 0.10 mm for extra fillet. Slot and hole geometry are
 unchanged. Being a derivative of CC BY-SA content, that footprint file remains CC BY-SA 4.0.
+
+`project:TPS63070RNMR_VQFN-HR-15_2.5x3mm_PadMask` is a modified derivative of SnapMagic's `VREG_TPS63070RNMR`. Eleven of its
+mask openings are now pad mask margins instead of drawn polygons, so that design rule checks
+can see them; the two U-shaped openings on the merged corner pads stay as polygons, and the
+pin 1 marker moved 0.1 mm. Pads and paste are unchanged. It is also CC BY-SA 4.0.
 
 The [Design Exception
 1.0](https://support.snapmagic.com/en/articles/2957815-what-is-the-design-exception-1-0)
