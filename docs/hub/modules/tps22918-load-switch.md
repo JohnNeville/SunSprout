@@ -13,6 +13,31 @@ The load switch makes the 3V3_USER rail from the 3V3_SYS rail. Firmware controls
 rail supplies the differential I2C buffer, the `J203` port and the ESD protection part on that
 side.
 
+## Why this part, and not the TPS22917
+
+The TPS22917 is a similar switch from the same maker, with a much lower quiescent current. This
+comparison was made after the part was chosen. It supports keeping the TPS22918. The figures are
+datasheet values at 3.3 V to 3.6 V in.
+
+| Property | TPS22918 (fitted) | TPS22917 |
+|---|---|---|
+| Quiescent current, switch on, typical | 8.3 µA | 0.5 µA |
+| Shutdown current, switch off, typical | 0.5 µA | 0.01 µA |
+| On-resistance at 25 °C, typical / maximum | 53 / 59 mΩ | 90 / 110 mΩ |
+| Voltage drop at 1.5 A, typical | about 80 mV | about 135 mV |
+| Output discharge resistance, typical | 25 Ω | 150 Ω |
+| Reverse current blocking | Not listed | Yes, while on |
+
+- **The saving is very small.** The rail is off in deep sleep, so only the shutdown current counts
+  then. The difference is about 0.5 µA in a measured 470 µA. With the rail on, 8 µA is small
+  beside the current of the sensors on the rail.
+- **The voltage drop is larger.** The rail is designed for 1.5 A, and the TPS22917 drops about
+  70% more.
+- **It is not a direct replacement.** The package and pin names match, but the TPS22917 wants its
+  rise-time capacitor between `CT` and the input. `C17` goes to ground, so its pads would need a
+  new connection.
+- **The rail would fall more slowly,** because of the larger discharge resistance.
+
 ## Why the board has a second rail
 
 The differential I2C buffer draws current whenever it has power. Remote sensors on the 8P8C
