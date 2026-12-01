@@ -160,7 +160,7 @@ current. A reversed input draws only the FET's leakage.
 
 | Reference | Value | Part |
 |---|---|---|
-| `R25` | 2.2 Ω 1206 | RC1206FR-072R2L |
+| `R25` | 2.2 Ω 1206 | CRCW12062R20FKEAHP |
 | `C31` | 4.7 µF 50 V X7R 1206 | CL31B475KBHNNNE |
 
 Connecting a live source can ring the `VDC` net above the 30 V rating of the parts on it, because
@@ -168,8 +168,10 @@ the cable inductance drives the small capacitor `C28`. The pads for a series res
 from `VDC` to ground let a builder damp that ringing. The board ships without them.
 
 A simulation with an ideal source gives a peak of about 26 V to 28 V with the damper fitted, and
-about 48 V without it. No board measurement exists. Check the pulse rating of the resistor before
-you fit it. Covering the panel while you connect it avoids the case altogether.
+about 48 V without it. No board measurement exists. The worst resistor pulse is 100 W to 145 W.
+`R25` is a Vishay CRCW-HP part, rated about 280 W for a single 10 µs pulse. A standard 0805
+resistor has no pulse rating in its datasheet, so do not use one.
+Covering the panel while you connect it avoids the case altogether.
 
 ## Why USB-C has no reverse-polarity protection
 
