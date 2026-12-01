@@ -54,14 +54,29 @@ Set these on JLCPCB's PCB options page after uploading the gerber zip.
 | Setting | Value | Why |
 |---|---|---|
 | Layers | **6** | The board has six copper layers. A four-layer order will not match the files. |
-| Board thickness | **1.6 mm** | The design stackup is 1.6 mm. |
-| Copper weight | **1 oz** (0.035 mm) on every layer | What the design stackup assumes. Nothing on the board needs heavier copper. |
+| Board thickness | **1.6 mm** | The design stackup is nominally 1.6 mm. |
+| Stackup | **JLC06161H-3313 (Standard)** | The board file uses its layer thicknesses. Its finished thickness is 1.54 mm ±10%. |
+| Copper weight | **1 oz** outer, **0.5 oz** inner | What the design stackup assumes. |
 | Surface finish | **ENIG** | The board file specifies it. It suits the fine-pitch ICs and the module's ground pad. |
-| Vias | Plain through-hole, **tented** | The design uses no blind, buried or micro vias, and tents both sides. |
+| Via covering | **Epoxy filled and capped** | The board has vias in pads. They are through vias; there are no blind, buried or micro vias. This is why the hub is a six-layer order. |
 | Board size | 56 × 85 mm | Check this against the size JLCPCB reads from the zip. |
 
-Leave the stackup, impedance control and via-in-pad options at JLCPCB's defaults unless a
-quote warning says otherwise.
+Leave impedance control off. Select the stackup by name; the calculator also lists lettered
+variants of it, which are not the one to order.
+
+### Differential pair impedance
+
+These are figures from JLCPCB's impedance calculator for the stackup above (1 December 2026).
+No board has been measured.
+
+| Pair | Layer | Width / gap | Calculated | Interface target |
+|---|---|---|---|---|
+| USB D+/D- | Top | 0.15 / 0.227 mm | about 92 Ω | 90 Ω |
+| Satellite I2C | Top and bottom | 0.2 / 0.25 mm | about 81 Ω | 100 Ω cable |
+| Satellite I2C | Inner layer `In3` | 0.2 / 0.25 mm | about 78 Ω | 100 Ω cable |
+
+The I2C runs on the board are a few centimetres long and the bus is slow, so the difference
+from the cable impedance is accepted.
 
 ## 3. Assembly settings
 
