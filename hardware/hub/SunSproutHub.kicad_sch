@@ -24216,7 +24216,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/C137327"
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C1854860"
 			(at 63.5 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -24237,7 +24237,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C137327"
+		(property "LCSC Part" "C1854860"
 			(at 63.5 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -24281,7 +24281,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Vishay"
 			(at 127 330.2 0)
 			(hide yes)
 			(show_name no)
@@ -24292,7 +24292,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1206FR-072R2L"
+		(property "MPN" "CRCW12062R20FKEAHP"
 			(at 127 330.2 0)
 			(hide yes)
 			(show_name no)
