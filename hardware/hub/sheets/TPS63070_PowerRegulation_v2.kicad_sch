@@ -1300,7 +1300,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Snapeda:VREG_TPS63070RNMR"
+			(property "Footprint" "project:TPS63070RNMR_VQFN-HR-15_2.5x3mm_PadMask"
 				(at 0 -25.4 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5794,7 +5794,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Snapeda:VREG_TPS63070RNMR"
+		(property "Footprint" "project:TPS63070RNMR_VQFN-HR-15_2.5x3mm_PadMask"
 			(at 81.28 81.28 0)
 			(hide yes)
 			(show_name no)
