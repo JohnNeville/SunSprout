@@ -170,7 +170,8 @@ from `VDC` to ground let a builder damp that ringing. The board ships without th
 A simulation with an ideal source gives a peak of about 26 V to 28 V with the damper fitted, and
 about 48 V without it. No board measurement exists. The worst resistor pulse is 100 W to 145 W.
 `R25` is a Vishay CRCW-HP part, rated about 280 W for a single 10 µs pulse. A standard 0805
-resistor has no pulse rating in its datasheet, so do not use one. Covering the panel while you connect it avoids the case altogether.
+resistor has no pulse rating in its datasheet, so do not use one.
+Covering the panel while you connect it avoids the case altogether.
 
 ## Why USB-C has no reverse-polarity protection
 
