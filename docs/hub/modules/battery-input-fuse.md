@@ -12,12 +12,16 @@
 `F1` is a resettable fuse (PPTC). It sits in series with the positive pin of the battery
 connector `J4`. It is the first part on the battery path, before the reverse-polarity FET `Q1`.
 
-| Item | Value | Source |
-|---|---|---|
-| Hold current | 2 A | LCSC listing |
-| Trip current | 3.5 A | LCSC listing |
-| Maximum voltage | 16 V | LCSC listing |
-| Maximum fault current | 40 A | LCSC listing |
+| Item | Value |
+|---|---|
+| Hold current (25 °C) | 2.0 A |
+| Trip current (25 °C) | 3.5 A |
+| Maximum voltage | 16 V |
+| Maximum fault current | 40 A |
+| Maximum time to trip | 1.5 s at 8 A |
+| Resistance | 15 mΩ minimum, 80 mΩ maximum after soldering |
+
+The values come from the LUTE 1206L series datasheet (revision 2020).
 
 The board copper and the `J4` connector carry 2 A. The hold current matches that rating.
 
@@ -25,7 +29,7 @@ The board copper and the `J4` connector carry 2 A. The hold current matches that
 
 `F1` is a backstop. It is not short-circuit protection for a bare cell.
 
-- **It is slow.** A PPTC takes seconds to trip at its trip current. A short circuit on the
+- **It is slow.** The datasheet gives a maximum trip time of 1.5 s at 8 A. The time is longer at lower current. A short circuit on the
   battery path needs a response in microseconds.
 - **A bare cell can exceed its rating.** A bare LiFePO4 or 18650 cell can supply more than 40 A
   into a short circuit. The fuse can fail in that case.
@@ -36,12 +40,18 @@ For these reasons the battery pack must have its own protection board. See
 
 ## Side effects
 
-- **Voltage drop.** The fuse adds series resistance, at most 80 mΩ per the LCSC listing. At 2 A
+- **Voltage drop.** The fuse adds series resistance, at most 80 mΩ. At 2 A
   this is up to 0.16 V. The charger measures the battery voltage after `F1`. At high charge
   current the cell therefore sits slightly below the set voltage.
-- **Hot weather.** The hold current of a PPTC falls as the temperature rises. A board in a hot
-  enclosure can trip `F1` below 2 A. Check the derating curve in the datasheet for your
-  enclosure.
+- **Hot weather.** The hold current of a PPTC falls as the temperature rises. The datasheet gives
+  these values for the 1206L200:
+
+  | Ambient | −40 °C | 0 °C | 25 °C | 40 °C | 60 °C | 70 °C | 85 °C |
+  |---|---|---|---|---|---|---|---|
+  | Hold current | 2.88 A | 2.34 A | 2.00 A | 1.74 A | 1.42 A | 1.17 A | 0.93 A |
+
+  A board in a hot enclosure can trip `F1` below the 2 A charge limit. Keep the enclosure
+  temperature in mind when you set the charge current.
 - **The gauge.** The fuel gauge measures current in `R404`, on the negative lead. The fuse is in
   the same series loop, so it does not change the current reading.
 
