@@ -87,3 +87,14 @@ This document tracks electrical, power integrity, thermal, signal integrity, and
   - **Update 2026-12-02:** `CHG_INT` is no longer connected to the MCU (it ends at test point `TP21`), and `R24` is now a 100k pull-up for the user-rail `FAULT` signal on GPIO8.
   - **Resolution:** Implemented native interrupt and alert clearing directly in `esphome-bq-drivers` via component `on_shutdown()` lifecycle hooks, guaranteeing zero static draw on `R24` and `R401` during deep sleep.
 
+
+- [ ] **Firmware Changes for Revision 2.0 Hardware (do when Rev 2.0 is ordered)**
+  - **Status:** **Open, deferred.** The firmware stays as it is until Rev 2.0 boards are ordered, because every board in use is Rev 1.x, where GPIO8 is still `CHG_INT`. Do these in `SunSprout-firmware` (and `esphome-bq-drivers` if needed) before the first Rev 2.0 board is flashed.
+  - **Hardware changes that drive them:** H-03 (#97): `U5` is a TPS2553DBVR-1 latch-off current-limited switch with `FAULT` on GPIO8 (`USER_RAIL_FAULT`, active low, `R24` 100k pull-up), and `CHG_INT` ends at test point `TP21`. H-01 (#96): `FG_ALERT` now passes through the `Q401` level shifter, still active low.
+  - **To do:**
+    - Select the hardware revision at build time (for example a `hub_revision` substitution), because GPIO8 means different things on Rev 1.x and Rev 2.0.
+    - Rev 2.0: replace the `Charger Interrupt` binary sensor on GPIO8 with a `User Rail Fault` sensor. The charger is already polled over I2C, so nothing is lost.
+    - On a fault: report it (status entity plus a Home Assistant Repair in `sunsprout-ha-monitor`), then retry by switching GPIO23 off and on (that clears the latch), with a back-off so a shorted or wet cable does not cycle the rail continuously.
+    - The TPS2553-1 has no output discharge, so `3V3_USER` falls only through its loads. Measure the decay with satellites attached and make the satellite power-cycle action hold the rail off long enough.
+    - Update the `deep-sleep.yaml` comment about GPIO9/GPIO10 leaking into the TPS22918 output discharge. Keep floating the pins before sleep: with the rail off, a driven or pulled-up pin would back-power `3V3_USER` through `R201`/`R202`.
+    - `FG_ALERT` (GPIO4) needs no change. Confirm on the first Rev 2.0 board that a real gauge alert still wakes it from deep sleep.
