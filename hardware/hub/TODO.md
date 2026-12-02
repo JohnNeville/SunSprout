@@ -84,5 +84,6 @@ This document tracks electrical, power integrity, thermal, signal integrity, and
 - [x] **Clear BQ25798 and BQ34Z100 Interrupts Prior to Deep Sleep (660 uA Leakage Fix)**
   - **Status:** **Completed.** Implemented native `on_shutdown()` hooks and `clear_interrupts()` / `clear_alert()` methods in `esphome-bq-drivers` for both `BQ25798Component` (reading registers 0x22-0x27) and `BQ34Z100Component` (reading `CMD_FLAGS` 0x0E/0x0F), automatically releasing open-drain lines high on shutdown/deep sleep. Also exposed buttons and automation actions (`bq25798.clear_interrupts`, `bq34z100.clear_alert`).
   - **Issue:** `CHG_INT` and `FG_ALERT` have 10k ohm pull-up resistors (`R24`, `R401`) to `3V3_SYS`. If an uncleared fault, charge state change, or fuel gauge alert holds either open-drain line low during sleep, each asserted line continuously drains 330 uA (3.3V / 10k ohm).
+  - **Update 2026-12-02:** `CHG_INT` is no longer connected to the MCU (it ends at test point `TP21`), and `R24` is now a 100k pull-up for the user-rail `FAULT` signal on GPIO8.
   - **Resolution:** Implemented native interrupt and alert clearing directly in `esphome-bq-drivers` via component `on_shutdown()` lifecycle hooks, guaranteeing zero static draw on `R24` and `R401` during deep sleep.
 

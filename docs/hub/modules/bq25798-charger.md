@@ -332,6 +332,14 @@ charger sinks the current through the `STAT` pin.
 
 ## Interrupt
 
-The `INT` pin drives the `CHG_INT` net. `R24` is a 10 kΩ pull-up. The net connects to GPIO8 on
-the MCU. The pulse is short. Firmware can also read the fault registers over I2C if it misses
-the pulse.
+The `INT` pin drives the `CHG_INT` net, which ends at the test point `TP21` on the back of the
+board. It is not connected to the MCU, and it has no pull-up. GPIO8, which carried it before, now
+carries the user-rail fault signal (see [tps2553-load-switch.md](tps2553-load-switch.md)).
+
+The firmware reads the charger fault registers over I2C. `INT` is a 256 µs active-low pulse, so
+polling is the reliable method anyway.
+
+To use the interrupt, solder a wire from `TP21` to a free GPIO (`GPIO0` and `GPIO1` on `J7`, or
+`GPIO5` and `GPIO24` on `J8`) and enable that pin's internal pull-up in firmware. An external
+pull-up is not fitted, so nothing drains current through the line during deep sleep. `GPIO0` to
+`GPIO8` can also wake the board from deep sleep.

@@ -125,15 +125,17 @@ battery is the case to test. A larger resistor lowers the limit and a smaller on
 
 ## Fault pin and firmware retry
 
-The `FAULT` pin (pin 4) is an open-drain output that goes low while the part is latched off. It is
-not connected on this board: `U5` pin 4 has a no-connect flag, and the only free GPIOs go to the
-expansion headers. Without it, firmware cannot read the fault directly.
+The `FAULT` pin (pin 4) is an open-drain output that goes low while the part is latched off. It
+drives the `USER_RAIL_FAULT` net to GPIO8 on the MCU. `R24` (100 kΩ) pulls the net up to 3V3_SYS.
 
-Firmware recovers the rail by turning `GPIO23` low and then high again. That clears the latch. A
-shorted cable then latches the switch off again after 7.5 ms, so a retry every few seconds to a
-minute is cheap. Firmware can tell that the rail is down because the user I2C devices stop
-answering. To report the fault properly, wire `FAULT` to a spare GPIO with a pull-up to 3V3_SYS in a
-later revision.
+The pin goes low 7.5 ms after the overload starts and stays low until the latch is cleared. A
+100 kΩ pull-up keeps the drain at 33 µA if it is ever left asserted in sleep. Firmware turns the
+rail off before sleep, which clears the fault, so the line is normally high in deep sleep.
+
+Firmware recovers the rail by turning `GPIO23` low and then high again. That clears the latch. If
+the short is still there, the switch latches off again after 7.5 ms, so a retry every few seconds to
+a minute is cheap. GPIO8 can wake the board from deep sleep (see the ESP32-C5 notes), but a latched
+rail only matters while the board is awake and using it.
 
 ## No output discharge
 

@@ -40,7 +40,7 @@ by [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) 
 | GPIO5 | Unused | Free | No | — | Routed to expansion header J8 |
 | GPIO6 | LED1_CTRL (status LED) | Assigned | No | — (push-pull output) | Drives LED1 through R3 (330Ω) |
 | GPIO7 | Unused | Free | Yes — JTAG signal source select, floating default | — | Routed to expansion header J7 |
-| GPIO8 | CHG_INT (charger interrupt) | Assigned | No | R24 10kΩ pull-up to 3V3_SYS | Short interrupt pulse; recoverable via I2C polling |
+| GPIO8 | USER_RAIL_FAULT (load switch fault) | Assigned | No | R24 100kΩ pull-up to 3V3_SYS | Active low. Goes low while U5 is latched off after a short on 3V3_USER. Clear it by toggling GPIO23. Deep-sleep wake capable. |
 | GPIO9 | SDA_USER (user I2C data) | Assigned | No | R201 4.7kΩ pull-up to 3V3_USER | Feeds the I2C differential buffer + external STEMMA QT port |
 | GPIO10 | SCL_USER (user I2C clock) | Assigned | No | R202 4.7kΩ pull-up to 3V3_USER | Paired with GPIO9 |
 | GPIO11 | U0TXD | Fixed | No | — | Debug console UART, also routed to J8 |

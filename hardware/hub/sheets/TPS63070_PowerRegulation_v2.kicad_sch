@@ -6338,10 +6338,6 @@
 		)
 		(uuid "02297160-4fff-403a-8019-4b0d71133e92")
 	)
-	(no_connect
-		(at 217.17 80.01)
-		(uuid "1f3b6228-cd2e-4c32-9d8e-26775a6c2ddb")
-	)
 	(symbol
 		(lib_id "Device:R")
 		(at 220.98 78.74 0)
@@ -6553,6 +6549,50 @@
 					(reference "#PWR077")
 					(unit 1)
 				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 217.17 80.01) (xy 218.44 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6937014b-4cac-47c7-a79d-834a7f9db6fd")
+	)
+	(wire
+		(pts
+			(xy 218.44 80.01) (xy 218.44 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "117743b4-7c69-4de7-bc80-839a56f57f64")
+	)
+	(global_label "USER_RAIL_FAULT"
+		(shape output)
+		(at 218.44 77.47 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f8dcc1e0-63d9-4e5f-af77-5e331cd2265d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 218.44 77.47 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
