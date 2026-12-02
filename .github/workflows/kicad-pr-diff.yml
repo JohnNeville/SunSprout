@@ -94,9 +94,44 @@ jobs:
           sudo apt-get install -y --no-install-recommends poppler-utils python3-pil >/dev/null
           python3 tools/kicad_pr_diff.py report \
             "$RUNNER_TEMP/out/base" "$RUNNER_TEMP/out/head" "$RUNNER_TEMP/report" \
+            --image-base "__IMG_BASE__" \
             --footer "Merge base \`${BASE_SHA:0:7}\` → head \`${HEAD_SHA:0:7}\` · [full report and overlay images](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}#artifacts) (artifact \`kicad-diff-pr-${PR}\`)"
           echo "changed=$(cat "$RUNNER_TEMP/report/changed")" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/report/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # The two overlay images go to a Cloudflare Pages preview deployment of the existing
+      # `sunsprout` project, on its own branch alias so the docs preview for the PR is untouched.
+      # Needs the Cloudflare secrets, so not for fork PRs.
+      - name: Publish overlay images to Cloudflare Pages
+        id: pages
+        if: steps.report.outputs.changed == '1' && steps.pr.outputs.fork != 'true'
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ${{ runner.temp }}/report/img --project-name=sunsprout --branch=kicad-diff-pr-${{ steps.pr.outputs.number }} --commit-dirty=true
+
+      - name: Point the comment at the images
+        if: steps.report.outputs.changed == '1'
+        env:
+          ALIAS: ${{ steps.pages.outputs.pages-deployment-alias-url }}
+          DEPLOY: ${{ steps.pages.outputs.deployment-url }}
+          HEAD_SHA: ${{ steps.pr.outputs.head }}
+        run: |
+          URL="${ALIAS:-$DEPLOY}"
+          F="$RUNNER_TEMP/report/comment.md"
+          if [ -n "$URL" ]; then
+            sed -i "s|__IMG_BASE__|${URL%/}|g; s|\(\.png\)\"|\1?v=${HEAD_SHA:0:7}\"|g" "$F"
+          else
+            python3 - "$F" <<'PY'
+          import re, sys
+          f = sys.argv[1]
+          t = open(f).read()
+          t = re.sub(r"<table>.*?</table>\n<sub>red = added.*?</sub>\n", "", t, flags=re.S)
+          open(f, "w").write(t)
+          PY
+          fi
 
       - name: Comment on the pull request
         if: steps.pr.outputs.fork != 'true'

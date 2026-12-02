@@ -679,6 +679,16 @@ def cmd_report(args):
               "orange boxes frame changed areas.")
     head_md = f"{MARKER}\n## KiCad design diff\n\n"
     if any_change:
+        if args.image_base:
+            base_url = args.image_base.rstrip("/")
+            for sec in range(len(short)):
+                names = [f"{proj}-pcb-{view}.png" for proj in sorted(hm) for view, _ in VIEWS
+                         if (img / f"{proj}-pcb-{view}.png").exists() and short[sec].startswith(f"### {proj} — PCB")]
+                if names:
+                    short[sec] += ("\n<table><tr>" + "".join(
+                        f'<td align="center"><b>{n.rsplit("-", 1)[1][:-4]}</b><br>'
+                        f'<img src="{base_url}/{n}" width="420"></td>' for n in names) + "</tr></table>\n"
+                        "<sub>red = added, cyan = removed, black = unchanged</sub>\n")
         body = head_md + "\n".join(short)
         full_body = head_md + legend + "\n\n" + "\n".join(full)
     else:
@@ -706,6 +716,8 @@ def main():
     r.add_argument("head_out")
     r.add_argument("outdir")
     r.add_argument("--footer", default="")
+    r.add_argument("--image-base", default="",
+                   help="URL prefix the overlay images will be served from; adds them to comment.md")
     r.set_defaults(fn=cmd_report)
     a = ap.parse_args()
     a.fn(a)
