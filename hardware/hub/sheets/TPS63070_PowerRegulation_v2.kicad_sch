@@ -6364,7 +6364,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "56k"
+		(property "Value" "36k"
 			(at 224.79 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6386,7 +6386,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/C23206"
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C23147"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -6408,7 +6408,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C23206"
+		(property "LCSC Part" "C23147"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -6430,7 +6430,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF5602T5E"
+		(property "MPN" "0603WAF3602T5E"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -6452,7 +6452,7 @@
 				)
 			)
 		)
-		(property "Usage" "Sets the current limit of U5 (TPS25221), ILIM to GND. IOS(nom) = 55960 / RILIM^1.004 with RILIM in kOhm, so 56 k gives about 0.98 A (about 0.89 to 1.06 A, datasheet SLVSDT3D equation 1). Keep it between 20 k and 210 k."
+		(property "Usage" "Sets the current limit of U5 (TPS25221), ILIM to GND. IOS(nom) = 55960 / RILIM^1.004 with RILIM in kOhm, so 36 k gives about 1.5 A (about 1.40 to 1.63 A, datasheet SLVSDT3D equation 1). Keep it between 20 k and 210 k."
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

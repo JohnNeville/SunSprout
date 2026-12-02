@@ -30084,7 +30084,7 @@
 				)
 			)
 		)
-		(property "Value" "56k"
+		(property "Value" "36k"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "2d8d9122-bf35-4289-b133-bd74055e7b00")
@@ -30095,7 +30095,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/C23206"
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C23147"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -30119,7 +30119,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C23206"
+		(property "LCSC Part" "C23147"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30184,7 +30184,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF5602T5E"
+		(property "MPN" "0603WAF3602T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

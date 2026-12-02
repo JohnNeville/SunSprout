@@ -29,7 +29,7 @@ TPS22918. Pin 4 is now `FAULT` and pin 5 is now `ILIM`.
 
 | Property | TPS25221 (fitted) | TPS22918 (first revision) |
 |---|---|---|
-| Current limit | Set by `R26`, about 1 A | None |
+| Current limit | Set by `R26`, about 1.5 A | None |
 | Shutdown current, switch off, typical / maximum | 0.02 / 0.5 µA | 0.5 µA typical |
 | Quiescent current, switch on, typical / maximum | 75 / 90 µA | 8.3 µA |
 | On-resistance, typical / maximum at 25 °C | 70 / 80 mΩ | 53 / 59 mΩ |
@@ -88,28 +88,30 @@ transfer.
 | Item | Value |
 |---|---|
 | Reference | `R26` |
-| Value | 56 kΩ, 0603, 1 % |
-| Part | UNI-ROYAL 0603WAF5602T5E (JLCPCB C23206, Basic) |
+| Value | 36 kΩ, 0603, 1 % |
+| Part | UNI-ROYAL 0603WAF3602T5E (JLCPCB C23147, Preferred) |
 
 `R26` goes from the `ILIM` pin to ground. The datasheet gives the nominal threshold as
-`IOS = 55960 / RILIM^1.004` (mA, with RILIM in kΩ). A 56 kΩ resistor gives about 0.98 A. The minimum
-and maximum equations give 0.89 A to 1.06 A. The datasheet limits RILIM to 20 kΩ to 210 kΩ.
+`IOS = 55960 / RILIM^1.004` (mA, with RILIM in kΩ). A 36 kΩ resistor gives about 1.5 A. The minimum
+and maximum equations give 1.40 A to 1.63 A. The datasheet limits RILIM to 20 kΩ to 210 kΩ.
 
 | `R26` | Limit (nominal) |
 |---|---|
 | 30 kΩ | 1.82 A (datasheet table) |
-| 56 kΩ | about 1.0 A |
+| 36 kΩ | about 1.5 A |
 | 80 kΩ | 0.69 A (datasheet table) |
 | 210 kΩ | 0.275 A (datasheet table) |
 
-About 1 A is a compromise. The loads measured so far draw about 55 mA, and two satellites draw about
-27 mA each, so there is a large margin. The limit still has to pass the turn-on inrush into `C25` and
-the cable capacitance, and any user header load. It is low enough that the TPS63070 can hold 3V3_SYS
-while the fault lasts. A smaller resistor raises the limit and a larger one lowers it. Choose it
-after you know what you will connect to `J7`, `J8` and the jacks.
+About 1.5 A matches the rail design figure. The loads measured so far draw about 55 mA, and two
+satellites draw about 27 mA each, so there is a large margin for turn-on inrush, cable capacitance
+and user header loads. The limit is still low enough for the TPS63070 to hold 3V3_SYS during a
+short. At 3.0 V in, 1.63 A (the top of the range) plus 0.3 A for the rest of the board needs at the
+input (about 2.5 A), against a minimum converter limit of 3.05 A. With the battery near 2.5 V it comes close to
+that limit, so a hard short on a nearly empty battery is the case to test. A larger resistor lowers
+the limit and a smaller one raises it. The datasheet maximum is 2.7 A at 20 kΩ.
 
-In a short, the switch sits in constant-current mode and dissipates about 3 W until thermal shutdown
-at 165 °C. It then restarts by itself and cycles. This is acceptable for a fault, and it keeps the
+In a short, the switch sits in constant-current mode and dissipates about 5 W until thermal shutdown
+at 165 °C. It then restarts by itself once it has cooled by about 20 °C, and cycles. The TPS25221 does not latch off. This is acceptable for a fault, and it keeps the
 rest of the board running.
 
 ## Fault pin
