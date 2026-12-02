@@ -90,7 +90,7 @@ there's no practical way to connect it backwards in the first place.
 ## Battery polarity
 
 Double-check your battery pack's JST-PH cable polarity against the board's silkscreen marking
-before connecting. On `J4`, pin 1 is `BATT+` (`VBAT_RAW`) and pin 2 is `BATT−` (the battery
+before connecting. On `J4`, pin 1 is `BATT+` (`VBAT_CONN`) and pin 2 is `BATT−` (the battery
 return). JST-PH battery cables aren't universally standardized across vendors, and a mismatched
 cable is one of the few ways to damage the board despite the onboard protection.
 

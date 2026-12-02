@@ -20,6 +20,7 @@ title: Design Files & Key Components
 | U5 | TPS2553-1 | Current-limited load switch, switched 3.3V user rail |
 | U201 | PCA9615 | Differential I2C buffer, drives the two 8P8C jacks |
 | D5, D201 | USBLC6-4SC6-ES | USB-C data and I2C-buffer ESD protection |
+| F1 | 1206L200/16NR | Resettable fuse (2 A hold, 3.5 A trip) in series with the battery connector |
 | Q1, Q2, D2 | MDD3415, DMP3098L-7, BZT52C12S | Reverse-polarity protection on the battery and DC/solar inputs; D2 clamps Q2's gate |
 
 For why each of these parts was chosen, and why its surrounding passives have the values they

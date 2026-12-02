@@ -52,7 +52,7 @@ The clamp diodes did nothing, so the design removed them.
 
 `Q3` is the ship FET. It sits in series in the battery path, between the reverse-polarity FET
 `Q1` and the charger `BAT` pins. The charger opens `Q3` to disconnect the pack from the board.
-The battery path is therefore `VBAT_RAW` → `Q1` → `VBAT_PROTECTED` → `Q3` → `VBAT`.
+The battery path is therefore `VBAT_CONN` → `F1` → `VBAT_RAW` → `Q1` → `VBAT_PROTECTED` → `Q3` → `VBAT`.
 
 The `SDRV` pin is a gate-driver output. An internal charge pump drives the gate to about 5 V
 above the battery voltage. The absolute maximum voltage from `SDRV` to `BAT` is 6 V. The AO3400A

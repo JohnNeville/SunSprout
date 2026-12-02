@@ -74,11 +74,11 @@ different part of the path.
 
 | Net | Position |
 |---|---|
-| `VBAT_RAW` | The battery connector `J4`. This is the drain of `Q1`. |
+| `VBAT_RAW` | The battery path after the fuse `F1`. This is the drain of `Q1`. |
 | `VBAT_PROTECTED` | The pack side. This is the source of `Q1` and the drain of the ship FET `Q3`. |
 | `VBAT` | The system side. This is the source of `Q3`. It feeds the charger `BAT` pins. |
 
-The full path is `VBAT_RAW` → `Q1` → `VBAT_PROTECTED` → `Q3` → `VBAT`.
+The full path is `VBAT_CONN` → `F1` → `VBAT_RAW` → `Q1` → `VBAT_PROTECTED` → `Q3` → `VBAT`.
 
 `Q1` blocks a reversed battery. `Q3` is the ship FET. The charger opens `Q3` in ship mode, in
 shutdown mode and during the system power reset. The two FETs have different jobs, so do not

@@ -36,9 +36,10 @@ battery pack itself.
 - **Connector:** JST PH 2-pin (`Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal`),
   labeled "BATTERY" in the schematic.
 - **Required part:** a Li-ion/Li-Po/LiFePO4 battery pack with a built-in protection board
-  (PCM/BMS) whose short-circuit trip is about 2 A or less, sourced separately, with a standard
-  JST-PH 2-pin battery cable. The board has no fuse on the battery input, so the pack's own
-  protection is the only short-circuit protection. Bare cells are not supported.
+  (PCM/BMS) whose short-circuit trip is about 3 A or less, sourced separately, with a standard
+  JST-PH 2-pin battery cable. The board has only a slow 2 A resettable fuse (`F1`) on the battery
+  input, so the pack's own protection is the short-circuit protection. Bare cells are not
+  supported. See [Battery input fuse](modules/battery-input-fuse.md).
 - **Status:** external to this board by design; no action needed here beyond having a pack with
   a matching JST-PH connector.
 

@@ -17,7 +17,8 @@ gives one idea. The text uses the active voice and one term for each concept.
 | Term | Meaning |
 |---|---|
 | SYS rail | The charger output rail. The voltage changes with the battery and the input source. |
-| `VBAT_RAW` | The battery connector `J4`, before the reverse-polarity FET `Q1`. |
+| `VBAT_CONN` | The battery connector `J4`, before the resettable fuse `F1`. |
+| `VBAT_RAW` | The battery path after `F1`, before the reverse-polarity FET `Q1`. |
 | `VBAT_PROTECTED` | The pack side of the battery path. It sits after `Q1` and before the ship FET `Q3`. The fuel gauge connects here. |
 | `VBAT` | The system side of the battery path. It sits after `Q3` and feeds the charger `BAT` pins. |
 | 3V3_SYS | The always-on 3.3 V rail. It supplies the MCU and the internal I2C bus. |
@@ -69,6 +70,7 @@ these choices — a 6.3 V part where 6.3 V suffices works exactly as well.
 | [Differential I2C buffer](pca9615-i2c-buffer.md) | `U201` | PCA9615DPZ |
 | [ESD protection](usblc6-esd-protection.md) | `D5`, `D201` | USBLC6-4SC6-ES |
 | [Input reverse-polarity protection](input-protection.md) | `Q1`, `Q2`, `D2` | MDD3415, DMP3098L-7, BZT52C12S |
+| [Battery input fuse](battery-input-fuse.md) | `F1` | 1206L200/16NR |
 
 ## Removed parts
 

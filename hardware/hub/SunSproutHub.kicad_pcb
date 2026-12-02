@@ -23453,7 +23453,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.208333)
-			(net "/VBAT_RAW")
+			(net "/VBAT_CONN")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(teardrops
@@ -47206,20 +47206,6 @@
 	)
 	(gr_poly
 		(pts
-			(xy 73.199329 72.53103) (xy 72.4 72.8) (xy 70.862241 76.504926) (xy 70.84899 76.995221) (xy 72.207241 77.021724)
-			(xy 74.764728 73.556528) (xy 74.585836 72.509681)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.Cu")
-		(net "/VBAT_RAW")
-		(uuid "23a6c743-cefd-4630-9673-eaf81871300e")
-	)
-	(gr_poly
-		(pts
 			(xy 42.3 77.5) (xy 43.6 79.1) (xy 43.6 84.5) (xy 42.4 84.5) (xy 42.4 79.7) (xy 41.5 78.3) (xy 41.463223 73.900223)
 			(xy 42.39 74.139106)
 		)
@@ -47727,7 +47713,7 @@
 		)
 	)
 	(gr_text "BATT +"
-		(at 76.37 76.202 0)
+		(at 76.37 75.7 0)
 		(layer "F.SilkS")
 		(uuid "ecca4e0d-4302-468b-8401-45cd028977ca")
 		(effects
@@ -48244,6 +48230,230 @@
 			(type solid)
 		)
 		(knockout no)
+	)
+	(footprint "Fuse_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "2510ece1-cfc2-4459-bee2-9ce29befe5cc")
+		(at 75.4 77.45 180)
+		(descr "Fuse SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
+		(tags "fuse")
+		(property "Reference" "F1"
+			(at 0 -1.83 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "82fccb34-9289-4cb6-b828-fc8865df9144")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "1206L200/16NR"
+			(at 0 1.83 180)
+			(layer "F.Fab")
+			(uuid "d383b25f-9740-431f-90ad-5ce7df747fe5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b6af992-e5ac-423a-84e2-2f58fb19014d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5a6cf9e-a0f3-49d1-ac19-e1cd669b9eb7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8db617a0-2ac2-43aa-8b15-2eb2e0b2fa23")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC Part" "C22374899"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4eb8c13-74cf-4cd7-ab5a-f88354ac66d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206L200/16NR"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c76fc4b-1c66-49b4-a001-8fdc91b900e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "LUTE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f60c12fd-7441-4396-bc6b-b01247704a4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "JLCPCB"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5931a669-eb6f-4acb-8f1e-889e8cb3d876")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/c07496ff-5800-4c39-82c4-2a5630654b6a")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.602064 0.91)
+			(end 0.602064 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "13965c8b-d419-47e6-bc6c-1e6a661e1a39")
+		)
+		(fp_line
+			(start -0.602064 -0.91)
+			(end 0.602064 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "bf703bba-a688-46eb-ad47-a01f43febcf7")
+		)
+		(fp_rect
+			(start -2.28 -1.13)
+			(end 2.28 1.13)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "3c823c7f-e665-43e0-81d6-b37ff969ddb6")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c9964374-a335-4582-913e-be09602617db")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(uuid "224b4132-3044-4ea7-b2d2-cce7831a88a2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.4 0 180)
+			(size 1.25 1.75)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.2)
+			(net "/VBAT_CONN")
+			(uuid "39885f83-3a10-4515-bd4a-8ce6dcff4fa6")
+		)
+		(pad "2" smd roundrect
+			(at 1.4 0 180)
+			(size 1.25 1.75)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.2)
+			(net "/VBAT_RAW")
+			(uuid "c64a6df8-53b9-48c2-97f9-62bf03fded81")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(segment
+		(start 73.92 73.112)
+		(end 76.8 73.112)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/VBAT_CONN")
+		(uuid "0dfdb4e9-bcaa-4082-8845-d057a006fa3d")
+	)
+	(segment
+		(start 76.8 73.112)
+		(end 76.8 77.45)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/VBAT_CONN")
+		(uuid "7c93a203-fa13-4d36-95ef-c0122e288858")
+	)
+	(segment
+		(start 74.0 77.45)
+		(end 73.3 76.75)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/VBAT_RAW")
+		(uuid "8fb24eda-3584-49d8-bcfc-92cb1a452f49")
+	)
+	(segment
+		(start 73.3 76.75)
+		(end 71.5375 76.75)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "/VBAT_RAW")
+		(uuid "0dd98280-d6e4-4a3d-b339-4c4cb16d5a46")
 	)
 	(segment
 		(start 39.032 69.832)
@@ -58077,30 +58287,6 @@
 		(uuid "f8cf394f-9943-4d21-a936-f97851ba8480")
 	)
 	(segment
-		(start 72.688 73.112)
-		(end 72.688 75.5995)
-		(width 0.8)
-		(layer "F.Cu")
-		(net "/VBAT_RAW")
-		(uuid "1be5fce5-3ca5-4868-a302-6a5bfa8d5a2f")
-	)
-	(segment
-		(start 73.92 73.112)
-		(end 72.688 73.112)
-		(width 0.8)
-		(layer "F.Cu")
-		(net "/VBAT_RAW")
-		(uuid "4b6f825d-f7b7-43a6-84e3-9b1fca24168e")
-	)
-	(segment
-		(start 72.688 75.5995)
-		(end 71.5375 76.75)
-		(width 0.8)
-		(layer "F.Cu")
-		(net "/VBAT_RAW")
-		(uuid "c58bb989-63c2-46b4-9ede-631002cc324a")
-	)
-	(segment
 		(start 39.098 43.042)
 		(end 38.2 43.94)
 		(width 0.2)
@@ -65254,38 +65440,6 @@
 				(xy 31.634085 71.98127) (xy 31.630362 71.975099) (xy 31.630306 71.974866) (xy 31.63 71.972204) (xy 31.63 71.79276)
 				(xy 31.63089 71.788284) (xy 31.631982 71.785647) (xy 31.636625 71.780182) (xy 31.636831 71.780054)
 				(xy 31.639283 71.778904) (xy 31.775276 71.733573) (xy 31.778465 71.732985) (xy 31.781616 71.732849)
-			)
-		)
-	)
-	(zone
-		(net "/VBAT_RAW")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30008)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 72.688 72.712) (xy 72.688 73.512) (xy 73.199329 73.69297) (xy 73.921 73.112) (xy 73.199329 72.53103)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 73.202116 72.533679) (xy 73.204414 72.535124) (xy 73.909678 73.102886) (xy 73.913973 73.110744)
-				(xy 73.911455 73.119337) (xy 73.909678 73.121114) (xy 73.204414 73.688875) (xy 73.195821 73.691393)
-				(xy 73.193173 73.690791) (xy 72.695796 73.514759) (xy 72.689141 73.508768) (xy 72.688 73.503729)
-				(xy 72.688 72.72027) (xy 72.691427 72.711997) (xy 72.695792 72.709241) (xy 73.193174 72.533208)
 			)
 		)
 	)
