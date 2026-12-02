@@ -13197,6 +13197,28 @@
 				)
 			)
 		)
+		(property "Usage" "CHG_INT test point: BQ25798 INT output, an open-drain 256 us active-low pulse with no pull-up fitted. Wire it to a free GPIO and enable that pin's internal pull-up to use it."
+			(at 290.83 377.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Placement" "Back of the board, near U8 INT (pin 21) for routing convenience."
+			(at 290.83 377.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "45586666-db18-4ff0-a120-0a5d0a96fe51")
 		)

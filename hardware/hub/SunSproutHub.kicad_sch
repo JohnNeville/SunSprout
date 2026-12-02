@@ -16692,6 +16692,28 @@
 				)
 			)
 		)
+		(property "Usage" "Pull-up for the U5 (TPS2553-1) FAULT output on USER_RAIL_FAULT (GPIO8). FAULT is open drain and active low, and stays low while U5 is latched off after a short on 3V3_USER. 100k keeps the drain to about 33 uA if it is ever left asserted in sleep."
+			(at 364.49 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Placement" "Not layout-critical. Place anywhere on the USER_RAIL_FAULT net; it is near the MCU for routing convenience."
+			(at 364.49 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "eabc9a5e-a19a-419a-aa18-87e2943e579f")
 		)

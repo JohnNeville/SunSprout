@@ -843,6 +843,32 @@
 				(pins "1" "2")
 			)
 		)
+		(property "Usage" "Pull-up for the U5 (TPS2553-1) FAULT output on USER_RAIL_FAULT (GPIO8). FAULT is open drain and active low, and stays low while U5 is latched off after a short on 3V3_USER. 100k keeps the drain to about 33 uA if it is ever left asserted in sleep."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91ba869e-f17c-4af0-9e07-96bb262088a5")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Placement" "Not layout-critical. Place anywhere on the USER_RAIL_FAULT net; it is near the MCU for routing convenience."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "786f3062-8162-48db-b948-b4c8a6931782")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25752,6 +25778,32 @@
 				(pins "3" "1" "4" "5" "6" "2")
 			)
 		)
+		(property "Usage" "User-rail load switch with current limit: makes 3V3_USER from 3V3_SYS under GPIO23 control. R26 sets the limit (about 1.4 A). The -1 part latches off after 7.5 ms of overcurrent until EN is toggled, and FAULT reports it on GPIO8."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "def07776-af56-4dcd-bcca-e93091286630")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Placement" "TPS2553 pin table: IN needs a 0.1 uF or larger ceramic to GND as close to the IC as possible. Keep R26 short to pin 5."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad1ae257-1d1d-4471-8b6e-b30fc1488dca")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29958,6 +30010,32 @@
 				(pins "1" "2")
 			)
 		)
+		(property "Usage" "U5 EN pull-down: holds the user rail off while the MCU is in reset or unprogrammed."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "916da61e-f3cd-4f21-bcaf-59cbb2cfcdf2")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Placement" "Not layout-critical; place near U5 EN (pin 3) for routing convenience."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a47ba96-6d80-4734-a48b-034ba878b8fa")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30201,6 +30279,19 @@
 		(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa/c381685c-d0eb-4ece-918b-6455b4c861ea")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
+		(property "Placement" "TPS2553 datasheet: keep the RILIM trace to the ILIM pin as short as possible. Place next to U5 pin 5."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37e61954-7171-4907-8357-9fbb69553d60")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -40887,6 +40978,32 @@
 		(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/3a0e399f-7a0a-4d50-8ecb-e7abcc14a097/09dce047-601d-48e4-a8f1-07157a5d61b6")
 		(sheetname "/BQ25798 Charger/")
 		(sheetfile "sheets/bq25798_charger_v2.kicad_sch")
+		(property "Usage" "ALERT level shifter: gate on REG25, source on U3 P2, drain on FG_ALERT. P2 high (VCC - 0.5 V or more) turns it off so R401 can pull FG_ALERT to 3V3_SYS without touching P2; P2 low turns it on and pulls FG_ALERT low. Keeps P2 within its VCC + 0.3 V rating."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9fcbd991-bf2d-424d-b513-4a8dac937c10")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Placement" "Place within a few mm of U3 pin 1."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "582ebc70-1a5d-43fc-9008-b832123a1117")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -44453,6 +44570,32 @@
 		(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/d960da43-1201-4527-a5a5-0d132ce273a7/51ff6bd9-d8c6-43fc-99b9-fc35db9ce9cf")
 		(sheetname "/BQ25798 Charger/")
 		(sheetfile "sheets/bq25798_charger_v2.kicad_sch")
+		(property "Usage" "CHG_INT test point: BQ25798 INT output, an open-drain 256 us active-low pulse with no pull-up fitted. Wire it to a free GPIO and enable that pin's internal pull-up to use it."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e19af16b-a7a5-4c27-9ffb-ce81604cefd0")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Placement" "Back of the board, near U8 INT (pin 21) for routing convenience."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ddccc858-bb2a-46bc-a422-6f5519a07379")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle

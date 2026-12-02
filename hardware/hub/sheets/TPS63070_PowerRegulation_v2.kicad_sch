@@ -2520,6 +2520,28 @@
 				)
 			)
 		)
+		(property "Usage" "User-rail load switch with current limit: makes 3V3_USER from 3V3_SYS under GPIO23 control. R26 sets the limit (about 1.4 A). The -1 part latches off after 7.5 ms of overcurrent until EN is toggled, and FAULT reports it on GPIO8."
+			(at 199.39 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Placement" "TPS2553 pin table: IN needs a 0.1 uF or larger ceramic to GND as close to the IC as possible. Keep R26 short to pin 5."
+			(at 199.39 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "e2864a12-0f80-4399-ae43-9e5c3a774cb7")
 		)
@@ -3034,6 +3056,28 @@
 		)
 		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Usage" "U5 EN pull-down: holds the user rail off while the MCU is in reset or unprogrammed."
+			(at 191.77 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Placement" "Not layout-critical; place near U5 EN (pin 3) for routing convenience."
+			(at 191.77 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6450,6 +6494,17 @@
 		)
 		(property "Usage" "Sets the current limit of U5 (TPS2553-1), ILIM to GND. IOS(nom) = 23950 / RILIM^0.977 with RILIM in kOhm, so 18 k gives about 1.42 A (about 1.34 to 1.52 A, datasheet SLVS841G equations 1 to 3). Keep it between 15 k and 232 k. The -1 part latches off after 7.5 ms of overcurrent until EN is toggled."
 			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Placement" "TPS2553 datasheet: keep the RILIM trace to the ILIM pin as short as possible. Place next to U5 pin 5."
+			(at 220.98 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

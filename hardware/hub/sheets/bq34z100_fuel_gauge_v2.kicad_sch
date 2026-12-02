@@ -5507,7 +5507,7 @@
 				)
 			)
 		)
-		(property "Usage" "ALERT level shifter. Gate on REG25, source on U3 P2, drain on FG_ALERT. P2 high (VCC - 0.5 V or more) gives Vgs of at most 0.5 V, so the FET is off and R401 pulls FG_ALERT to 3V3_SYS without touching P2. P2 low turns the FET on and pulls FG_ALERT low. Keeps P2 within its VCC + 0.3 V rating."
+		(property "Usage" "ALERT level shifter: gate on REG25, source on U3 P2, drain on FG_ALERT. P2 high (VCC - 0.5 V or more) turns it off so R401 can pull FG_ALERT to 3V3_SYS without touching P2; P2 low turns it on and pulls FG_ALERT low. Keeps P2 within its VCC + 0.3 V rating."
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
