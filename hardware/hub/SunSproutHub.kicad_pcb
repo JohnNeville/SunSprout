@@ -42092,6 +42092,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(zone_connect 1)
+			(thermal_bridge_width 0.25)
+			(thermal_bridge_angle 45)
 			(net "SYS_RAIL")
 			(pintype "passive")
 			(teardrops
