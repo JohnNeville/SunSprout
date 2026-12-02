@@ -859,7 +859,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Snapeda:TPS22918DBVR"
+		(symbol "Snapeda:TPS25221DBVR"
 			(pin_names
 				(offset 1.016)
 			)
@@ -879,7 +879,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "TPS22918DBVR"
+			(property "Value" "TPS25221DBVR"
 				(at -12.7 -14.16 0)
 				(show_name yes)
 				(do_not_autoplace no)
@@ -921,7 +921,7 @@
 					)
 				)
 			)
-			(symbol "TPS22918DBVR_0_0"
+			(symbol "TPS25221DBVR_0_0"
 				(rectangle
 					(start -12.7 -10.16)
 					(end 12.7 10.16)
@@ -933,10 +933,10 @@
 						(type background)
 					)
 				)
-				(pin input line
+				(pin power_in line
 					(at -17.78 5.08 0)
 					(length 5.08)
-					(name "VIN"
+					(name "IN"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -972,7 +972,7 @@
 				(pin input line
 					(at -17.78 7.62 0)
 					(length 5.08)
-					(name "ON"
+					(name "EN"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -987,10 +987,10 @@
 						)
 					)
 				)
-				(pin output line
+				(pin open_collector line
 					(at 17.78 7.62 180)
 					(length 5.08)
-					(name "CT"
+					(name "FAULT"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -1005,10 +1005,10 @@
 						)
 					)
 				)
-				(pin output line
+				(pin passive line
 					(at 17.78 5.08 180)
 					(length 5.08)
-					(name "QOD"
+					(name "ILIM"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -1026,7 +1026,7 @@
 				(pin power_out line
 					(at 17.78 2.54 180)
 					(length 5.08)
-					(name "VOUT"
+					(name "OUT"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -2047,16 +2047,6 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 80.01) (xy 217.17 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b7f6e1ee-1524-4c9f-b704-d71e91f0dc9c")
-	)
-	(wire
-		(pts
 			(xy 218.44 85.09) (xy 223.52 85.09)
 		)
 		(stroke
@@ -2134,16 +2124,6 @@
 			(type default)
 		)
 		(uuid "dff476ae-8e72-4f25-ad39-b87cd8a0b6a5")
-	)
-	(wire
-		(pts
-			(xy 217.17 82.55) (xy 224.79 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e27a7336-701b-4d35-8000-b7c3cabee512")
 	)
 	(wire
 		(pts
@@ -2398,7 +2378,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Snapeda:TPS22918DBVR")
+		(lib_id "Snapeda:TPS25221DBVR")
 		(at 199.39 87.63 0)
 		(unit 1)
 		(body_style 1)
@@ -2419,7 +2399,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS22918DBVR"
+		(property "Value" "TPS25221DBVR"
 			(at 199.39 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2441,7 +2421,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22918.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps25221.pdf"
 			(at 199.39 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -2474,7 +2454,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPS22918DBVR"
+		(property "MPN" "TPS25221DBVR"
 			(at 199.39 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2485,7 +2465,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C131941"
+		(property "LCSC Part" "C470965"
 			(at 199.39 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -2496,7 +2476,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Product Page" "https://www.ti.com/product/TPS22918?keyMatch=TPS22918DBVR&tisearch=universal_search&usecase=OPN-ALT#tech-docs"
+		(property "Manufacturer Product Page" "https://www.ti.com/product/TPS25221"
 			(at 199.39 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -2518,7 +2498,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Site" "https://jlcpcb.com/partdetail/TexasInstruments-TPS22918DBVR/C131941"
+		(property "Supplier Part Site" "https://jlcpcb.com/partdetail/C470965"
 			(at 199.39 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -2562,130 +2542,6 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
 					(reference "U5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_Capacitor_AKL:C_0805")
-		(at 245.11 80.01 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "0e25cf65-8616-40e0-a09e-ee31016c6e18")
-		(property "Reference" "C17"
-			(at 245.11 72.39 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_0805"
-			(at 245.11 74.93 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_Capacitor_SMD_AKL:C_0805_2012Metric"
-			(at 248.92 79.0448 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 245.11 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "SMD 0805 MLCC capacitor, Alternate KiCad Library"
-			(at 245.11 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Product Page" ""
-			(at 245.11 80.01 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier" ""
-			(at 245.11 80.01 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier Part Site" ""
-			(at 245.11 80.01 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Usage" "Adjustable Rise Time capacitor which sets the slew rate of VOUT for the voltage regulation IC"
-			(at 245.11 80.01 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f7aacfe0-1df0-40ca-bb36-6630113eb814")
-		)
-		(pin "2"
-			(uuid "217548f5-6ea0-45ef-9c6e-8abfa7f73e7a")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
-					(reference "C17")
 					(unit 1)
 				)
 			)
@@ -5932,84 +5788,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 248.92 80.01 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e224ae44-cebe-4b84-83ef-fb95a871bf6e")
-		(property "Reference" "#PWR055"
-			(at 242.57 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 252.73 80.0099 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 248.92 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 248.92 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 248.92 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5bfe7188-c640-4b74-81e9-7009ac0e91c3")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
-					(reference "#PWR055")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 106.68 67.31 0)
 		(mirror x)
@@ -6548,6 +6326,234 @@
 			"db092785-d59f-405d-96db-b6db7107c201" "e224ae44-cebe-4b84-83ef-fb95a871bf6e"
 			"e27a7336-701b-4d35-8000-b7c3cabee512" "e9a7e031-02f2-4a2c-94a4-e9a7aa4fdff3"
 			"ed1ad3e0-20bc-4fcf-b80c-b8e0b35e416c" "f0ed1ab3-e6ba-4d7a-9037-0ea502fd6fc3"
+		)
+	)
+	(wire
+		(pts
+			(xy 217.17 82.55) (xy 220.98 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02297160-4fff-403a-8019-4b0d71133e92")
+	)
+	(no_connect
+		(at 217.17 80.01)
+		(uuid "1f3b6228-cd2e-4c32-9d8e-26775a6c2ddb")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 220.98 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c381685c-d0eb-4ece-918b-6455b4c861ea")
+		(property "Reference" "R26"
+			(at 224.79 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "56k"
+			(at 224.79 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 220.98 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C23206"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 220.98 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C23206"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF5602T5E"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "JLCPCB"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Usage" "Sets the current limit of U5 (TPS25221), ILIM to GND. IOS(nom) = 55960 / RILIM^1.004 with RILIM in kOhm, so 56 k gives about 0.98 A (about 0.89 to 1.06 A, datasheet SLVSDT3D equation 1). Keep it between 20 k and 210 k."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "245856d6-34b3-44c9-9bb3-0a761cc59ce7")
+		)
+		(pin "2"
+			(uuid "e05a42c9-ba4d-4a88-8530-7dc904622af1")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 220.98 74.93 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "55c25a8d-f32a-4feb-be9b-a0bda03544a5")
+		(property "Reference" "#PWR077"
+			(at 220.98 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 220.98 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 220.98 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b6c50e63-3e0b-4391-a0a9-5ed9d3b068db")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
+					(reference "#PWR077")
+					(unit 1)
+				)
+			)
 		)
 	)
 )

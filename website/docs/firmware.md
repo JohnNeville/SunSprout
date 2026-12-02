@@ -134,7 +134,7 @@ Two things to know:
 - **Order matters.** If you write your own firmware, switch the rail on before the user I2C bus is
   set up. A bus set up while the rail is off left the satellite's ADS1115 and 1-Wire probe unusable for
   the whole boot after a deep-sleep wake. See
-  [the load switch notes](https://github.com/JohnNeville/SunSprout/blob/main/docs/hub/modules/tps22918-load-switch.md)
+  [the load switch notes](https://github.com/JohnNeville/SunSprout/blob/main/docs/hub/modules/tps25221-load-switch.md)
   for the details. The hub package already does this.
 - **Sensors on the user bus need a late setup priority.** The bus is set up after the rail, so an
   ADS1115 or similar I2C sensor just works. The DS2484 1-Wire bridge sets itself up much earlier by
