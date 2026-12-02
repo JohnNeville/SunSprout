@@ -68,7 +68,8 @@ too high.
 |---|---|---|---|
 | `C401` | 100 nF | `REGIN` | Decouples the input of the internal LDO. The datasheet requires it close to the pin. |
 | `C402` | 1 µF | `REG25` | Decouples the output of the internal 2.5 V LDO. `REG25` also biases the external thermistor. |
-| `R401` | 10 kΩ | `P2` (ALERT) | Pull-up for the alert output. The IC drives the pin low to assert the alert. |
+| `R401` | 10 kΩ | `FG_ALERT` | Pull-up to 3V3_SYS. It is on the MCU side of `Q401`, so it never touches `P2`. |
+| `Q401` | AO3400A | `P2` (ALERT) | N-channel level shifter. Gate on `REG25`, source on `P2`, drain on `FG_ALERT`. |
 
 `C401` uses the same 100 nF 0402 part as the rest of the board. An earlier revision used a 0603
 part here for no recorded reason. The battery voltage never exceeds about 3.65 V, so the smaller
@@ -94,9 +95,34 @@ temperature elsewhere and then write it into the gauge over I2C.
 
 The alert output connects to the `FG_ALERT` net. The net connects to GPIO4 on the MCU.
 
-`R401` pulls the net up to the 3V3_SYS rail. An earlier revision pulled it up to the `REG25`
-rail. That created two problems. It allowed current to flow back into `REG25`, and the 2.5 V
-level gave too little margin for the MCU input. The pull-up now uses the 3.3 V rail.
+`P2` is a push-pull output (datasheet section 6.1 and Table 5-1). Its absolute maximum is VCC + 0.3 V,
+which is about 2.8 V because VCC is `REG25`. Only `SDA`, `SCL`, `HDQ` and `VEN` tolerate 5.5 V. The pin
+must therefore never see the 3.3 V pull-up directly.
+
+`Q401` isolates the pin. The gate is on `REG25`, the source is on `P2` (net `FG_P2`) and the drain is on
+`FG_ALERT`. `R401` pulls `FG_ALERT` up to 3V3_SYS on the MCU side.
+
+| `P2` state | `Q401` | `FG_ALERT` |
+|---|---|---|
+| Driven high (VCC - 0.5 V or more) | Off. Vgs is 0.5 V or less. The body diode is reverse-biased. | 3.3 V from `R401`. `P2` sees only its own output level. |
+| Driven low (alert) | On. Vgs is about 2.5 V. | Near 0 V, about 0.33 mA through `R401`. |
+
+The alert is active low (section 7.3.14: "asserted by driving LOW"). The ESP32-C5 gets a full 3.3 V
+logic high, and the gauge pin stays within its rating.
+
+A diode cannot do this job. The pull-up node is always above `P2`, so a diode between them conducts
+whenever `P2` is idle and leaves `P2` near 3 V. That was tried in an earlier draft and rejected.
+
+An earlier revision pulled `FG_ALERT` up to `REG25`. That left too little margin for the MCU, because
+`P2` VOH is only VCC - 0.5 V = 2.0 V and the C5 needs 0.75 x 3.3 V = 2.48 V. Moving the pull-up to
+3V3_SYS fixed the margin but put `P2` 0.5 to 0.8 V over its rating. `Q401` fixes both.
+
+`AO3400A` is the same part as the charger MOSFETs (JLCPCB C20917, Basic). Its gate threshold is low
+enough for a 2.5 V gate. A `2N7002` is not, because its worst-case threshold is 2.5 V.
+
+Bench check for the first board: confirm an OCVTAKEN or SOC alert still wakes the board from deep
+sleep, and that `FG_ALERT` reads below 0.8 V while the alert is asserted. Also confirm the board idles
+with no current in `R401`.
 
 ## Power and battery connection
 

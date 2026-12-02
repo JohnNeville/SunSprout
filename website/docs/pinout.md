@@ -36,7 +36,7 @@ by [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) 
 | GPIO1 | Unused | Free | No | — | Routed to expansion header J7 |
 | GPIO2 | SDA_INT — **`LP_I2C_SDA`** | Assigned | Yes — MTMS, floating default (R20 pulls it high at reset) | R20 4.7kΩ pull-up to 3V3_SYS | Internal I2C data. Fixed-function LP pin; see below. |
 | GPIO3 | SCL_INT — **`LP_I2C_SCL`** | Assigned | Yes — MTDI; SDIO edge select with GPIO25, floating default | R21 4.7kΩ pull-up to 3V3_SYS | Internal I2C clock. Fixed-function LP pin; see below. |
-| GPIO4 | FG_ALERT (fuel gauge) | Assigned | No — deep-sleep wake capable | R401 10kΩ pull-up to 3V3_SYS | Fuel-gauge alert, wake-capable. Kept on its own net, separate from the charger's interrupt |
+| GPIO4 | FG_ALERT (fuel gauge) | Assigned | No — deep-sleep wake capable | R401 10kΩ pull-up to 3V3_SYS, Q401 level shifter isolates the gauge pin | Fuel-gauge alert, wake-capable. Kept on its own net, separate from the charger's interrupt |
 | GPIO5 | Unused | Free | No | — | Routed to expansion header J8 |
 | GPIO6 | LED1_CTRL (status LED) | Assigned | No | — (push-pull output) | Drives LED1 through R3 (330Ω) |
 | GPIO7 | Unused | Free | Yes — JTAG signal source select, floating default | — | Routed to expansion header J7 |
