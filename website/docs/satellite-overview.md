@@ -43,7 +43,8 @@ At the endpoint, the board translates the differential clock and data signals ba
 |---|---|---|
 | **Form factor** | 27.25 × 51.10 mm | Slender rectangular profile fits small waterproof enclosures or conduit |
 | **Board thickness** | 1.6 mm | Standard FR4 |
-| **Layer stackup** | 4 copper layers | Signals on the outer layers; the two inner layers carry ground and power zones |
+| **Layer stackup** | 4 copper layers, JLC04161H-7628 | Signals on the outer layers; the two inner layers carry ground and power zones |
+| **Differential pair impedance** | about 110 Ω | Calculated for the 0.2 mm tracks at their 0.25 mm gap; short sections at other gaps are about 100 Ω to 114 Ω. Not measured. The cable is 100 Ω; the difference is accepted for these short runs |
 | **Mounting** | 3× M2 non-plated holes | 3.0 mm corner inset at top; 1 mid-board support hole |
 | **Primary interface** | 1× Amphenol RJHSE5380 | 8P8C (RJ45) jack with metal EMI shield |
 | **Sensor ports** | 5× JST PH 2.0mm 3-pin | 4 moisture probe inputs + 1 temperature probe input |

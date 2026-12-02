@@ -37,7 +37,10 @@ antenna cannot meet that need.
 
 | Reference | Value | Function |
 |---|---|---|
-| `C1` | 1 µF | Decoupling on the 3.3 V supply pin. |
+| `C1` | 100 nF | High-frequency decoupling, nearest the 3.3 V supply pin. |
+| `C26` | 22 µF | Bulk capacitance on the 3.3 V supply pin. |
+
+These two values follow the peripheral schematic in the module datasheet.
 
 The module runs from the always-on 3V3_SYS rail. It therefore stays on while the board charges.
 
@@ -68,7 +71,7 @@ Hold GPIO28 low during a reset to enter download mode.
 | GPIO3 | `SCL_INT` | Internal I2C clock, and the fixed `LP_I2C_SCL` pin. `R21` pulls it up with 4.7 kΩ. |
 | GPIO4 | `FG_ALERT` | Alert output from the fuel gauge. |
 | GPIO6 | `LED1_CTRL` | Status LED, through `R3` (330 Ω). |
-| GPIO8 | `CHG_INT` | Interrupt output from the charger. `R24` pulls it up with 10 kΩ. |
+| GPIO8 | `USER_RAIL_FAULT` | Fault output of the user-rail load switch `U5`. Active low. `R24` pulls it up with 100 kΩ. |
 | GPIO9 | `SDA_USER` | User I2C data. `R201` pulls it up with 4.7 kΩ. |
 | GPIO10 | `SCL_USER` | User I2C clock. `R202` pulls it up with 4.7 kΩ. |
 | GPIO11 | `U0TXD` | Debug console transmit. |
@@ -94,7 +97,7 @@ this bus means their registers remain reachable while the main processor is off.
 
 ## Free pins
 
-GPIO1, GPIO5, GPIO7, GPIO24, GPIO25, GPIO26, GPIO27 and GPIO28 have no board function. They go
+GPIO0, GPIO1, GPIO5, GPIO7, GPIO24, GPIO25, GPIO26 and GPIO27 have no board function. They go
 to the two expansion headers, `J7` and `J8`. The debug UART pins also go to `J8`.
 
 Both headers are DNP. The board ships without them. Solder a header to use these pins.
@@ -104,8 +107,8 @@ Both headers are DNP. The board ships without them. Solder a header to use these
 Some free pins are strapping pins. The MCU samples them at reset to select a boot mode. Check
 what each strap does before you load it at reset time.
 
-GPIO28 has a 10 kΩ pull-up, `R2`, to the 3.3 V rail. This reinforces the default state of that
-strap.
+GPIO28 is not a free pin. It drives the boot button `SW2`. Its 10 kΩ pull-up, `R2`, to the 3.3 V
+rail reinforces the default state of that strap.
 
 The expansion headers expose several strapping pins. This follows the precedent of the module
 manufacturer's own development board, which does the same.
@@ -114,16 +117,3 @@ manufacturer's own development board, which does the same.
 
 GPIO15 is the chip-select line of the in-package PSRAM on this module variant. It is not
 available for any other use. The pin is left unconnected on this board.
-
-## Antenna tuning placeholder — C3
-
-| Item | Value |
-|---|---|
-| Reference | `C3` |
-| Footprint | 0603 |
-| Status | **DNP. The board ships without this capacitor.** |
-
-`C3` is a placeholder on GPIO28. It has no value. The board ships without it.
-
-The footprint stays available for tuning after the first build. Do not fit a part here without a
-measurement that shows the need.

@@ -49,16 +49,15 @@ render, or fabricate the board, because the geometry is already in the board fil
 
 | Library | Resolves via | Parts |
 |---|---|---|
-| `Snapeda` | `KICAD_3RD_PARTY` | `J201`, `J202`, `U3`, `U8`, `U4`, `U5`, `U201`, `D5`, `U202`, `Q301`-`Q304` |
+| `Snapeda` | `KICAD_3RD_PARTY` | `J201`, `J202`, `U3`, `U8`, `U5`, `U201`, `D5`, `U202`, `Q301`-`Q304` |
 | `PCM_JLCPCB` | PCM package ([CDFER](https://github.com/CDFER/JLCPCB-Kicad-Library), MIT) | The 0402 capacitors |
 | `PCM_SparkFun-Connector` | PCM package | The test points |
-| `PCM_Capacitor_SMD_AKL` | PCM package | `C17` only, which is DNP and not fitted |
 
 If KiCad reports these as missing, the board is still correct. To silence the warnings,
 install the matching PCM packages and point `KICAD_3RD_PARTY` at your own third-party library
 directory, or remove the unused entries from `fp-lib-table`.
 
-The `USBC1` USB-C footprint and the `CN5` screw terminal are project footprints, in
+The `USBC1` USB-C footprint, the `U4` regulator footprint and the `CN5` screw terminal are project footprints, in
 `../libraries/footprints/project.pretty/`. The Espressif module's footprint and 3D model are
 vendored under `../libraries/vendor/`.
 

@@ -10934,7 +10934,7 @@
 				)
 			)
 			(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at U202. NOT YET REWIRED: pin functions differ from the old 2-channel part, GND and VBUS swap position and each I/O channel is a single pad not dual-pad. Pin assignments must be corrected in the schematic editor before this nets correctly."
-				(at 19.05 -92.202 90)
+				(at 24.13 -15.494 90)
 				(show_name no)
 				(do_not_autoplace yes)
 				(hide yes)
@@ -11000,7 +11000,7 @@
 				)
 			)
 			(property "Supplier Part Site" "https://jlcpcb.com/partdetail/ElecSuper-USBLC6_4SC6ES/C5180279"
-				(at 0 0 0)
+				(at 0 20.574 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -11221,24 +11221,6 @@
 					)
 				)
 				(pin unspecified line
-					(at -8.89 10.16 0)
-					(length 2.54)
-					(name "IO1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1c"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
 					(at -8.89 5.08 0)
 					(length 2.54)
 					(name "IO2"
@@ -11267,24 +11249,6 @@
 						)
 					)
 					(number "3b"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -8.89 0 0)
-					(length 2.54)
-					(name "IO2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3c"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -11337,12 +11301,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3d2ddc9e-3fbd-4012-b176-9ba37edade84")
-	)
-	(junction
-		(at 435.61 181.61)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4095973e-0f22-40fc-ae18-6713682f3cec")
 	)
 	(junction
 		(at 165.1 254)
@@ -11970,13 +11928,13 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 58.42) (xy 167.64 72.39)
+			(xy 63.5 179.07) (xy 63.5 182.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "477f0cdb-1ab4-4568-8763-e5c8cc64c75b")
+		(uuid "46535886-a3c1-4fd1-be7d-e5f2e0e9b926")
 	)
 	(wire
 		(pts
@@ -12540,16 +12498,6 @@
 	)
 	(wire
 		(pts
-			(xy 435.61 181.61) (xy 435.61 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aae420a4-a403-46ad-9729-1f137bd669a8")
-	)
-	(wire
-		(pts
 			(xy 537.21 67.31) (xy 514.35 67.31)
 		)
 		(stroke
@@ -12590,7 +12538,7 @@
 	)
 	(wire
 		(pts
-			(xy 435.61 181.61) (xy 435.61 193.04)
+			(xy 435.61 176.53) (xy 435.61 193.04)
 		)
 		(stroke
 			(width 0)
@@ -13183,6 +13131,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "VDC"
+		(shape output)
+		(at 63.5 171.45 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0cc9f896-e4d1-4a08-a37b-90ba4474496d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 63.5 164.84 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -13784,30 +13756,6 @@
 			)
 		)
 	)
-	(global_label "CHGR_USB_DP"
-		(shape bidirectional)
-		(at 177.8 64.77 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4da0db90-76b9-4019-920b-292575998abb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 177.8 47.2478 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "3V3_SYS"
 		(shape input)
 		(at 422.91 370.84 90)
@@ -13925,30 +13873,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "CHGR_USB_DN"
-		(shape bidirectional)
-		(at 167.64 50.8 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "64d4507e-ca06-46b6-a7c9-74f47fa02484")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 167.64 33.2173 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -14648,7 +14572,7 @@
 			)
 		)
 	)
-	(global_label "CHG_INT"
+	(global_label "USER_RAIL_FAULT"
 		(shape input)
 		(at 359.41 247.65 180)
 		(fields_autoplaced yes)
@@ -16382,6 +16306,72 @@
 				)
 			)
 		)
+		(property "Check_prices" ""
+			(at 177.8 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_Part_Number" ""
+			(at 177.8 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MF" ""
+			(at 177.8 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" ""
+			(at 177.8 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" ""
+			(at 177.8 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SnapEDA_Link" ""
+			(at 177.8 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "cca170a2-0bce-41e7-83cf-a048d6130981")
 		)
@@ -16394,14 +16384,8 @@
 		(pin "5"
 			(uuid "7c7263fa-b395-47b7-86fc-b300939c85d5")
 		)
-		(pin "1c"
-			(uuid "e3dac154-20b3-4a9c-b3d8-f0e1a77c4a12")
-		)
 		(pin "1a"
 			(uuid "8e96a242-b56e-4cfa-a3b6-6c4f8cb3c4cc")
-		)
-		(pin "3c"
-			(uuid "4f122297-8d21-45a6-9389-8291b71ae9ae")
 		)
 		(pin "1b"
 			(uuid "5d029c6a-2b8b-4761-98de-955f105b6b63")
@@ -16599,7 +16583,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "100k"
 			(at 367.03 252.7299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16621,7 +16605,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/26547-0603WAF1002T5E/C25804"
+		(property "Datasheet" "https://jlcpcb.com/partdetail/26546-0603WAF1003T5E/C25803"
 			(at 364.49 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -16642,7 +16626,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C25804"
+		(property "LCSC Part" "C25803"
 			(at 364.49 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -16686,7 +16670,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0603WAF1003T5E"
 			(at 364.49 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -16698,6 +16682,28 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
+			(at 364.49 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Usage" "Pull-up for the U5 (TPS2553-1) FAULT output on USER_RAIL_FAULT (GPIO8). FAULT is open drain and active low, and stays low while U5 is latched off after a short on 3V3_USER. 100k keeps the drain to about 33 uA if it is ever left asserted in sleep."
+			(at 364.49 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Placement" "Not layout-critical. Place anywhere on the USER_RAIL_FAULT net; it is near the MCU for routing convenience."
 			(at 364.49 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -16796,175 +16802,6 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
 					(reference "TP3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 177.8 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "2db8dbfe-ebc2-4b5b-aaf4-5ba8344b709c")
-		(property "Reference" "R9"
-			(at 180.34 67.3099 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0R"
-			(at 180.34 69.8499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 177.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 177.8 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 177.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Usage" "Isolation resistor to isolate the charger from the main data lines going to the esp32, left as 0R (bridged) to allow for setting this up if it causes problems with firmware programming over usb "
-			(at 177.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Placement" ""
-			(at 177.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Product Page" ""
-			(at 177.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier" "JLCPCB"
-			(at 177.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier Part Site" ""
-			(at 177.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at -55.88 -106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" ""
-			(at -55.88 -106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cc5c1e70-3b83-4118-a2f8-b9ecd0db2c3d")
-		)
-		(pin "2"
-			(uuid "9f35e8e0-67cd-4285-8169-2aa8f66efc6b")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
-					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -17725,7 +17562,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7uF"
+		(property "Value" "22uF"
 			(at 439.42 187.96 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17746,7 +17583,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/2131-CL21A475KAQNNNE/C1779"
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C45783"
 			(at 439.42 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -17767,7 +17604,7 @@
 				)
 			)
 		)
-		(property "Usage" "3v3 rail bulk decoupling for MCU. Consolidated onto the same 25V/0805 part used at C15/C316 to cut a duplicate JLCPCB feeder-loading fee."
+		(property "Usage" "U1 3V3 bulk decoupling, as in the module reference circuit"
 			(at 439.42 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -17789,7 +17626,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C1779"
+		(property "LCSC Part" "C45783"
 			(at 439.42 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -17844,7 +17681,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A475KAQNNNE"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 13.97 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -19052,6 +18889,164 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 63.5 186.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "7acfbbe1-b343-4446-89b0-66ed66bf27de")
+		(property "Reference" "C31"
+			(at 66.04 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 66.04 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 63.5 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C51205"
+			(at 63.5 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Usage" "Optional solar hot-plug damper with R25, not fitted. 50 V X7R"
+			(at 63.5 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C51205"
+			(at 63.5 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B475KBHNNNE"
+			(at 63.5 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 63.5 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Product Page" ""
+			(at 63.5 186.69 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "JLCPCB"
+			(at 63.5 186.69 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier Part Site" ""
+			(at 63.5 186.69 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "344c3ac4-b32c-49fd-b7e6-1d914a82d9f5")
+		)
+		(pin "2"
+			(uuid "e647ccf4-a0dc-4557-9baa-4102ef8eb4eb")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 302.26 120.65 180)
 		(unit 1)
@@ -19193,174 +19188,6 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
 					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 439.42 181.61 90)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7e10447a-abe9-4262-84a3-2fed6799ca42")
-		(property "Reference" "C27"
-			(at 439.42 173.99 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10uF"
-			(at 439.42 176.53 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 439.42 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/24d8eb2e4bec5cc4dad0f294a4a8fd8e.pdf?productCode=C96446"
-			(at 439.42 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 439.42 181.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Usage" "3v3 rail bulk decoupling for MCU. Corrected from a 10V-rated part to this 25V-rated part for adequate derating margin."
-			(at 439.42 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "TI Ref" ""
-			(at 439.42 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C96446"
-			(at 439.42 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Product Page" ""
-			(at 439.42 181.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier" "JLCPCB"
-			(at 439.42 181.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier Part Site" "https://www.lcsc.com/product-detail/C96446.html"
-			(at 439.42 181.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 13.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CL10A106MA8NRNC"
-			(at 13.97 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "160f5e30-01f3-4a96-a5b4-f2c1ad38178c")
-		)
-		(pin "2"
-			(uuid "2376c7e3-fde9-40a2-8bc7-89b779698b9a")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
-					(reference "C27")
 					(unit 1)
 				)
 			)
@@ -21031,7 +20858,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "100nF"
 			(at 448.31 196.85 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21041,7 +20868,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "PCM_JLCPCB:C_0402"
 			(at 448.31 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -21052,7 +20879,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10A105KB8NNN"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C307331.html"
 			(at 448.31 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -21073,7 +20900,7 @@
 				)
 			)
 		)
-		(property "Usage" "U1 3V3 decoupling"
+		(property "Usage" "U1 3V3 high-frequency decoupling, nearest the supply pin"
 			(at 448.31 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -21084,7 +20911,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C15849"
+		(property "LCSC Part" "C307331"
 			(at 448.31 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -21095,7 +20922,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 448.31 201.93 90)
 			(hide yes)
 			(show_name no)
@@ -21139,7 +20966,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Site" "https://jlcpcb.com/partdetail/16531-CL10A105KB8NNNC/C15849"
+		(property "Supplier Part Site" ""
 			(at 448.31 201.93 90)
 			(hide yes)
 			(show_name no)
@@ -21492,7 +21319,7 @@
 				)
 			)
 		)
-		(property "Value" "U0TXD"
+		(property "Value" "TX"
 			(at 499.11 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -21647,7 +21474,7 @@
 				)
 			)
 		)
-		(property "Value" "U0RXD"
+		(property "Value" "RX"
 			(at 481.33 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -21698,6 +21525,153 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
 					(reference "TP16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 63.5 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "af96dacb-9c55-4755-bdf0-0a75d36169ed")
+		(property "Reference" "R25"
+			(at 66.04 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2"
+			(at 66.04 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 63.5 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C1854860"
+			(at 63.5 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 175.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C1854860"
+			(at 63.5 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Product Page" ""
+			(at 63.5 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "JLCPCB"
+			(at 63.5 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier Part Site" ""
+			(at 63.5 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay"
+			(at 127 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CRCW12062R20FKEAHP"
+			(at 127 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "44d5074d-8c5c-4fb2-b245-9283f3137213")
+		)
+		(pin "2"
+			(uuid "40e12ee5-4e84-449b-9ff2-926bb82b65c5")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
+					(reference "R25")
 					(unit 1)
 				)
 			)
@@ -21918,6 +21892,83 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
 					(reference "#PWR041")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 63.5 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b8f173f1-391c-4a07-8ded-5a775dbc801e")
+		(property "Reference" "#PWR307"
+			(at 57.15 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 63.5 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 63.5 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "875060c8-be1b-40a6-8e98-f4c5919cf986")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
+					(reference "#PWR307")
 					(unit 1)
 				)
 			)
@@ -22474,176 +22525,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 167.64 54.61 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(fields_autoplaced yes)
-		(uuid "c97ad567-a34c-46ae-86f2-5d7377033624")
-		(property "Reference" "R11"
-			(at 165.1 53.3399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0R"
-			(at 165.1 55.8799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 167.64 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 167.64 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 167.64 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" ""
-			(at 167.64 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Usage" "Isolation resistor to isolate the charger from the main data lines going to the esp32, left as 0R (bridged) to allow for setting this up if it causes problems with firmware programming over usb "
-			(at 167.64 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Placement" ""
-			(at 167.64 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Product Page" ""
-			(at 167.64 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier" "JLCPCB"
-			(at 167.64 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier Part Site" ""
-			(at 167.64 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 401.32 -120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" ""
-			(at 401.32 -120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b938479d-ca0e-4f97-96db-e54b61798f29")
-		)
-		(pin "2"
-			(uuid "82f4c239-4e3c-4e2a-9105-a4a2a48e5364")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
-					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 105.41 60.96 90)
 		(mirror x)
@@ -23017,84 +22898,6 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
 					(reference "TP19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 443.23 181.61 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d6b72293-1d2a-4f4d-af34-cde4e34292f6")
-		(property "Reference" "#PWR064"
-			(at 436.88 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 447.04 181.6099 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 443.23 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 443.23 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 443.23 181.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dea78c2a-6166-43dc-9a5c-0d3b46bfa1ce")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
-					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -24129,18 +23932,16 @@
 			"2045f5e7-7bea-4f27-b935-0e0e64be2c71" "20991697-56e1-4379-ab3d-a9cd99c0d9c4"
 			"22fd7790-2d20-4def-982d-fa2503a401cc" "2484d2c5-48e0-41e9-b597-5c257da3f418"
 			"262579b5-0afa-40ae-accc-3df5f5230c38" "29b273bb-78b0-439f-bc80-9e2b65a62934"
-			"2db8dbfe-ebc2-4b5b-aaf4-5ba8344b709c" "2e9863b9-7209-42e9-b79a-23701e53be85"
-			"2ee5d55e-4918-4cf6-a22f-bb424d0d743e" "35b47bc1-a52c-4c74-93f3-6d8bf7dbc14e"
-			"38be1ff6-4e79-4b97-b936-0a5ad4d81518" "3ab036b3-53af-44cb-8d97-6e7283d2edc4"
-			"3d2ddc9e-3fbd-4012-b176-9ba37edade84" "426f91de-5122-4616-8ab6-f50f2ed67ee4"
-			"477f0cdb-1ab4-4568-8763-e5c8cc64c75b" "4949aae0-dd44-4acf-92a3-26b942c07354"
+			"2e9863b9-7209-42e9-b79a-23701e53be85" "2ee5d55e-4918-4cf6-a22f-bb424d0d743e"
+			"35b47bc1-a52c-4c74-93f3-6d8bf7dbc14e" "38be1ff6-4e79-4b97-b936-0a5ad4d81518"
+			"3ab036b3-53af-44cb-8d97-6e7283d2edc4" "3d2ddc9e-3fbd-4012-b176-9ba37edade84"
+			"426f91de-5122-4616-8ab6-f50f2ed67ee4" "4949aae0-dd44-4acf-92a3-26b942c07354"
 			"495690f8-26dd-4773-ba21-6ce527ae6677" "4a1d7cc0-233a-433b-88ca-11838f8211cf"
-			"4da0db90-76b9-4019-920b-292575998abb" "4eb67f8a-0b8c-475b-a9d1-90df1e077e40"
-			"51387dbd-9408-4b13-9844-a5100b9e90d0" "53d835fa-7a07-477d-990b-08d141ebb0de"
-			"543982cf-e908-4943-af8d-414336c2616d" "5a2e990b-66e9-42a5-b905-53f157ac27cc"
-			"5b2d0a3f-3da5-47e4-b92e-b18a97e6ce7e" "5dd9b8f6-d6c2-403f-ba97-3b01c3c3456e"
-			"6076b156-688a-48b1-8c84-7d51a845bdf9" "61e5df25-6659-4f7e-9b83-571d0c6405e3"
-			"6407849c-bf0a-4210-a99c-39ed362ea8a9" "64d4507e-ca06-46b6-a7c9-74f47fa02484"
+			"4eb67f8a-0b8c-475b-a9d1-90df1e077e40" "51387dbd-9408-4b13-9844-a5100b9e90d0"
+			"53d835fa-7a07-477d-990b-08d141ebb0de" "543982cf-e908-4943-af8d-414336c2616d"
+			"5a2e990b-66e9-42a5-b905-53f157ac27cc" "5b2d0a3f-3da5-47e4-b92e-b18a97e6ce7e"
+			"5dd9b8f6-d6c2-403f-ba97-3b01c3c3456e" "6076b156-688a-48b1-8c84-7d51a845bdf9"
+			"61e5df25-6659-4f7e-9b83-571d0c6405e3" "6407849c-bf0a-4210-a99c-39ed362ea8a9"
 			"65da2968-c1de-4f72-9f15-1a607221b3c5" "7425a957-a6ec-4fce-8c1a-3cdb0295ae99"
 			"7c462d99-e96f-46bc-baf0-e4c75261ee12" "7ecd5077-87b1-4e54-b2da-b566d1c39464"
 			"8d5fd194-15f9-4476-a857-0d827b002f1e" "8e1316c0-e01a-45d1-895e-28b81535a129"
@@ -24153,15 +23954,14 @@
 			"b87ac647-dd01-401f-92ec-0e739ec0e849" "b9b080a0-714e-4b02-8f8d-1230c89a5503"
 			"b9ee5777-eb53-430f-a918-c71e5814be16" "c136219d-5d39-47f7-bfc3-cf08d401a208"
 			"c1d16c50-9d26-49b0-aa14-a6f2d31d1ad1" "c4028184-77df-4517-b0d5-7c1f73e60328"
-			"c97ad567-a34c-46ae-86f2-5d7377033624" "ca8d7bba-8cdd-4e4d-8f0b-b517022afe6f"
-			"caff168a-4a3b-475f-bc49-fb665b8a73ab" "cb0c844c-791e-41e8-8d89-fb7f562d2ac5"
-			"ccfdb67e-50fd-4f3f-be31-3562592347c7" "d2ecb117-e520-49d6-9422-389d68507afc"
-			"d355a610-7a42-48dd-b434-05e55a168261" "deab7e94-508f-42ce-ba6d-6bf896cfc192"
-			"ded29b90-9526-4eae-9f93-b7c5405af60f" "df50ceda-4ebb-4a0a-8378-4cf9a5742ca6"
-			"e1bdc16c-16ac-4581-a38b-7f126b23970c" "e503b9c2-2e81-439a-866b-1cc8e7cd67e5"
-			"e5e6af73-df46-4021-93ac-e6eedb4fed7b" "e716150b-757e-4275-a3b3-279b15a1a181"
-			"eabd7a9d-ad55-4c2b-baed-74afc9ec0a6e" "f291e351-1606-48da-8cd2-f7ac5728e1f2"
-			"f9690d93-9d7b-48d2-904a-3ce09b9c6d68"
+			"ca8d7bba-8cdd-4e4d-8f0b-b517022afe6f" "caff168a-4a3b-475f-bc49-fb665b8a73ab"
+			"cb0c844c-791e-41e8-8d89-fb7f562d2ac5" "ccfdb67e-50fd-4f3f-be31-3562592347c7"
+			"d2ecb117-e520-49d6-9422-389d68507afc" "d355a610-7a42-48dd-b434-05e55a168261"
+			"deab7e94-508f-42ce-ba6d-6bf896cfc192" "ded29b90-9526-4eae-9f93-b7c5405af60f"
+			"df50ceda-4ebb-4a0a-8378-4cf9a5742ca6" "e1bdc16c-16ac-4581-a38b-7f126b23970c"
+			"e503b9c2-2e81-439a-866b-1cc8e7cd67e5" "e5e6af73-df46-4021-93ac-e6eedb4fed7b"
+			"e716150b-757e-4275-a3b3-279b15a1a181" "eabd7a9d-ad55-4c2b-baed-74afc9ec0a6e"
+			"f291e351-1606-48da-8cd2-f7ac5728e1f2" "f9690d93-9d7b-48d2-904a-3ce09b9c6d68"
 		)
 	)
 	(group "GPIO Headers"
@@ -24344,7 +24144,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "bf276da2-a934-469c-a14b-6d2edeb698fa")
-		(property "Sheetname" "TPS631000 Power Regulation"
+		(property "Sheetname" "TPS Power Regulation"
 			(at 220.98 253.2884 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24355,7 +24155,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "sheets/TPS631000_PowerRegulation_v2.kicad_sch"
+		(property "Sheetfile" "sheets/TPS63070_PowerRegulation_v2.kicad_sch"
 			(at 220.98 300.3046 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -45,7 +45,7 @@ shorted as shipped.
 This mirrors the SparkFun QwiicBus reference layout, and it exists for one reason: to leave the
 door open for powering hungrier sensors — soil-moisture ADCs, for example — at something other
 than 3.3V, without a board revision. Cut `JP2` and `JP3` and `VCC_2` is fully isolated from this
-board's own supply and ground. An unpopulated 3-pin header, `J2` (`VCC_2 INJ`), sits on that same net pair, ready to accept
+board's own supply and ground. An unpopulated 3-pin header, `J2` (`GRN INJ`), sits on that same net pair, ready to accept
 an external 5V or 12V boost converter once the jumpers are cut. Its pins are `3V3_SYS` (1),
 `VCC_2` (2) and the `VCC_2` return (3).
 
@@ -94,32 +94,17 @@ before connecting. On `J4`, pin 1 is `BATT+` (`VBAT_RAW`) and pin 2 is `BATT−`
 return). JST-PH battery cables aren't universally standardized across vendors, and a mismatched
 cable is one of the few ways to damage the board despite the onboard protection.
 
-## The charger is disconnected from the USB data lines by default
+## The charger is not connected to the USB data lines
 
 The USB-C D+ and D- lines are shared. Each one meets the ESD diode `D5` and the MCU's native USB
-peripheral. The charger's BC1.2 detection input has pads for a third branch. The branches join at
-`D5` itself, whose footprint carries the junction internally so the clamp sits at a single star
-point.
+peripheral. The two branches join at `D5` itself, whose footprint carries the junction internally
+so the clamp sits at a single star point.
 
-The charger's branch runs through `R9` (D+) and `R11` (D-). **These positions are unpopulated.**
-They are empty 0603 pads, excluded from the assembly BOM, so the charger does not connect to the
-USB data lines on a stock board. This keeps its input capacitance and detection signalling off
-the bus, which matters during firmware flashing over the native USB port.
-
-The charger therefore gets no BC1.2 detection from the host. Its input current limit does not
-depend on that: the hardware clamp on `ILIM_HIZ` still caps the input at roughly 2 A. To bring
-detection back, hand-solder a 10 kΩ 0603 resistor onto each pad.
-
-`JUMP_CHGR_GND2` is a three-way solder jumper that grounds the charger-side pins: bridge the
-centre pad to one outer pad to ground D+, to the other to ground D-. The datasheet does not say
-whether unused D+/D- pins should float or be grounded. They are analog I/O pins, so grounding
-them gives a defined state, but it is optional.
-
-:::warning Leave R9 and R11 empty before you ground
-Bridging `JUMP_CHGR_GND2` while a resistor is fitted on `R9` or `R11` shorts that live USB data
-line to ground and kills the port. Close the jumper only while both positions are empty. Nothing
-on the board prevents this, so neither DRC nor the ratsnest will flag the mistake.
-:::
+The charger's D+ and D- pins are left unconnected, so the charger does not load the bus or disturb
+USB during firmware flashing over the native USB port. The charger therefore gets no BC1.2
+detection from the host. Testing showed that this detection does not work on this design, and the
+design does not need it. The input current limit does not depend on it: the hardware clamp on
+`ILIM_HIZ` still caps the input at roughly 2 A.
 
 ## Thermistors are required, not optional, for full charger/fuel-gauge behavior
 
