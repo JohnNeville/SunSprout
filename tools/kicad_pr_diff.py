@@ -7,9 +7,10 @@ and the part that needs image libraries can run on the plain runner:
   export  <tree> <outdir>        run kicad-cli on every project under <tree>/hardware
                                  (netlist XML, schematic PDF, per-layer PCB PDFs)
                                  and copy each .kicad_pcb for the textual PCB diff.
-  report  <base_out> <head_out> <outdir> [--asset-url-prefix URL]
-                                 compare two export directories and write
-                                 <outdir>/comment.md plus overlay PNGs in <outdir>/img/.
+  report  <base_out> <head_out> <outdir> [--footer TEXT]
+                                 compare two export directories and write <outdir>/comment.md
+                                 (short, for the PR), <outdir>/full.md and overlay PNGs in
+                                 <outdir>/img/ (full detail, for the workflow artifact).
 
 Visual diffs are overlays: black = unchanged, red = only in the PR, cyan = only in the base.
 Text diffs: schematic components and nets (from the netlist, so they follow what is
@@ -175,8 +176,17 @@ def ref_key(ref):
     return (m.group(1), int(m.group(2)), m.group(3)) if m else (ref, 0, "")
 
 
-def diff_netlists(base, head):
-    """Returns (summary_lines, detail_lines)."""
+KEY_PROPS = ("LCSC Part",)
+
+
+def _list(refs, n=12):
+    refs = list(refs)
+    return ", ".join(refs[:n]) + (f" +{len(refs) - n} more" if len(refs) > n else "")
+
+
+def diff_netlists(base, head, compact=False):
+    """Returns (summary, lines). compact=True gives the short PR-comment form: no datasheet or
+    free-text property noise, no sheet moves, no unnamed nets, long lists truncated."""
     out = []
     bc, hc = base["comps"], head["comps"]
     added = sorted(set(hc) - set(bc), key=ref_key)
@@ -186,13 +196,18 @@ def diff_netlists(base, head):
         b, h = bc[ref], hc[ref]
         deltas = []
         for k in ("value", "footprint", "lib"):
+            if compact and k == "lib":
+                continue
             if b[k] != h[k]:
-                deltas.append(f"{k} `{b[k]}` → `{h[k]}`")
+                deltas.append(f"{k} `{_short(b[k].split(':')[-1] if k == 'footprint' else b[k])}` → "
+                              f"`{_short(h[k].split(':')[-1] if k == 'footprint' else h[k])}`")
         for k in sorted(set(b["props"]) | set(h["props"])):
+            if compact and k not in KEY_PROPS:
+                continue
             bv, hv = b["props"].get(k) or "", h["props"].get(k) or ""
             if bv != hv:
                 deltas.append(f"{k} `{_short(bv)}` → `{_short(hv)}`")
-        if b["sheet"] != h["sheet"]:
+        if b["sheet"] != h["sheet"] and not compact:
             deltas.append(f"sheet `{b['sheet']}` → `{h['sheet']}`")
         if deltas:
             changed.append((ref, deltas))
@@ -200,52 +215,75 @@ def diff_netlists(base, head):
     def line(ref, c):
         return f"`{ref}` {c['value']} ({c['lib']}, `{c['footprint'].split(':')[-1]}`) on `{c['sheet']}`"
 
-    if added:
-        out.append(f"**Components added ({len(added)})**")
-        out += [f"- ➕ {line(r, hc[r])}" for r in added]
-    if removed:
-        out.append(f"**Components removed ({len(removed)})**")
-        out += [f"- ➖ {line(r, bc[r])}" for r in removed]
-    if changed:
-        out.append(f"**Components changed ({len(changed)})**")
-        out += [f"- `{r}`: " + "; ".join(d) for r, d in changed]
+    if compact:
+        if added:
+            out.append(f"- ➕ **Added ({len(added)}):** " + _list(f"`{r}` {hc[r]['value']}" for r in added))
+        if removed:
+            out.append(f"- ➖ **Removed ({len(removed)}):** " + _list(f"`{r}` {bc[r]['value']}" for r in removed))
+        if changed:
+            out.append(f"- ✏️ **Changed ({len(changed)}):**")
+            out += [f"  - `{r}`: " + "; ".join(d) for r, d in changed[:10]]
+            if len(changed) > 10:
+                out.append(f"  - … {len(changed) - 10} more")
+    else:
+        if added:
+            out.append(f"**Components added ({len(added)})**")
+            out += [f"- ➕ {line(r, hc[r])}" for r in added]
+        if removed:
+            out.append(f"**Components removed ({len(removed)})**")
+            out += [f"- ➖ {line(r, bc[r])}" for r in removed]
+        if changed:
+            out.append(f"**Components changed ({len(changed)})**")
+            out += [f"- `{r}`: " + "; ".join(d) for r, d in changed]
 
     # Nets. Named nets compare by name. Unnamed nets (Net-(R1-Pad1)) get their name from their
     # members, so a rename is not a change: compare those by member set instead.
     bn, hn = base["nets"], head["nets"]
     net_lines = []
+    pins = (lambda x: _list(sorted(x, key=_pin_key), 4)) if compact else \
+        (lambda x: ", ".join(sorted(x, key=_pin_key)))
     for name in sorted(set(bn) | set(hn)):
         if UNNAMED.match(name):
             continue
         b, h = bn.get(name), hn.get(name)
         if b is None:
-            net_lines.append(f"- ➕ net `{name}`: {', '.join(sorted(h, key=_pin_key))}")
+            net_lines.append(f"- ➕ `{name}`: {pins(h)}")
         elif h is None:
-            net_lines.append(f"- ➖ net `{name}`: {', '.join(sorted(b, key=_pin_key))}")
+            net_lines.append(f"- ➖ `{name}`: {pins(b)}")
         elif b != h:
-            plus, minus = sorted(h - b, key=_pin_key), sorted(b - h, key=_pin_key)
+            plus, minus = h - b, b - h
             parts = []
             if plus:
-                parts.append("+ " + ", ".join(plus))
+                parts.append("+ " + pins(plus))
             if minus:
-                parts.append("− " + ", ".join(minus))
+                parts.append("− " + pins(minus))
             net_lines.append(f"- `{name}`: " + "  ".join(parts))
     bu = {frozenset(v) for k, v in bn.items() if UNNAMED.match(k)}
     hu = {frozenset(v) for k, v in hn.items() if UNNAMED.match(k)}
+    if compact:
+        bu = hu = set()
     for s in sorted(hu - bu, key=lambda s: sorted(s)):
         net_lines.append(f"- ➕ unnamed net: {', '.join(sorted(s, key=_pin_key))}")
     for s in sorted(bu - hu, key=lambda s: sorted(s)):
         net_lines.append(f"- ➖ unnamed net: {', '.join(sorted(s, key=_pin_key))}")
     if net_lines:
-        out.append(f"**Net connectivity changes ({len(net_lines)})**")
-        out += net_lines
+        if compact:
+            out.append(f"- 🔌 **Nets changed ({len(net_lines)}):**")
+            out += ["  " + l for l in net_lines[:12]]
+            if len(net_lines) > 12:
+                out.append(f"  - … {len(net_lines) - 12} more")
+        else:
+            out.append(f"**Net connectivity changes ({len(net_lines)})**")
+            out += net_lines
 
     bs = {n for _, n in base["sheets"]}
     hs = {n for _, n in head["sheets"]}
-    for s in sorted(hs - bs):
-        out.insert(0, f"- ➕ sheet `{s}`")
-    for s in sorted(bs - hs):
-        out.insert(0, f"- ➖ sheet `{s}`")
+    for sn in sorted(hs - bs):
+        out.insert(0, f"- ➕ sheet `{sn}`")
+    for sn in sorted(bs - hs):
+        out.insert(0, f"- ➖ sheet `{sn}`")
+    if compact and not (added or removed or changed or net_lines):
+        out = []  # sheet renames alone are not a change
     summary = (f"{len(added)} added, {len(removed)} removed, {len(changed)} changed components; "
                f"{len(net_lines)} net changes")
     return (summary if out else None), out
@@ -410,7 +448,59 @@ def diff_pcbs(base, head):
     return out
 
 
-# ------------------------------------------------------------------------ image diff
+def summarize_pcb(base, head):
+    """Short PR-comment form of the PCB diff: refdes lists and per-net totals, no coordinates."""
+    out = []
+    bf, hf = base["footprints"], head["footprints"]
+    added = sorted(set(hf) - set(bf), key=ref_key)
+    removed = sorted(set(bf) - set(hf), key=ref_key)
+    if added:
+        out.append(f"- ➕ **Footprints added ({len(added)}):** " + _list(f"`{r}` {hf[r]['value']}" for r in added))
+    if removed:
+        out.append(f"- ➖ **Footprints removed ({len(removed)}):** " + _list(f"`{r}` {bf[r]['value']}" for r in removed))
+    groups = {"moved": [], "rotated": [], "flipped": [], "footprint/value changed": []}
+    for r in sorted(set(bf) & set(hf), key=ref_key):
+        b, h = bf[r], hf[r]
+        if b["layer"] != h["layer"]:
+            groups["flipped"].append(f"`{r}`")
+        elif math.hypot(h["x"] - b["x"], h["y"] - b["y"]) > POS_EPS:
+            groups["moved"].append(f"`{r}`")
+        if abs((h["rot"] - b["rot"] + 180) % 360 - 180) > 0.01:
+            groups["rotated"].append(f"`{r}`")
+        if b["name"] != h["name"] or b["value"] != h["value"]:
+            groups["footprint/value changed"].append(f"`{r}`")
+    for k, v in groups.items():
+        if v:
+            out.append(f"- ✏️ **{k.capitalize()} ({len(v)}):** " + _list(v))
+    per_net = defaultdict(float)
+    for k in set(base["length"]) | set(head["length"]):
+        per_net[k[0]] += head["length"].get(k, 0.0) - base["length"].get(k, 0.0)
+    nets = sorted(((n, d) for n, d in per_net.items() if abs(d) > 0.05), key=lambda x: -abs(x[1]))
+    if nets:
+        out.append(f"- 🛤️ **Routing changed on {len(nets)} nets:** " + _list(
+            (f"`{n or '(no net)'}` {d:+.1f} mm" for n, d in nets), 5))
+    vr = {n: head["vias"].get(n, 0) - base["vias"].get(n, 0) for n in set(base["vias"]) | set(head["vias"])}
+    vr = {n: d for n, d in vr.items() if d}
+    if vr:
+        tot = sum(vr.values())
+        out.append(f"- ⚫ **Vias {tot:+d}** across {len(vr)} nets" if tot else
+                   f"- ⚫ **Vias reassigned** on {len(vr)} nets")
+    zr = [k for k in set(base["zones"]) | set(head["zones"]) if head["zones"].get(k, 0) != base["zones"].get(k, 0)]
+    if zr:
+        out.append("- 🟦 **Zones changed:** " + _list(sorted({f"`{n or '(no net)'}`" for n, _ in zr}), 6))
+    na, nr = sorted(head["nets"] - base["nets"]), sorted(base["nets"] - head["nets"])
+    if na:
+        out.append("- ➕ **Nets added:** " + _list(f"`{n}`" for n in na))
+    if nr:
+        out.append("- ➖ **Nets removed:** " + _list(f"`{n}`" for n in nr))
+    if base["outline"] != head["outline"]:
+        out.append("- ⚠️ **Board outline changed**")
+    if base["stackup"] != head["stackup"]:
+        out.append("- ⚠️ **Stackup changed**")
+    return out
+
+
+# ---------------------------------------------------------------------- image diff
 
 
 def rasterize(pdf: Path, dpi: int, outprefix: Path):
@@ -532,42 +622,36 @@ def _cluster(mask, merge_gap):
 
 
 def cmd_report(args):
+    """Writes comment.md (short, for the PR), full.md (everything, images linked relatively) and
+    img/ (overlays), all meant to be uploaded together as the workflow artifact."""
     base_out, head_out, out = Path(args.base_out), Path(args.head_out), Path(args.outdir)
     img = out / "img"
     img.mkdir(parents=True, exist_ok=True)
     work = out / "work"
     work.mkdir(exist_ok=True)
-    prefix = args.asset_url_prefix.rstrip("/") + "/" if args.asset_url_prefix else None
     bm = json.loads((base_out / "manifest.json").read_text()) if (base_out / "manifest.json").exists() else {}
     hm = json.loads((head_out / "manifest.json").read_text()) if (head_out / "manifest.json").exists() else {}
 
-    def image_md(path, alt):
-        if prefix:
-            return f"![{alt}]({prefix}{path.name})"
-        return f"*(image `{path.name}` is in the workflow artifact)*"
-
-    sections, any_change = [], False
+    short, full, any_change = [], [], False
     for proj in sorted(set(bm) | set(hm)):
         b, h = bm.get(proj), hm.get(proj)
-        title = f"### {proj}"
-        if b is None:
-            sections.append(f"{title}\n\nNew project in this PR.\n")
+        if b is None or h is None:
+            msg = "New project in this PR." if b is None else "Project removed in this PR."
+            short.append(f"### {proj}\n\n{msg}\n")
+            full.append(f"### {proj}\n\n{msg}\n")
             any_change = True
             continue
-        if h is None:
-            sections.append(f"{title}\n\nProject removed in this PR.\n")
-            any_change = True
-            continue
-        parts = []
+        s_short, s_full, p_short, p_full = [], [], [], []
+        changed_sheets, changed_layers = [], []
 
-        # Schematic: text diff then page overlays.
-        sch_summary, sch_lines = None, []
+        # Schematic: text diff, then page overlays.
         bn, hn = base_out / proj / "netlist.xml", head_out / proj / "netlist.xml"
-        sheets_h, sheets_b = [], []
+        sheets_b, sheets_h = [], []
         if bn.exists() and hn.exists():
             nb, nh = load_netlist(bn), load_netlist(hn)
             sheets_b, sheets_h = nb["sheets"], nh["sheets"]
-            sch_summary, sch_lines = diff_netlists(nb, nh)
+            _, s_short = diff_netlists(nb, nh, compact=True)
+            _, s_full = diff_netlists(nb, nh)
         sch_imgs = []
         bpdf, hpdf = base_out / proj / "schematic.pdf", head_out / proj / "schematic.pdf"
         if bpdf.exists() and hpdf.exists():
@@ -579,77 +663,73 @@ def cmd_report(args):
                 bnames = [f"/page {i + 1}" for i in range(len(bp))]
                 hnames = [f"/page {i + 1}" for i in range(len(hp))]
             bmap, hmap = dict(zip(bnames, bp)), dict(zip(hnames, hp))
-            for name in [n for n in hnames] + [n for n in bnames if n not in hmap]:
+            for name in hnames + [n for n in bnames if n not in hmap]:
                 tag = re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_") or "root"
                 o = img / f"{proj}-sch-{tag}.png"
                 res = overlay(bmap.get(name), hmap.get(name), o, img, f"{proj}-sch-{tag}", max_crops=3)
                 if res:
                     sch_imgs.append((name, o, res))
-        if sch_lines or sch_imgs:
-            parts.append(f"#### Schematic" + (f" — {sch_summary}" if sch_summary else ""))
-            if sch_lines:
-                parts.append("<details><summary>Component and net changes</summary>\n\n"
-                             + "\n".join(sch_lines) + "\n\n</details>\n")
+                    changed_sheets.append(f"`{name.strip('/') or '/'}`")
+        if s_short:
+            s_short.append("- 🖼️ **Changed sheets:** " + ", ".join(changed_sheets)) if changed_sheets else None
+        if s_full or sch_imgs:
+            s_full = s_full + ["\n**Sheet overlays**"] if s_full else ["**Sheet overlays**"]
             for name, o, (frac, crops, n) in sch_imgs:
-                body = image_md(o, f"{proj} {name}")
-                for c in crops:
-                    body += "\n\n" + image_md(c, f"{proj} {name} detail")
-                parts.append(f"<details open><summary>Sheet <code>{name}</code> — {n} changed "
-                             f"area{'s' if n != 1 else ''}</summary>\n\n{body}\n\n</details>\n")
+                s_full.append(f"\n*{name}* — {n} changed area{'s' if n != 1 else ''}\n\n"
+                              + "\n\n".join(f"![]({c.relative_to(out)})" for c in [o] + crops))
 
         # PCB.
-        pcb_lines = []
         bb, hb = base_out / proj / "board.kicad_pcb", head_out / proj / "board.kicad_pcb"
         if bb.exists() and hb.exists():
-            pcb_lines = diff_pcbs(load_pcb(bb), load_pcb(hb))
-        pcb_imgs = []
+            pb, ph = load_pcb(bb), load_pcb(hb)
+            p_short, p_full = summarize_pcb(pb, ph), diff_pcbs(pb, ph)
         bl, hl = dict(b.get("layers", [])), dict(h.get("layers", []))
+        pcb_imgs = []
         for layer in list(hl) + [l for l in bl if l not in hl]:
             if layer not in bl or layer not in hl:
-                pcb_imgs.append((layer, None, "layer added/removed"))
+                changed_layers.append(f"`{layer}` (added/removed)")
                 continue
             bp = rasterize(base_out / proj / bl[layer], 300, work / f"{proj}-{layer}-base")
             hp = rasterize(head_out / proj / hl[layer], 300, work / f"{proj}-{layer}-head")
             if not bp or not hp:
                 continue
-            o = img / f"{proj}-pcb-{layer.replace('.', '_')}.png"
-            res = overlay(bp[0], hp[0], o, img, f"{proj}-pcb-{layer.replace('.', '_')}", max_crops=3)
+            tag = layer.replace(".", "_")
+            o = img / f"{proj}-pcb-{tag}.png"
+            res = overlay(bp[0], hp[0], o, img, f"{proj}-pcb-{tag}", max_crops=3)
             if res:
                 pcb_imgs.append((layer, o, res))
-        if pcb_lines or pcb_imgs:
-            parts.append("#### PCB")
-            if pcb_lines:
-                parts.append("<details open><summary>Footprint, routing and net changes</summary>\n\n"
-                             + "\n".join(pcb_lines) + "\n\n</details>\n")
-            for layer, o, res in pcb_imgs:
-                if o is None:
-                    parts.append(f"- Layer `{layer}`: {res}\n")
-                    continue
-                frac, crops, n = res
-                body = image_md(o, f"{proj} {layer}")
-                for c in crops:
-                    body += "\n\n" + image_md(c, f"{proj} {layer} detail")
-                parts.append(f"<details><summary>Layer <code>{layer}</code> — {n} changed "
-                             f"area{'s' if n != 1 else ''}</summary>\n\n{body}\n\n</details>\n")
-        if parts:
-            any_change = True
-            sections.append(title + "\n\n" + "\n".join(parts))
+                changed_layers.append(f"`{layer}`")
+        if p_short and changed_layers:
+            p_short.append("- 🖼️ **Changed layers:** " + ", ".join(changed_layers))
+        if p_full or pcb_imgs:
+            p_full = p_full + ["\n**Layer overlays**"] if p_full else ["**Layer overlays**"]
+            for layer, o, (frac, crops, n) in pcb_imgs:
+                p_full.append(f"\n*{layer}* — {n} changed area{'s' if n != 1 else ''}\n\n"
+                              + "\n\n".join(f"![]({c.relative_to(out)})" for c in [o] + crops))
 
-    legend = ("Overlay colours: **red** = added in this PR, **cyan** = removed, black = unchanged. "
-              "Orange boxes frame the changed areas.")
+        for lines_s, lines_f, label in ((s_short, s_full, "Schematic"), (p_short, p_full, "PCB")):
+            if lines_s or lines_f:
+                any_change = True
+                short.append(f"### {proj} — {label}\n\n" + "\n".join(lines_s) + "\n")
+                full.append(f"### {proj} — {label}\n\n" + "\n".join(lines_f) + "\n")
+
+    legend = ("Overlay colours: **red** = added, **cyan** = removed, black = unchanged; "
+              "orange boxes frame changed areas.")
+    head_md = f"{MARKER}\n## KiCad design diff\n\n"
     if any_change:
-        body = f"{MARKER}\n## KiCad design diff\n\n{legend}\n\n" + "\n".join(sections)
+        body = head_md + "\n".join(short)
+        full_body = head_md + legend + "\n\n" + "\n".join(full)
     else:
-        body = f"{MARKER}\n## KiCad design diff\n\nNo schematic or PCB changes against the merge base.\n"
-    footer = f"\n---\n<sub>{args.footer}</sub>\n" if args.footer else ""
+        body = full_body = head_md + "No schematic or PCB changes against the merge base.\n"
+    footer = f"\n<sub>{args.footer}</sub>\n" if args.footer else ""
     if len(body) + len(footer) > COMMENT_LIMIT:
-        body = body[: COMMENT_LIMIT - 400] + ("\n\n… *comment truncated; the full images are in the "
-                                              "workflow artifact.*\n")
+        body = body[: COMMENT_LIMIT - 400] + "\n\n… *truncated; see the full report in the artifact.*\n"
     (out / "comment.md").write_text(body + footer)
+    (out / "full.md").write_text(full_body)
     (out / "changed").write_text("1" if any_change else "0")
     shutil.rmtree(work, ignore_errors=True)
-    print(f"report: {'changes' if any_change else 'no changes'}; {len(list(img.glob('*.png')))} images; "
-          f"{len(body)} chars")
+    print(f"report: {'changes' if any_change else 'no changes'}; comment {len(body)} chars, "
+          f"full {len(full_body)} chars, {len(list(img.glob('*.png')))} images")
 
 
 def main():
@@ -663,7 +743,6 @@ def main():
     r.add_argument("base_out")
     r.add_argument("head_out")
     r.add_argument("outdir")
-    r.add_argument("--asset-url-prefix", default="")
     r.add_argument("--footer", default="")
     r.set_defaults(fn=cmd_report)
     a = ap.parse_args()
