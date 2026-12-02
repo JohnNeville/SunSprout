@@ -35,7 +35,7 @@
 			)
 		)
 	)
-	(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at U202. Pins 4 and 6 (IO3, IO4) are unused."
+	(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at D201. Pins 4 and 6 (IO3, IO4) are unused."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
