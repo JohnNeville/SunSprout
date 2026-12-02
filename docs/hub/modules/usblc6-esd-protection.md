@@ -58,22 +58,21 @@ diode. It protects the power line, not the data lines.
 
 ### The star point on D+ and D-
 
-Each data line meets three places at `D5`: the connector, the MCU and, through its isolation
-resistor, the charger. A clamp works from one point. If the line branched somewhere else on the
+Each data line meets two places at `D5`: the connector and the MCU. A clamp works from one point. If the line branched somewhere else on the
 board, a discharge would reach part of the circuit before the clamp saw it.
 
 An earlier revision made that junction with a separate net tie component. The tie carried its own
 footprint and its own reference, and the joint sat next to `D5` rather than inside it.
 
 The board now uses `project:USBLC6-4SC6-ES_WIthNetTie`, a local footprint that builds the
-junction into the part. Pins 1 and 3 each split into three pads — `1a`/`1b`/`1c` and
-`3a`/`3b`/`3c` — declared to KiCad as two tie groups:
+junction into the part. Pins 1 and 3 each split into two pads — `1a`/`1b` and
+`3a`/`3b` — declared to KiCad as two tie groups:
 
 ```
-(net_tie_pad_groups "1a,1b,1c" "3a,3b,3c")
+(net_tie_pad_groups "1a,1b" "3a,3b")
 ```
 
-Each branch lands on its own pad, so the three nets join at the die pin itself. The separate net
+Each branch lands on its own pad, so the two branches join at the die pin itself. The separate net
 tie component is gone. DRC accepts the shorted pads because the footprint declares the groups;
 without that declaration it would report the joins as errors.
 
@@ -90,18 +89,10 @@ are on the board. The board ships without the resistors, so the lines run direct
 The footprints stay available. If a build shows signal-integrity problems on the USB port, the
 resistors can be fitted without a board change.
 
-## Charger isolation resistors
+## Charger data pins
 
-| Reference | Value | Status |
-|---|---|---|
-| `R9` | DNP | Connects the charger D+ input to the shared data line. The schematic value is 0 Ω. |
-| `R11` | DNP | Connects the charger D- input to the shared data line. The schematic value is 0 Ω. |
-
-The charger and the MCU would share the two data lines. The footprints are on the board, but the
-parts are not fitted, so the charger is disconnected from the USB data path by default. This
-keeps the charger's detection input from loading or disturbing USB traffic, including during
-firmware flashing.
-
-With the pads empty the charger gets no BC1.2 signalling from the host. Fit a resistor on each
-pad to bring it back. See the [charger notes](bq25798-charger.md#usb-data-line-isolation) for the
-effect on the input current limit.
+The charger's `D+` and `D-` pins (`U8` pins 6 and 7) are not connected to anything. The board has
+no path from the USB data lines to the charger, so the charger cannot load or disturb USB traffic,
+including during firmware flashing. Testing showed that charger detection from the host does not
+work on this design, and the design does not need it. See the
+[charger notes](bq25798-charger.md#usb-data-line-isolation).

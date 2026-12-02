@@ -307,20 +307,18 @@ constant of about 20 ms.
 The charger reads the USB D+ and D- lines for BC1.2 charger detection. The MCU also uses these
 lines for its native USB port.
 
-`R9` (D+) and `R11` (D-) are **unpopulated**. They are empty 0603 pads that would connect the
-shared data lines to the charger pins. With nothing fitted, the charger is disconnected from the
-USB bus and cannot load or disturb USB enumeration, which matters when flashing over the native
-USB port.
+The charger's `D+` and `D-` pins (pins 6 and 7) are not connected: they float, and the board has no
+pads or resistors for them. The charger is cut off from the USB bus, so it cannot load or disturb
+USB enumeration, which matters when flashing over the native USB port.
 
 The charger therefore sees no BC1.2 signalling from the host, and its D+/D- detection cannot
 identify the adapter. The input current limit does not rely on it: the hardware clamp set by
-`R302`/`R303` on `ILIM_HIZ` still caps the input at roughly 2 A. The charger data pins
-are left floating, and bench boards work this way.
+`R302`/`R303` on `ILIM_HIZ` still caps the input at roughly 2 A.
 
-The first prototype (commit `1645733`) fitted 0 Ω links in these positions. They caused USB enumeration failures (`error -71` disconnect loops) when flashing over the native USB port, and removing them fixed it. Testing 10 kΩ in these positions is tracked in `hardware/hub/TODO.md`.
-
-To restore charger detection, fit a resistor on each pad. Use 10 kΩ if you want the charger
-isolated from the signal path.
+The first prototype (commit `1645733`) fitted 0 Ω links between the data lines and the charger.
+They caused USB enumeration failures (`error -71` disconnect loops) when flashing over the native
+USB port, and removing them fixed it. Testing showed that charger detection from the host does not
+work on this design, and the design does not need it, so revision 2.0 removes the connection.
 
 ## Charge enable
 

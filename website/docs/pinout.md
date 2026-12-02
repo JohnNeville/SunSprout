@@ -46,7 +46,7 @@ by [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) 
 | GPIO11 | U0TXD | Fixed | No | — | Debug console UART, also routed to J8 |
 | GPIO12 | U0RXD | Fixed | No | — | Debug console UART, also routed to J8 |
 | USB_D− | USB_DN | Fixed | No | R7, 22Ω series | Native USB peripheral. The series resistor Espressif recommends. |
-| USB_D+ | USB_DP | Fixed | No | R8, 22Ω series | Native USB peripheral. The charger's BC1.2 detection input can be connected via R9/R11, which ship unpopulated. See [Notes](notes.md#the-charger-is-disconnected-from-the-usb-data-lines-by-default). |
+| USB_D+ | USB_DP | Fixed | No | R8, 22Ω series | Native USB peripheral. The charger's D+/D- pins are not connected. See [Notes](notes.md#the-charger-is-not-connected-to-the-usb-data-lines). |
 | GPIO15 | Reserved — in-package PSRAM chip-select | Reserved | No | — | Consumed inside the module, not by this board. See below. |
 | GPIO16–22 | Not exposed | Reserved | — | — | Internal to the module, not broken out |
 | GPIO23 | EN_3V3_USER | Assigned | No | R23 100kΩ pull-down to GND | Enables the switched 3V3_USER rail; defaults OFF at power-up |
@@ -112,25 +112,25 @@ the pin, at the cost of the PSRAM.
 
 The bottom side of the SunSproutHub PCB breaks out key electrical nodes as circular surface-mount test pads for multimeter and oscilloscope probing during testing and verification:
 
-| Test Point | Signal / Net | Function & Description | Category |
-|---|---|---|---|
-| **TP17** | `U0TXD` | ESP32-C5 primary UART console transmit | Debug / Serial |
-| **TP16** | `U0RXD` | ESP32-C5 primary UART console receive | Debug / Serial |
-| **TP18** | `BOOT` (`BTN1_NODE`) | Download boot mode strap (GPIO28) | Control / Strap |
-| **TP19** | `RESET` (`RESET_NODE`) | Hardware reset line (`CHIP_PU` / `EN`) | Control / Power |
-| **TP2** | `SDA_INT` | Internal `LP_I2C` bus data line (GPIO2) | Internal I2C |
-| **TP3** | `SCL_INT` | Internal `LP_I2C` bus clock line (GPIO3) | Internal I2C |
-| **TP8** | `3V3_SYS` | Always-on 3.3V system supply from the buck-boost regulator (U4) | Power Rail |
-| **TP7** | `3V3_USER` | Switched 3.3V user rail (via load switch U5) feeding the user I2C devices, J7, J8, J203 and the 8P8C jacks | Power Rail |
-| **TP12** | `SYS_RAIL` | Main system power bus from BQ25798 NVDC charger | Power Rail |
-| **TP14** | `VBAT` | Battery node at the charger BAT pins, on the system side of the ship FET Q3 | Battery |
-| **TP15** | `VBAT_PRO` | Battery voltage after Q1 (reverse-polarity FET) and before Q3 (ship FET); the fuel gauge BAT pin connects here | Battery |
-| **TP9** | `VBUS_INTERNAL` | Charger VBUS input, after the input source-selection FETs (3.6 V–24 V accepted by the charger) | Power Rail |
-| **TP13** | `REGN_RAIL` | 5V internal gate drive and bootstrap LDO rail | Power Rail |
-| **TP10** | `TS_NODE` (`CHGR_TS`) | Battery thermistor analog sensing node for BQ25798 charger | Thermistor |
-| **TP11** | `FG_TS_NODE` (`FG_TS`) | Independent battery temperature sensor for BQ34Z100 fuel gauge | Thermistor |
-| **TP20** | `VUSB` | USB-C VBUS at the connector, before the input FETs | Power Rail |
-| **TP4, TP5, TP6** | `GND` | System reference ground test pads | Ground |
+| Test Point | Silkscreen | Signal / Net | Function & Description | Category |
+|---|---|---|---|---|
+| **TP17** | `TX` | `U0TXD` | ESP32-C5 primary UART console transmit | Debug / Serial |
+| **TP16** | `RX` | `U0RXD` | ESP32-C5 primary UART console receive | Debug / Serial |
+| **TP18** | `BOOT` | `BOOT` (`BTN1_NODE`) | Download boot mode strap (GPIO28) | Control / Strap |
+| **TP19** | `RESET` | `RESET` (`RESET_NODE`) | Hardware reset line (`CHIP_PU` / `EN`) | Control / Power |
+| **TP2** | `SDA` | `SDA_INT` | Internal `LP_I2C` bus data line (GPIO2) | Internal I2C |
+| **TP3** | `SCL` | `SCL_INT` | Internal `LP_I2C` bus clock line (GPIO3) | Internal I2C |
+| **TP8** | `3V3_SYS` | `3V3_SYS` | Always-on 3.3V system supply from the buck-boost regulator (U4) | Power Rail |
+| **TP7** | `3V3_USER` | `3V3_USER` | Switched 3.3V user rail (via load switch U5) feeding the user I2C devices, J7, J8, J203 and the 8P8C jacks | Power Rail |
+| **TP12** | `VSYS` | `SYS_RAIL` | Main system power bus from BQ25798 NVDC charger | Power Rail |
+| **TP14** | `VBAT` | `VBAT` | Battery node at the charger BAT pins, on the system side of the ship FET Q3 | Battery |
+| **TP15** | `VBAT_P` | `VBAT_PRO` | Battery voltage after Q1 (reverse-polarity FET) and before Q3 (ship FET); the fuel gauge BAT pin connects here | Battery |
+| **TP9** | `VBUS` | `VBUS_INTERNAL` | Charger VBUS input, after the input source-selection FETs (3.6 V–24 V accepted by the charger) | Power Rail |
+| **TP13** | `REGN` | `REGN_RAIL` | 5V internal gate drive and bootstrap LDO rail | Power Rail |
+| **TP10** | `CHGR_TS` | `TS_NODE` (`CHGR_TS`) | Battery thermistor analog sensing node for BQ25798 charger | Thermistor |
+| **TP11** | `FG_TS` | `FG_TS_NODE` (`FG_TS`) | Independent battery temperature sensor for BQ34Z100 fuel gauge | Thermistor |
+| **TP20** | `VUSB` | `VUSB` | USB-C VBUS at the connector, before the input FETs | Power Rail |
+| **TP4, TP5, TP6** | `GND` | `GND` | System reference ground test pads | Ground |
 
 ### Hardware Solder Jumpers (Bottom)
 

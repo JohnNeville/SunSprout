@@ -90,7 +90,7 @@ Not every part is assembled:
 - The two **expansion headers** (the unfitted 9-pin headers beside the module) are excluded
   from the bill of materials and placement file on purpose. Solder a 2.54 mm header strip on
   yourself if you want them.
-- The **`VCC_2 INJ` header** is also left unfitted.
+- The **`GRN INJ` header** is also left unfitted.
 - Every other connector (USB-C, solar terminal, battery, thermistors, STEMMA QT ports and the
   8P8C jacks) is part of the placement file. Check each one in the 3D view.
 

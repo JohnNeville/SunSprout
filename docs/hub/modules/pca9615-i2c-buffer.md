@@ -89,7 +89,7 @@ layout rather than collapsing them into one rail:
 `JP2` and `JP3` are cuttable solder-jumper bridges, shorted as fabricated. Cutting both fully
 isolates `VCC_2`/`GRN_N` from this board's 3.3 V rail and ground.
 
-`J2` is a three-pin header marked `VCC_2 INJ`:
+`J2` is a three-pin header marked `GRN INJ`:
 
 | Pin | Net | Use |
 |---|---|---|
