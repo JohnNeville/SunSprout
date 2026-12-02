@@ -50,8 +50,12 @@ For these reasons the battery pack must have its own protection board. See
   |---|---|---|---|---|---|---|---|
   | Hold current | 2.88 A | 2.34 A | 2.00 A | 1.74 A | 1.42 A | 1.17 A | 0.93 A |
 
-  A board in a hot enclosure can trip `F1` below the 2 A charge limit. Keep the enclosure
-  temperature in mind when you set the charge current.
+  A board in a hot enclosure can trip `F1` below the 2 A charge limit. In practice the charger
+  limits itself first. The thermistor on the pack sets the JEITA thresholds: above `T3`
+  (40 °C to 55 °C, programmable) the charger can cut the charge current to 20 % or 40 %, and above
+  `T5` it suspends charging. Two cases are not covered. The first is a board that is hotter than
+  the cell. The second is a setup with `ts_ignore` enabled or the warm-temperature current set
+  to 100 %. In those cases keep the charge current low enough for the hot-weather hold current.
 - **The gauge.** The fuel gauge measures current in `R404`, on the negative lead. The fuse is in
   the same series loop, so it does not change the current reading.
 
