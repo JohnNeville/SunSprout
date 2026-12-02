@@ -19,7 +19,7 @@ not intermate.
 |---|---|---|---|
 | USB-C port | USB-C receptacle | Power input, firmware flashing and log output | Any standard USB-C cable |
 | Solar input (`SOLAR`) | 2.54mm screw terminal | DC / small solar panel input. Pin 1 is `+` (marked on the silkscreen), pin 2 is ground | Bare-wire or ferrule termination |
-| Battery (`BATT +` / `BATT −`) | JST PH, 2-pin | Single-cell battery input. Pin 1 is `BATT+`, pin 2 is `BATT−` | Single-cell Li-ion/Li-Po/LiFePO4 pack with a JST-PH cable. Check polarity against the silkscreen before connecting |
+| Battery (`BATT +` / `BATT −`) | JST PH, 2-pin | Single-cell battery input. Pin 1 is `BATT+`, pin 2 is `BATT−` | Single-cell Li-ion/Li-Po/LiFePO4 pack with a JST-PH cable. **The pack must have its own protection board (PCM/BMS) with a short-circuit trip of about 2 A or less. The hub has no fuse, so bare cells are not supported.** Check polarity against the silkscreen before connecting |
 | STEMMA QT port (`Qwiic Sys`) | JST SH, 4-pin | Internal I2C bus (3.3 V from the always-on rail), for sensors that should share the always-on power-management bus | Any STEMMA QT / Qwiic cable |
 | STEMMA QT port (`Qwiic User`) | JST SH, 4-pin | User I2C bus (3.3 V from the switched rail), for sensors on the switched bus that also feeds the differential buffer | Any STEMMA QT / Qwiic cable |
 | Two 8P8C jacks (`J201`, `J202`) | 8P8C (RJ45-style) | Differential I2C, to a [SparkFun QwiicBus EndPoint](https://www.sparkfun.com/products/16988) for remote sensors | Standard Ethernet patch cable |

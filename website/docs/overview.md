@@ -23,6 +23,10 @@ build the tested prototype with its known issues, or the current design with its
   protection off). Otherwise the charger won't charge.
 - **Set the charge current in the firmware to suit your pack, and never above 2000 mA.** The
   hardware input-current limit only restricts it loosely, so the firmware ceiling is what holds it.
+- **Use a protected pack.** The battery input has no fuse. The pack needs its own protection board
+  (PCM/BMS) with a short-circuit trip of about 2 A or less. Bare cells are not supported. The
+  charger's battery over-current backstop trips at about 9.3 A and is off by default, so it is not
+  a substitute.
 - **Check polarity.** The reverse-polarity protection was changed after the prototype and the
   new design is untested on hardware.
 

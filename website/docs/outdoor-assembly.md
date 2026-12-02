@@ -30,6 +30,9 @@ the design.
 
 ## Power
 
+- [ ] Use a battery pack with a built-in protection board (PCM/BMS) that trips on a short circuit at
+      about 2 A or less. The hub has no fuse on the battery input, and a bare cell can deliver
+      hundreds of amps into a wet or shorted cable. Bare cells are not supported.
 - [ ] Check the battery polarity against the silkscreen.
 - [ ] Fit the thermistors, or confirm that the cell always stays inside its charging temperature
       range.
