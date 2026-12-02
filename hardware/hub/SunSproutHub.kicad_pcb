@@ -47738,7 +47738,7 @@
 			(justify left)
 		)
 	)
-	(gr_text "GPIO7"
+	(gr_text "GPIO7*"
 		(at 29.98 48.232 0)
 		(layer "F.SilkS")
 		(uuid "09e08407-6d9f-4c7e-896a-67dbe88a80db")
@@ -47853,7 +47853,7 @@
 			)
 		)
 	)
-	(gr_text "GPIO26"
+	(gr_text "GPIO26*"
 		(at 73.233095 43.902 0)
 		(layer "F.SilkS")
 		(uuid "bfeb95d3-b59f-4c1e-919e-ca75c4747676")
@@ -47864,7 +47864,7 @@
 			)
 		)
 	)
-	(gr_text "GPIO25"
+	(gr_text "GPIO25*"
 		(at 73.233095 46.442 0)
 		(layer "F.SilkS")
 		(uuid "5d351ab4-558b-483b-b9cf-6cd615303872")
@@ -47886,7 +47886,7 @@
 			)
 		)
 	)
-	(gr_text "GPIO27"
+	(gr_text "GPIO27*"
 		(at 73.233095 56.602 0)
 		(layer "F.SilkS")
 		(uuid "afe66ea2-3151-4ab3-8b3f-b19bfe20ce72")
@@ -48046,7 +48046,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "GPIO26"
+	(gr_text "GPIO26*"
 		(at 73.233095 43.902 0)
 		(layer "B.SilkS")
 		(uuid "cabdb0c2-a003-452f-bdf0-2718ef677659")
@@ -48058,7 +48058,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "GPIO25"
+	(gr_text "GPIO25*"
 		(at 73.233095 46.442 0)
 		(layer "B.SilkS")
 		(uuid "2bf54496-0d04-49a5-b50e-6a07fc3344f1")
@@ -48082,7 +48082,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "GPIO27"
+	(gr_text "GPIO27*"
 		(at 73.233095 56.602 0)
 		(layer "B.SilkS")
 		(uuid "84d484e3-1c24-41ba-8cb3-b32cac9e1ee6")
@@ -48202,7 +48202,7 @@
 			(justify right mirror)
 		)
 	)
-	(gr_text "GPIO7"
+	(gr_text "GPIO7*"
 		(at 29.93 48.232 0)
 		(layer "B.SilkS")
 		(uuid "7f636c6d-efda-411c-b16b-8021550f51ef")
