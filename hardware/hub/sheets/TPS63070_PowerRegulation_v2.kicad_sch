@@ -1706,12 +1706,6 @@
 		(uuid "8bccaf72-5038-4abe-a463-4055c5b602e5")
 	)
 	(junction
-		(at 224.79 82.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8c8105bb-5f00-4ebe-af4e-b3e1b6deceb6")
-	)
-	(junction
 		(at 223.52 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1767,6 +1761,16 @@
 	)
 	(wire
 		(pts
+			(xy 217.17 82.55) (xy 220.98 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02297160-4fff-403a-8019-4b0d71133e92")
+	)
+	(wire
+		(pts
 			(xy 48.26 71.12) (xy 66.04 71.12)
 		)
 		(stroke
@@ -1774,6 +1778,16 @@
 			(type default)
 		)
 		(uuid "059ea43f-b003-4158-af2a-4e1c431990cb")
+	)
+	(wire
+		(pts
+			(xy 218.44 80.01) (xy 218.44 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "117743b4-7c69-4de7-bc80-839a56f57f64")
 	)
 	(wire
 		(pts
@@ -1904,6 +1918,16 @@
 			(type default)
 		)
 		(uuid "693393b8-eed6-4473-b9a8-daa890e4982f")
+	)
+	(wire
+		(pts
+			(xy 217.17 80.01) (xy 218.44 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6937014b-4cac-47c7-a79d-834a7f9db6fd")
 	)
 	(wire
 		(pts
@@ -2366,6 +2390,30 @@
 		(uuid "eec68c4e-f0d2-4101-84f5-638b360f39ef")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 158.59 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "USER_RAIL_FAULT"
+		(shape output)
+		(at 218.44 77.47 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f8dcc1e0-63d9-4e5f-af77-5e331cd2265d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 218.44 77.47 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3697,6 +3745,84 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
 					(reference "TP8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 220.98 74.93 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "55c25a8d-f32a-4feb-be9b-a0bda03544a5")
+		(property "Reference" "#PWR077"
+			(at 220.98 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 220.98 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 220.98 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b6c50e63-3e0b-4391-a0a9-5ed9d3b068db")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
@@ -5276,6 +5402,153 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 220.98 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c381685c-d0eb-4ece-918b-6455b4c861ea")
+		(property "Reference" "R26"
+			(at 224.79 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "18k"
+			(at 224.79 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 220.98 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C25810"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 220.98 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C25810"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1802T5E"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "JLCPCB"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Usage" "Sets the current limit of U5 (TPS2553-1), ILIM to GND. IOS(nom) = 23950 / RILIM^0.977 with RILIM in kOhm, so 18 k gives about 1.42 A (about 1.34 to 1.52 A, datasheet SLVS841G equations 1 to 3). Keep it between 15 k and 232 k. The -1 part latches off after 7.5 ms of overcurrent until EN is toggled."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Placement" "TPS2553 datasheet: keep the RILIM trace to the ILIM pin as short as possible. Place next to U5 pin 5."
+			(at 220.98 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "245856d6-34b3-44c9-9bb3-0a761cc59ce7")
+		)
+		(pin "2"
+			(uuid "e05a42c9-ba4d-4a88-8530-7dc904622af1")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 50.8 78.74 90)
 		(mirror x)
 		(unit 1)
@@ -6355,300 +6628,19 @@
 	(group "Power Control"
 		(uuid "1610885d-05bd-43e8-89c5-a86c7d0c39ba")
 		(members "00a68962-3912-4b72-9019-c9345a212ae7" "0b5e6f71-f4e1-4f75-9ce7-8c458a13f628"
-			"0e25cf65-8616-40e0-a09e-ee31016c6e18" "198e6401-a8c2-4b95-a8dc-8567ffa0f471"
-			"1f8d60cf-e861-41cd-b40b-5fe9701ff584" "293d79c7-eb2c-4010-aa36-38b6818785b0"
-			"2e7df920-a393-4e39-9aba-ab64df838e28" "34eaa16c-a7b2-450f-8c10-2343287978c0"
-			"4963dbba-b69e-4cd0-a91f-1bf1945c148e" "53dec480-9dd9-4947-a842-34b86d470702"
-			"593aebfe-5d4e-4a3b-b6f3-52a4bde1e214" "6e138b8c-683f-450e-92ea-e30b09995544"
-			"6f3bcd75-d13e-48fb-900b-4d2d306b9f13" "7429e5e7-fd97-459a-a379-304c399c8dc4"
-			"75488218-99d1-4a0a-b3a9-7a4b58f7d8b7" "7b79db6d-2aa9-40bf-a948-5491c9a326e4"
-			"8c8105bb-5f00-4ebe-af4e-b3e1b6deceb6" "8d133a5f-6942-4fa8-836e-39b19a0b154f"
-			"8fc99682-150f-4ed2-9704-766fff975f04" "a69e7f77-22e6-4089-96c6-e1bc234ec392"
-			"a7d3cc46-9fa8-4fa8-a990-ccefa2709a6e" "b116a5a3-d973-4b7c-96b0-ad69b751d6af"
-			"b7f6e1ee-1524-4c9f-b704-d71e91f0dc9c" "b7fcf740-e9ce-4235-a657-047ba6300b6e"
+			"198e6401-a8c2-4b95-a8dc-8567ffa0f471" "1f8d60cf-e861-41cd-b40b-5fe9701ff584"
+			"293d79c7-eb2c-4010-aa36-38b6818785b0" "2e7df920-a393-4e39-9aba-ab64df838e28"
+			"34eaa16c-a7b2-450f-8c10-2343287978c0" "4963dbba-b69e-4cd0-a91f-1bf1945c148e"
+			"53dec480-9dd9-4947-a842-34b86d470702" "593aebfe-5d4e-4a3b-b6f3-52a4bde1e214"
+			"6e138b8c-683f-450e-92ea-e30b09995544" "6f3bcd75-d13e-48fb-900b-4d2d306b9f13"
+			"7429e5e7-fd97-459a-a379-304c399c8dc4" "75488218-99d1-4a0a-b3a9-7a4b58f7d8b7"
+			"7b79db6d-2aa9-40bf-a948-5491c9a326e4" "8c8105bb-5f00-4ebe-af4e-b3e1b6deceb6"
+			"8d133a5f-6942-4fa8-836e-39b19a0b154f" "8fc99682-150f-4ed2-9704-766fff975f04"
+			"a69e7f77-22e6-4089-96c6-e1bc234ec392" "a7d3cc46-9fa8-4fa8-a990-ccefa2709a6e"
+			"b116a5a3-d973-4b7c-96b0-ad69b751d6af" "b7fcf740-e9ce-4235-a657-047ba6300b6e"
 			"cf9313b1-b46a-4f91-86b3-ee8840e70387" "d874f9ff-d524-4ffc-a274-99bb518cd04f"
-			"db092785-d59f-405d-96db-b6db7107c201" "e224ae44-cebe-4b84-83ef-fb95a871bf6e"
-			"e27a7336-701b-4d35-8000-b7c3cabee512" "e9a7e031-02f2-4a2c-94a4-e9a7aa4fdff3"
+			"db092785-d59f-405d-96db-b6db7107c201" "e9a7e031-02f2-4a2c-94a4-e9a7aa4fdff3"
 			"ed1ad3e0-20bc-4fcf-b80c-b8e0b35e416c" "f0ed1ab3-e6ba-4d7a-9037-0ea502fd6fc3"
-		)
-	)
-	(wire
-		(pts
-			(xy 217.17 82.55) (xy 220.98 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "02297160-4fff-403a-8019-4b0d71133e92")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 220.98 78.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c381685c-d0eb-4ece-918b-6455b4c861ea")
-		(property "Reference" "R26"
-			(at 224.79 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "18k"
-			(at 224.79 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 220.98 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/C25810"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 220.98 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C25810"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1802T5E"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier" "JLCPCB"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Usage" "Sets the current limit of U5 (TPS2553-1), ILIM to GND. IOS(nom) = 23950 / RILIM^0.977 with RILIM in kOhm, so 18 k gives about 1.42 A (about 1.34 to 1.52 A, datasheet SLVS841G equations 1 to 3). Keep it between 15 k and 232 k. The -1 part latches off after 7.5 ms of overcurrent until EN is toggled."
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Placement" "TPS2553 datasheet: keep the RILIM trace to the ILIM pin as short as possible. Place next to U5 pin 5."
-			(at 220.98 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "245856d6-34b3-44c9-9bb3-0a761cc59ce7")
-		)
-		(pin "2"
-			(uuid "e05a42c9-ba4d-4a88-8530-7dc904622af1")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
-					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 220.98 74.93 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "55c25a8d-f32a-4feb-be9b-a0bda03544a5")
-		(property "Reference" "#PWR077"
-			(at 220.98 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 220.98 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 220.98 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 220.98 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 220.98 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b6c50e63-3e0b-4391-a0a9-5ed9d3b068db")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa"
-					(reference "#PWR077")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 217.17 80.01) (xy 218.44 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6937014b-4cac-47c7-a79d-834a7f9db6fd")
-	)
-	(wire
-		(pts
-			(xy 218.44 80.01) (xy 218.44 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "117743b4-7c69-4de7-bc80-839a56f57f64")
-	)
-	(global_label "USER_RAIL_FAULT"
-		(shape output)
-		(at 218.44 77.47 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f8dcc1e0-63d9-4e5f-af77-5e331cd2265d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 218.44 77.47 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
 		)
 	)
 )

@@ -975,6 +975,384 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Snapeda:AO3400A"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at -8.89 2.54 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "AO3400A"
+				(at -8.89 -7.62 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "Snapeda:SOT95P280X125-3N"
+				(at 0 0 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PARTREV" "L"
+				(at 0 0 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "STANDARD" "IPC 7351B"
+				(at 0 0 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MAXIMUM_PACKAGE_HEIGHT" "1.25 mm"
+				(at 0 0 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "MANUFACTURER" "Alpha & Omega Semiconductor"
+				(at 0 0 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(symbol "AO3400A_0_0"
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 3.175) (xy 0.762 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.54) (xy 0.762 1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.54) (xy 3.81 2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.762) (xy 0.762 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0) (xy 0.762 -0.762)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0) (xy 2.54 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.905) (xy 0.762 -3.175)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.032 0.762) (xy 2.032 -0.762) (xy 1.016 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 2.54)
+					(radius 0.3592)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 -2.54)
+					(radius 0.3592)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 2.54) (xy 3.81 0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 0.508) (xy 3.302 0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 0.508) (xy 3.81 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 0.508) (xy 3.302 -0.254) (xy 4.318 -0.254) (xy 3.81 0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 -2.54) (xy 0.762 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 4.318 0.508) (xy 3.81 0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -2.54 -2.54 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Snapeda:BQ34Z100PWR-G1"
 			(pin_names
 				(offset 0.254)
@@ -1793,384 +2171,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Snapeda:AO3400A"
-					(pin_names
-						(offset 1.016)
-					)
-					(exclude_from_sim no)
-					(in_bom yes)
-					(on_board yes)
-					(in_pos_files yes)
-					(duplicate_pin_numbers_are_jumpers no)
-					(property "Reference" "Q"
-						(at -8.89 2.54 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-							(justify left bottom)
-						)
-					)
-					(property "Value" "AO3400A"
-						(at -8.89 -7.62 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-							(justify left bottom)
-						)
-					)
-					(property "Footprint" "Snapeda:SOT95P280X125-3N"
-						(at 0 0 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-							(justify bottom)
-						)
-					)
-					(property "Datasheet" ""
-						(at 0 0 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(property "Description" ""
-						(at 0 0 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(property "PARTREV" "L"
-						(at 0 0 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-							(justify bottom)
-						)
-					)
-					(property "STANDARD" "IPC 7351B"
-						(at 0 0 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-							(justify bottom)
-						)
-					)
-					(property "MAXIMUM_PACKAGE_HEIGHT" "1.25 mm"
-						(at 0 0 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-							(justify bottom)
-						)
-					)
-					(property "MANUFACTURER" "Alpha & Omega Semiconductor"
-						(at 0 0 0)
-						(show_name yes)
-						(do_not_autoplace no)
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-							(justify bottom)
-						)
-					)
-					(symbol "AO3400A_0_0"
-						(polyline
-							(pts
-								(xy 0 2.54) (xy 0 -2.54)
-							)
-							(stroke
-								(width 0.254)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 0.762 3.175) (xy 0.762 2.54)
-							)
-							(stroke
-								(width 0.254)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 0.762 2.54) (xy 0.762 1.905)
-							)
-							(stroke
-								(width 0.254)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 0.762 2.54) (xy 3.81 2.54)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 0.762 0.762) (xy 0.762 0)
-							)
-							(stroke
-								(width 0.254)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 0.762 0) (xy 0.762 -0.762)
-							)
-							(stroke
-								(width 0.254)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 0.762 0) (xy 2.54 0)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 0.762 -1.905) (xy 0.762 -3.175)
-							)
-							(stroke
-								(width 0.254)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 1.016 0) (xy 2.032 0.762) (xy 2.032 -0.762) (xy 1.016 0)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type outline)
-							)
-						)
-						(circle
-							(center 2.54 2.54)
-							(radius 0.3592)
-							(stroke
-								(width 0)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 2.54 0) (xy 2.54 -2.54)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(circle
-							(center 2.54 -2.54)
-							(radius 0.3592)
-							(stroke
-								(width 0)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 3.81 2.54) (xy 3.81 0.508)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 3.81 0.508) (xy 3.302 0.508)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 3.81 0.508) (xy 3.81 -2.54)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 3.81 0.508) (xy 3.302 -0.254) (xy 4.318 -0.254) (xy 3.81 0.508)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type outline)
-							)
-						)
-						(polyline
-							(pts
-								(xy 3.81 -2.54) (xy 0.762 -2.54)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(polyline
-							(pts
-								(xy 4.318 0.508) (xy 3.81 0.508)
-							)
-							(stroke
-								(width 0.1524)
-								(type default)
-							)
-							(fill
-								(type none)
-							)
-						)
-						(pin passive line
-							(at -2.54 -2.54 0)
-							(length 2.54)
-							(name ""
-								(effects
-									(font
-										(size 1.016 1.016)
-									)
-								)
-							)
-							(number "1"
-								(effects
-									(font
-										(size 1.016 1.016)
-									)
-								)
-							)
-						)
-						(pin passive line
-							(at 2.54 -5.08 90)
-							(length 2.54)
-							(name ""
-								(effects
-									(font
-										(size 1.016 1.016)
-									)
-								)
-							)
-							(number "2"
-								(effects
-									(font
-										(size 1.016 1.016)
-									)
-								)
-							)
-						)
-						(pin passive line
-							(at 2.54 5.08 270)
-							(length 2.54)
-							(name ""
-								(effects
-									(font
-										(size 1.016 1.016)
-									)
-								)
-							)
-							(number "3"
-								(effects
-									(font
-										(size 1.016 1.016)
-									)
-								)
-							)
-						)
-					)
-					(embedded_fonts no)
-				)
 	)
 	(junction
 		(at 222.25 237.49)
@@ -2302,56 +2302,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 213.36) (xy 231.14 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a13bb3b7-e20a-4c5c-a67e-3085860c05fa")
-	)
-	(wire
-		(pts
-			(xy 231.14 203.2) (xy 224.79 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54ad96f4-3bbe-4e32-adee-17fc68ba054c")
-	)
-	(wire
-		(pts
-			(xy 226.06 210.82) (xy 222.25 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "928f62c5-da3b-477a-bfa6-8597d26fa0c4")
-	)
-	(label "FG_P2"
-		(at 234.95 213.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d0a7ee52-fc02-4b94-967a-8dc75bc2b688")
-	)
-	(label "REG25_RAIL"
-		(at 222.25 210.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b19e391f-742d-4481-aa56-71766c53f1b3")
-	)
-	(wire
-		(pts
 			(xy 275.59 241.3) (xy 283.21 241.3)
 		)
 		(stroke
@@ -2399,6 +2349,16 @@
 			(type default)
 		)
 		(uuid "544d3cc0-4e4c-4ee8-963b-dd5dd5a602a2")
+	)
+	(wire
+		(pts
+			(xy 231.14 203.2) (xy 224.79 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54ad96f4-3bbe-4e32-adee-17fc68ba054c")
 	)
 	(wire
 		(pts
@@ -2462,6 +2422,16 @@
 	)
 	(wire
 		(pts
+			(xy 226.06 210.82) (xy 222.25 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "928f62c5-da3b-477a-bfa6-8597d26fa0c4")
+	)
+	(wire
+		(pts
 			(xy 198.12 237.49) (xy 219.71 237.49)
 		)
 		(stroke
@@ -2499,6 +2469,16 @@
 			(type default)
 		)
 		(uuid "9b9f8c1a-3bd5-49cb-aa42-402c41f2df34")
+	)
+	(wire
+		(pts
+			(xy 234.95 213.36) (xy 231.14 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a13bb3b7-e20a-4c5c-a67e-3085860c05fa")
 	)
 	(wire
 		(pts
@@ -2600,6 +2580,16 @@
 		)
 		(uuid "6e1e2c00-faec-4f60-a9b5-eaf3a290e33f")
 	)
+	(label "REG25_RAIL"
+		(at 222.25 210.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b19e391f-742d-4481-aa56-71766c53f1b3")
+	)
 	(label "FG_TS_NODE"
 		(at 293.37 189.23 180)
 		(effects
@@ -2619,6 +2609,16 @@
 			(justify right)
 		)
 		(uuid "cc8da850-a933-417a-a218-395f6ea0e41a")
+	)
+	(label "FG_P2"
+		(at 234.95 213.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d0a7ee52-fc02-4b94-967a-8dc75bc2b688")
 	)
 	(label "REG25_RAIL"
 		(at 208.28 189.23 270)
@@ -3025,6 +3025,157 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/3a0e399f-7a0a-4d50-8ecb-e7abcc14a097"
 					(reference "#FLG012")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Snapeda:AO3400A")
+		(at 228.6 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "09dce047-601d-48e4-a8f1-07157a5d61b6")
+		(property "Reference" "Q401"
+			(at 233.68 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 233.68 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Snapeda:SOT95P280X125-3N"
+			(at 228.6 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/130876b936da464599428c58fd8de8f6.pdf?productCode=C20917"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "N-channel MOSFET, 30 V, level shifter for the ALERT output"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C20917"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "JLCPCB"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "AOS"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Usage" "ALERT level shifter: gate on REG25, source on U3 P2, drain on FG_ALERT. P2 high (VCC - 0.5 V or more) turns it off so R401 can pull FG_ALERT to 3V3_SYS without touching P2; P2 low turns it on and pulls FG_ALERT low. Keeps P2 within its VCC + 0.3 V rating."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Placement" "Place within a few mm of U3 pin 1."
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "80ab6ce8-7f44-4d23-a633-ac0f0535e1d1")
+		)
+		(pin "2"
+			(uuid "99c2cf9e-c9cc-4b5c-a525-8b9cdb9e400b")
+		)
+		(pin "3"
+			(uuid "2a4580eb-f71b-4526-a55a-f5b1a0a644e7")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/3a0e399f-7a0a-4d50-8ecb-e7abcc14a097"
+					(reference "Q401")
 					(unit 1)
 				)
 			)
@@ -5391,157 +5542,6 @@
 			(project "SunSproutHub"
 				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/3a0e399f-7a0a-4d50-8ecb-e7abcc14a097"
 					(reference "R401")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Snapeda:AO3400A")
-		(at 228.6 208.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "09dce047-601d-48e4-a8f1-07157a5d61b6")
-		(property "Reference" "Q401"
-			(at 233.68 207.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AO3400A"
-			(at 233.68 209.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Snapeda:SOT95P280X125-3N"
-			(at 228.6 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/130876b936da464599428c58fd8de8f6.pdf?productCode=C20917"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "N-channel MOSFET, 30 V, level shifter for the ALERT output"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C20917"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier" "JLCPCB"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "AOS"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "AO3400A"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Usage" "ALERT level shifter: gate on REG25, source on U3 P2, drain on FG_ALERT. P2 high (VCC - 0.5 V or more) turns it off so R401 can pull FG_ALERT to 3V3_SYS without touching P2; P2 low turns it on and pulls FG_ALERT low. Keeps P2 within its VCC + 0.3 V rating."
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Placement" "Place within a few mm of U3 pin 1."
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "80ab6ce8-7f44-4d23-a633-ac0f0535e1d1")
-		)
-		(pin "2"
-			(uuid "99c2cf9e-c9cc-4b5c-a525-8b9cdb9e400b")
-		)
-		(pin "3"
-			(uuid "2a4580eb-f71b-4526-a55a-f5b1a0a644e7")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/3a0e399f-7a0a-4d50-8ecb-e7abcc14a097"
-					(reference "Q401")
 					(unit 1)
 				)
 			)

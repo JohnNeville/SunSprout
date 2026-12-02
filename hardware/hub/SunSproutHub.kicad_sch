@@ -2324,6 +2324,171 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Polyfuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Polyfuse"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*polyfuse* *PTC*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Polyfuse_0_1"
+				(polyline
+					(pts
+						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 2.54)
+					(end 0.762 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Polyfuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -11259,172 +11424,6 @@
 			)
 			(embedded_fonts no)
 		)
-	
-		(symbol "Device:Polyfuse"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "F"
-				(at -2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Polyfuse"
-				(at 2.54 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 1.27 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*polyfuse* *PTC*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Polyfuse_0_1"
-				(polyline
-					(pts
-						(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -0.762 2.54)
-					(end 0.762 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Polyfuse_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(junction
 		(at 68.58 66.04)
@@ -11547,6 +11546,12 @@
 		(uuid "99a3c065-e228-4b9c-995c-df69b48aa778")
 	)
 	(junction
+		(at 138.43 259.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "99e0b485-2bfb-4632-8dea-686096bec070")
+	)
+	(junction
 		(at 271.78 125.73)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11641,6 +11646,16 @@
 	(no_connect
 		(at 466.09 237.49)
 		(uuid "f2c52a3a-1ab1-4560-9256-34a1fbd6c2f0")
+	)
+	(wire
+		(pts
+			(xy 137.16 261.62) (xy 135.89 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00fbe392-c6f4-4cbc-aa86-b1528f8a86f9")
 	)
 	(wire
 		(pts
@@ -12144,6 +12159,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 257.81) (xy 138.43 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50231f82-1794-4234-94b6-3b6354c9b347")
+	)
+	(wire
+		(pts
 			(xy 537.21 64.77) (xy 520.7 64.77)
 		)
 		(stroke
@@ -12364,6 +12389,16 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 273.05) (xy 137.16 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73056498-73ed-40ca-9ba6-7202a1befeb7")
+	)
+	(wire
+		(pts
 			(xy 474.98 264.16) (xy 480.06 264.16)
 		)
 		(stroke
@@ -12381,6 +12416,16 @@
 			(type default)
 		)
 		(uuid "773376e9-888b-4367-a00e-0c3cc3ba5c80")
+	)
+	(wire
+		(pts
+			(xy 149.86 259.08) (xy 153.67 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78d09b98-1f56-4f6e-9cdb-95e58ec2caef")
 	)
 	(wire
 		(pts
@@ -12534,6 +12579,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 259.08) (xy 142.24 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96fe3471-1a9e-4479-8843-fa1b809ab05d")
+	)
+	(wire
+		(pts
 			(xy 68.58 66.04) (xy 78.74 66.04)
 		)
 		(stroke
@@ -12541,6 +12596,16 @@
 			(type default)
 		)
 		(uuid "975aa859-2cd5-44bc-8120-f3afae8bdfde")
+	)
+	(wire
+		(pts
+			(xy 135.89 259.08) (xy 138.43 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "980d37b3-b1be-45a5-a358-82055bd780eb")
 	)
 	(wire
 		(pts
@@ -12764,7 +12829,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 261.62) (xy 138.43 261.62)
+			(xy 137.16 273.05) (xy 140.97 273.05)
 		)
 		(stroke
 			(width 0)
@@ -12911,26 +12976,6 @@
 			(type default)
 		)
 		(uuid "cdb2ccec-052d-42c7-ab7b-56bea161d657")
-	)
-	(wire
-		(pts
-			(xy 135.89 259.08) (xy 142.24 259.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "980d37b3-b1be-45a5-a358-82055bd780eb")
-	)
-	(wire
-		(pts
-			(xy 149.86 259.08) (xy 153.67 259.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78d09b98-1f56-4f6e-9cdb-95e58ec2caef")
 	)
 	(wire
 		(pts
@@ -13233,7 +13278,7 @@
 		(uuid "4eb67f8a-0b8c-475b-a9d1-90df1e077e40")
 	)
 	(label "VBAT_CONN"
-		(at 138.43 259.08 0)
+		(at 138.43 257.81 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13261,6 +13306,16 @@
 			(justify left bottom)
 		)
 		(uuid "b9ee5777-eb53-430f-a918-c71e5814be16")
+	)
+	(label "VBAT_RAW"
+		(at 152.4 259.08 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f1b0ba5d-dec2-495a-af43-209695568134")
 	)
 	(global_label "LED1_CTRL"
 		(shape input)
@@ -13432,7 +13487,7 @@
 	)
 	(global_label "BATT_RTN"
 		(shape output)
-		(at 138.43 261.62 0)
+		(at 140.97 273.05 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -13441,7 +13496,7 @@
 		)
 		(uuid "13e4cae0-32e0-4d3d-859c-f3b5d498d596")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 138.43 261.62 0)
+			(at 140.97 273.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17895,7 +17950,7 @@
 		(dnp no)
 		(uuid "5ad2a46e-059a-4b3b-b20c-57e7d351a7f4")
 		(property "Reference" "Q1"
-			(at 158.266 251.968 0)
+			(at 157.48 254.508 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17905,7 +17960,7 @@
 			)
 		)
 		(property "Value" "MDD3415"
-			(at 159.766 251.968 0)
+			(at 159.512 252.476 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22547,6 +22602,151 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 146.05 259.08 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c07496ff-5800-4c39-82c4-2a5630654b6a")
+		(property "Reference" "F1"
+			(at 146.05 255.27 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1206L200/16NR"
+			(at 146.304 261.62 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404021532_LUTE-1206L200-16NR_C22374899.pdf"
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resettable fuse (PPTC), 2 A hold, 3.5 A trip, 16 V, 1206. Battery input short-circuit backstop."
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C22374899"
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Product Page" ""
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "JLCPCB"
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier Part Site" ""
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "LUTE"
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206L200/16NR"
+			(at 146.05 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fffdbd90-a9aa-4d26-a5bb-257cf49fd306")
+		)
+		(pin "2"
+			(uuid "8e532f36-e143-4f02-8e56-a60faf1df5ac")
+		)
+		(instances
+			(project "SunSproutHub"
+				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 35.56 127 180)
 		(unit 1)
@@ -24190,20 +24390,25 @@
 	)
 	(group "Battery Input & RPP"
 		(uuid "d1bba9d4-9379-46ee-97f1-8aa40626c50c")
-		(members "035651fa-9e8c-42bf-8292-e48ea32306e7" "0bba2d97-4384-496f-80de-7966691a0947"
-			"13e4cae0-32e0-4d3d-859c-f3b5d498d596" "1603e63f-388b-472f-b983-286a57ff9ab5"
-			"3365c295-e903-48f3-9282-ee39d4f15769" "3af9d69a-0d4c-469e-a094-eaba2555ed8d"
-			"442e2920-eddb-4e86-a638-7ce27e91cc83" "5ad2a46e-059a-4b3b-b20c-57e7d351a7f4"
+		(members "00fbe392-c6f4-4cbc-aa86-b1528f8a86f9" "035651fa-9e8c-42bf-8292-e48ea32306e7"
+			"0bba2d97-4384-496f-80de-7966691a0947" "13e4cae0-32e0-4d3d-859c-f3b5d498d596"
+			"1603e63f-388b-472f-b983-286a57ff9ab5" "3365c295-e903-48f3-9282-ee39d4f15769"
+			"3af9d69a-0d4c-469e-a094-eaba2555ed8d" "442e2920-eddb-4e86-a638-7ce27e91cc83"
+			"50231f82-1794-4234-94b6-3b6354c9b347" "5ad2a46e-059a-4b3b-b20c-57e7d351a7f4"
 			"693b52d9-85fb-489d-ac9f-0b3919ed4d5f" "6a6c854a-6540-47a3-9664-271d6796826c"
-			"6dad012c-8e81-47a1-bbd3-484575491f8a" "757df0c4-b2a4-4e9c-bcdf-46db3bbec0e3"
-			"78529f5f-5666-40bc-b2d7-9c70f8cb1c85" "7c71e2d2-1325-4198-8ec9-59d1e003afba"
+			"6dad012c-8e81-47a1-bbd3-484575491f8a" "73056498-73ed-40ca-9ba6-7202a1befeb7"
+			"757df0c4-b2a4-4e9c-bcdf-46db3bbec0e3" "78529f5f-5666-40bc-b2d7-9c70f8cb1c85"
+			"78d09b98-1f56-4f6e-9cdb-95e58ec2caef" "7c71e2d2-1325-4198-8ec9-59d1e003afba"
 			"7e3acd86-4e45-4e0a-8fee-29b9c482e3f4" "927e47c2-3ef7-4524-9af1-13a1cae49dab"
-			"9af9e109-e14d-4605-b076-b20e0dbb104f" "a067405b-19a9-485d-852c-11064cec55c3"
-			"b5b0ab76-4ffd-40ea-934c-9c13bf49e146" "babea055-1917-47a2-9cdd-bd91abc2d1f8"
-			"bc675ae8-0938-4bd1-ba29-e4982ad79bec" "c4517528-ced5-4f92-b0d6-3c159331ddb7"
-			"c807f584-9d39-43cd-b1fc-fd7edb4b256f" "d05429ce-754d-4be7-9fbc-caf14f6612fa"
+			"96fe3471-1a9e-4479-8843-fa1b809ab05d" "980d37b3-b1be-45a5-a358-82055bd780eb"
+			"99e0b485-2bfb-4632-8dea-686096bec070" "9af9e109-e14d-4605-b076-b20e0dbb104f"
+			"a067405b-19a9-485d-852c-11064cec55c3" "b5b0ab76-4ffd-40ea-934c-9c13bf49e146"
+			"babea055-1917-47a2-9cdd-bd91abc2d1f8" "bc675ae8-0938-4bd1-ba29-e4982ad79bec"
+			"bd68e0eb-5114-4f2c-b86f-950588596350" "c07496ff-5800-4c39-82c4-2a5630654b6a"
+			"c4517528-ced5-4f92-b0d6-3c159331ddb7" "c807f584-9d39-43cd-b1fc-fd7edb4b256f"
 			"da70442b-516c-41f5-8f3f-01d4d4aa00e2" "e4e85edc-3be2-4664-b5d5-e755ecceef8c"
-			"f41884fd-14bc-4833-8ddc-89c42ca690c2" "f5ab48e0-7bd1-469f-97c4-171673a0a143"
+			"f1b0ba5d-dec2-495a-af43-209695568134" "f41884fd-14bc-4833-8ddc-89c42ca690c2"
+			"f5ab48e0-7bd1-469f-97c4-171673a0a143"
 		)
 	)
 	(sheet
@@ -24398,161 +24603,6 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 146.05 259.08 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c07496ff-5800-4c39-82c4-2a5630654b6a")
-		(property "Reference" "F1"
-			(at 146.05 255.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1206L200/16NR"
-			(at 146.05 262.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404021532_LUTE-1206L200-16NR_C22374899.pdf"
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resettable fuse (PPTC), 2 A hold, 3.5 A trip, 16 V, 1206. Battery input short-circuit backstop."
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C22374899"
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Product Page" ""
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier" "JLCPCB"
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Supplier Part Site" ""
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "LUTE"
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "1206L200/16NR"
-			(at 146.05 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fffdbd90-a9aa-4d26-a5bb-257cf49fd306")
-		)
-		(pin "2"
-			(uuid "8e532f36-e143-4f02-8e56-a60faf1df5ac")
-		)
-		(instances
-			(project "SunSproutHub"
-				(path "/a73062bd-90e7-442f-aac6-ee7677f83b11"
-					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "VBAT_RAW"
-		(at 151.13 259.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f1b0ba5d-dec2-495a-af43-209695568134")
 	)
 	(sheet_instances
 		(path "/"
