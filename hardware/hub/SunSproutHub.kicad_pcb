@@ -30279,6 +30279,19 @@
 		(path "/a73062bd-90e7-442f-aac6-ee7677f83b11/bf276da2-a934-469c-a14b-6d2edeb698fa/c381685c-d0eb-4ece-918b-6455b4c861ea")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
+		(property "Usage" "Sets the current limit of U5 (TPS2553-1), ILIM to GND. IOS(nom) = 23950 / RILIM^0.977 with RILIM in kOhm, so 18 k gives about 1.42 A (about 1.34 to 1.52 A, datasheet SLVS841G equations 1 to 3). Keep it between 15 k and 232 k. The -1 part latches off after 7.5 ms of overcurrent until EN is toggled."
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b454d44f-2779-4102-9497-4f4fac08f8e8")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(property "Placement" "TPS2553 datasheet: keep the RILIM trace to the ILIM pin as short as possible. Place next to U5 pin 5."
 			(at 0 0 180)
 			(unlocked yes)
