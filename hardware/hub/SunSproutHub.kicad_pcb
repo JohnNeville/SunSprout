@@ -43440,7 +43440,7 @@
 	(footprint "project:Logo"
 		(layer "B.Cu")
 		(uuid "267035f1-45ec-47e6-a6b8-db28233feaa4")
-		(at 47.26 61.2 90)
+		(at 48.26 61.2 90)
 		(property "Reference" "G***"
 			(at -4.41 0.17 90)
 			(layer "F.SilkS")
@@ -48202,7 +48202,7 @@
 			(justify right mirror)
 		)
 	)
-	(gr_text "GPIO7"
+	(gr_text "GPIO7*"
 		(at 29.93 48.232 0)
 		(layer "B.SilkS")
 		(uuid "7f636c6d-efda-411c-b16b-8021550f51ef")
@@ -48440,8 +48440,8 @@
 		(knockout no)
 	)
 	(gr_text_box "SunSproutHub REV ${REV_NUM} (${VCSSHORTHASH})\nLicensed under CERN-OHL-S v2\ngithub.com/JohnNeville/SunSprout"
-		(start 35.379999 33.3)
-		(end 41.539683 65.92)
+		(start 36.379999 33.3)
+		(end 42.539683 65.92)
 		(margins 0 0 0 0)
 		(angle 270)
 		(layer "B.SilkS")
