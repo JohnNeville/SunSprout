@@ -30984,6 +30984,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(zone_connect 1)
 			(net "/BQ25798 Charger/PMID_NET")
 			(pintype "passive")
 			(teardrops
@@ -42090,6 +42091,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(zone_connect 1)
 			(net "SYS_RAIL")
 			(pintype "passive")
 			(teardrops
@@ -61014,7 +61016,7 @@
 		(name "SW2_Node Vias")
 		(hatch edge 0.5)
 		(priority 3)
-		(connect_pads
+		(connect_pads yes
 			(clearance 0.2)
 		)
 		(min_thickness 0.25)
@@ -64185,7 +64187,7 @@
 		(name "GND Center A")
 		(hatch edge 0.5)
 		(priority 5)
-		(connect_pads
+		(connect_pads yes
 			(clearance 0.2)
 		)
 		(min_thickness 0.25)
@@ -64406,7 +64408,7 @@
 		(name "SW1_Node Vias")
 		(hatch edge 0.5)
 		(priority 3)
-		(connect_pads
+		(connect_pads yes
 			(clearance 0.2)
 		)
 		(min_thickness 0.25)
