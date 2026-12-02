@@ -7023,12 +7023,12 @@
 			)
 		)
 	)
-	(footprint "Fuse:Fuse_1206_3216Metric"
+	(footprint "project:PTC_1206_3216Metric"
 		(layer "F.Cu")
 		(uuid "2510ece1-cfc2-4459-bee2-9ce29befe5cc")
 		(at 73.4 77.55 180)
 		(descr "Fuse SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
-		(tags "fuse")
+		(tags "fuse ptc polyfuse resettable")
 		(property "Reference" "F1"
 			(at 0 -1.83 0)
 			(layer "F.Fab")

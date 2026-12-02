@@ -22632,7 +22632,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+		(property "Footprint" "project:PTC_1206_3216Metric"
 			(at 146.05 259.08 0)
 			(hide yes)
 			(show_name no)
