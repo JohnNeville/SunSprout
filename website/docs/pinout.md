@@ -130,7 +130,7 @@ The bottom side of the SunSproutHub PCB breaks out key electrical nodes as circu
 | **TP10** | `CHGR_TS` | `TS_NODE` (`CHGR_TS`) | Battery thermistor analog sensing node for BQ25798 charger | Thermistor |
 | **TP11** | `FG_TS` | `FG_TS_NODE` (`FG_TS`) | Independent battery temperature sensor for BQ34Z100 fuel gauge | Thermistor |
 | **TP20** | `VUSB` | `VUSB` | USB-C VBUS at the connector, before the input FETs | Power Rail |
-| **TP21** | `CHG_INT` | `CHG_INT` | BQ25798 `INT` output (active-low pulse), not connected to a GPIO; solder a wire to a free GPIO to use it | Control / Interrupt |
+| **TP21** | `CHG_INT` | `CHG_INT` | BQ25798 `INT` output (256 µs active-low pulse, no pull-up), not connected to the MCU | Control / Interrupt |
 | **TP4, TP5, TP6** | `GND` | `GND` | System reference ground test pads | Ground |
 
 ### Hardware Solder Jumpers (Bottom)
