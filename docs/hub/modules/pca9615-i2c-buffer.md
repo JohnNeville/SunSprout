@@ -64,7 +64,7 @@ With no cable connected, the differential lines float. The datasheet needs a def
 them. A bench test with no satellite showed no bus lock-up, so the jumper is a precaution. Cut
 1-2 before you bridge 2-3, or the jumper shorts 3V3_USER to ground.
 
-The load switch controls the rail. See [tps25221-load-switch.md](tps25221-load-switch.md).
+The load switch controls the rail. See [tps2553-load-switch.md](tps2553-load-switch.md).
 
 | Reference | Value | Function |
 |---|---|---|

@@ -65,7 +65,7 @@ these choices — a 6.3 V part where 6.3 V suffices works exactly as well.
 | [Battery charger](bq25798-charger.md) | `U8`, `Q3`, `Q301`–`Q304`, `L1` | BQ25798RQMR |
 | [Fuel gauge](bq34z100-fuel-gauge.md) | `U3`, `R404` | BQ34Z100PWR-G1 |
 | [Buck-boost regulator](tps63070-regulator.md) | `U4`, `L2` | TPS63070RNMR |
-| [User-rail load switch](tps25221-load-switch.md) | `U5` | TPS25221DBVR |
+| [User-rail load switch](tps2553-load-switch.md) | `U5` | TPS2553DBVR-1 |
 | [Differential I2C buffer](pca9615-i2c-buffer.md) | `U201` | PCA9615DPZ |
 | [ESD protection](usblc6-esd-protection.md) | `D5`, `D201` | USBLC6-4SC6-ES |
 | [Input reverse-polarity protection](input-protection.md) | `Q1`, `Q2`, `D2` | MDD3415, DMP3098L-7, BZT52C12S |

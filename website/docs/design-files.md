@@ -17,7 +17,7 @@ title: Design Files & Key Components
 | U8 | BQ25798 | Li-ion/Li-Po battery charger |
 | U3 | BQ34Z100 | Fuel gauge |
 | U4 | TPS63070 | Buck-boost regulator, 3.3V system rail |
-| U5 | TPS25221 | Current-limited load switch, switched 3.3V user rail |
+| U5 | TPS2553-1 | Current-limited load switch, switched 3.3V user rail |
 | U201 | PCA9615 | Differential I2C buffer, drives the two 8P8C jacks |
 | D5, D201 | USBLC6-4SC6-ES | USB-C data and I2C-buffer ESD protection |
 | Q1, Q2, D2 | MDD3415, DMP3098L-7, BZT52C12S | Reverse-polarity protection on the battery and DC/solar inputs; D2 clamps Q2's gate |
