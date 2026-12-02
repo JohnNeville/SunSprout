@@ -47,11 +47,11 @@ work. The capacitor gives a low-impedance path during a surge.
 
 ## USB-C data lines
 
-The USB-C connector carries the D+ and D- lines. Two circuits share them: the native USB port of
-the MCU, and the BC1.2 charger detection input of the battery charger.
+The USB-C connector carries the D+ and D- lines to the native USB port of the MCU. The charger's
+data pins are not connected.
 
-`D5` protects these lines at the connector. The protection sits between the connector and both
-circuits, so it clamps a discharge before it reaches either one.
+`D5` protects these lines at the connector. The protection sits between the connector and the
+MCU, so it clamps a discharge before it reaches the MCU.
 
 An additional part, `D3`, protects the USB `VBUS` rail. `D3` is a PESD5V0S1BA bidirectional TVS
 diode. It protects the power line, not the data lines.
