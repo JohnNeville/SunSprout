@@ -14507,7 +14507,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "100nF"
 			(at -0.73 1.13 90)
 			(layer "F.Fab")
 			(uuid "081a20f2-0a1e-4d5f-a44d-c79c770b0bed")
@@ -14518,7 +14518,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10A105KB8NNN"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14542,7 +14542,7 @@
 				)
 			)
 		)
-		(property "Usage" "Boot button (SW2) debounce cap on BTN1_NODE"
+		(property "Usage" "Boot button (SW2) debounce cap on BTN1_NODE. Kept small (tau about 1 ms) so GPIO28 is high well before EN releases; see docs/hub/modules/esp32-c5-mcu.md"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14555,7 +14555,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C15849"
+		(property "LCSC Part" "C14663"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14568,7 +14568,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14581,7 +14581,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14620,7 +14620,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Site" "https://jlcpcb.com/partdetail/16531-CL10A105KB8NNNC/C15849"
+		(property "Supplier Part Site" "https://www.lcsc.com/product-detail/C14663.html"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
