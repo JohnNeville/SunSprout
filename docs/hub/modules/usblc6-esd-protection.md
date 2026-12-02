@@ -83,11 +83,11 @@ without that declaration it would report the joins as errors.
 | `R7` | 22 Ω | Fitted. In series in the D- line to the MCU. |
 | `R8` | 22 Ω | Fitted. In series in the D+ line to the MCU. |
 
-The module manufacturer recommends 22 Ω series resistors on the USB data lines. The footprints
-are on the board. The board ships without the resistors, so the lines run directly.
+The module manufacturer recommends 22 Ω series resistors on the USB data lines. Both are fitted
+(UNI-ROYAL `0603WAF220JT5E`, LCSC `C23345`), so the data lines run through them.
 
-The footprints stay available. If a build shows signal-integrity problems on the USB port, the
-resistors can be fitted without a board change.
+If a build shows signal-integrity problems on the USB port, change the resistor values without a
+board change.
 
 ## Charger data pins
 
