@@ -5028,8 +5028,8 @@
 				)
 			)
 		)
-		(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at U202. NOT YET REWIRED: pin functions differ from the old 2-channel part, GND and VBUS swap position and each I/O channel is a single pad not dual-pad. Pin assignments must be corrected in the schematic editor before this nets correctly."
-			(at 19.05 -92.202 90)
+		(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at D201. Pins 4 and 6 (IO3, IO4) are unused."
+			(at 24.13 -15.494 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(hide yes)
@@ -5095,7 +5095,7 @@
 			)
 		)
 		(property "Supplier Part Site" "https://jlcpcb.com/partdetail/ElecSuper-USBLC6_4SC6ES/C5180279"
-			(at 0 0 0)
+			(at 0 20.574 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -5316,24 +5316,6 @@
 				)
 			)
 			(pin unspecified line
-				(at -8.89 10.16 0)
-				(length 2.54)
-				(name "IO1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1c"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin unspecified line
 				(at -8.89 5.08 0)
 				(length 2.54)
 				(name "IO2"
@@ -5362,24 +5344,6 @@
 					)
 				)
 				(number "3b"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin unspecified line
-				(at -8.89 0 0)
-				(length 2.54)
-				(name "IO2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3c"
 					(effects
 						(font
 							(size 1.27 1.27)

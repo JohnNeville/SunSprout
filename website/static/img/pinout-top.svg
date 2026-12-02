@@ -277,13 +277,13 @@ svg {
     <g class="tag-gpio"><rect x="357.0" y="305.0" width="65.0" height="28.0" class="badge-bg"/><text x="389.5" y="319.0" class="badge-text" text-anchor="middle">GPIO1</text></g>
     <g class="tag-gpio"><rect x="268.8" y="305.0" width="82.2" height="28.0" class="badge-bg"/><text x="309.9" y="319.0" class="badge-text" text-anchor="middle">Free IO</text></g>
   </g>
-  <g class="callout-group" data-pin="J7.5" data-tags="gpio,gpio,strap" data-name="GPIO7">
+  <g class="callout-group" data-pin="J7.5" data-tags="gpio,gpio,strap" data-name="GPIO7 is a strapping pin (JTAG source select, only matters if the JTAG-select eFuse is burned)">
     <path d="M 569.7 282.6 L 511 367 L 460 367" class="leader-line"/>
     <circle cx="569.7" cy="282.6" r="4.5" class="pin-dot pin-dot-gpio"/>
     <g><rect x="428.0" y="353.0" width="32.0" height="28.0" class="pin-num-bg"/><text x="444.0" y="367.0" class="pin-num-text">5</text></g>
-    <g class="tag-gpio"><rect x="357.0" y="353.0" width="65.0" height="28.0" class="badge-bg"/><text x="389.5" y="367.0" class="badge-text" text-anchor="middle">GPIO7</text></g>
-    <g class="tag-gpio"><rect x="268.8" y="353.0" width="82.2" height="28.0" class="badge-bg"/><text x="309.9" y="367.0" class="badge-text" text-anchor="middle">Free IO</text></g>
-    <g class="tag-strap"><rect x="154.8" y="353.0" width="108.0" height="28.0" class="badge-bg"/><text x="208.8" y="367.0" class="badge-text" text-anchor="middle">SDIO Strap</text></g>
+    <g class="tag-gpio"><rect x="348.4" y="353.0" width="73.6" height="28.0" class="badge-bg"/><text x="385.2" y="367.0" class="badge-text" text-anchor="middle">GPIO7*</text></g>
+    <g class="tag-gpio"><rect x="260.2" y="353.0" width="82.2" height="28.0" class="badge-bg"/><text x="301.3" y="367.0" class="badge-text" text-anchor="middle">Free IO</text></g>
+    <g class="tag-strap"><rect x="146.2" y="353.0" width="108.0" height="28.0" class="badge-bg"/><text x="200.2" y="367.0" class="badge-text" text-anchor="middle">JTAG Strap</text></g>
   </g>
   <g class="callout-group" data-pin="J7.6" data-tags="i2c-user,i2c-user" data-name="GPIO9">
     <path d="M 569.7 302.1 L 511 415 L 460 415" class="leader-line"/>
@@ -327,21 +327,21 @@ svg {
     <g><rect x="1029.0" y="209.0" width="32.0" height="28.0" class="pin-num-bg"/><text x="1045.0" y="223.0" class="pin-num-text">2</text></g>
     <g class="tag-gnd"><rect x="1067.0" y="209.0" width="47.8" height="28.0" class="badge-bg"/><text x="1090.9" y="223.0" class="badge-text" text-anchor="middle">GND</text></g>
   </g>
-  <g class="callout-group" data-pin="J8.3" data-tags="gpio,gpio,strap" data-name="GPIO26">
+  <g class="callout-group" data-pin="J8.3" data-tags="gpio,gpio,strap" data-name="GPIO26 is a boot strap. With BOOT held at reset, GPIO26 and GPIO27 both low disables USB flashing">
     <path d="M 951.1 249.5 L 1009 271 L 1029 271" class="leader-line"/>
     <circle cx="951.1" cy="249.5" r="4.5" class="pin-dot pin-dot-gpio"/>
     <g><rect x="1029.0" y="257.0" width="32.0" height="28.0" class="pin-num-bg"/><text x="1045.0" y="271.0" class="pin-num-text">3</text></g>
-    <g class="tag-gpio"><rect x="1067.0" y="257.0" width="73.6" height="28.0" class="badge-bg"/><text x="1103.8" y="271.0" class="badge-text" text-anchor="middle">GPIO26</text></g>
-    <g class="tag-gpio"><rect x="1146.6" y="257.0" width="82.2" height="28.0" class="badge-bg"/><text x="1187.7" y="271.0" class="badge-text" text-anchor="middle">Free IO</text></g>
-    <g class="tag-strap"><rect x="1234.8" y="257.0" width="108.0" height="28.0" class="badge-bg"/><text x="1288.8" y="271.0" class="badge-text" text-anchor="middle">Boot Strap</text></g>
+    <g class="tag-gpio"><rect x="1067.0" y="257.0" width="82.2" height="28.0" class="badge-bg"/><text x="1108.1" y="271.0" class="badge-text" text-anchor="middle">GPIO26*</text></g>
+    <g class="tag-gpio"><rect x="1155.2" y="257.0" width="82.2" height="28.0" class="badge-bg"/><text x="1196.3" y="271.0" class="badge-text" text-anchor="middle">Free IO</text></g>
+    <g class="tag-strap"><rect x="1243.4" y="257.0" width="151.0" height="28.0" class="badge-bg"/><text x="1318.9" y="271.0" class="badge-text" text-anchor="middle">USB-flash strap</text></g>
   </g>
-  <g class="callout-group" data-pin="J8.4" data-tags="gpio,gpio,strap" data-name="GPIO25">
+  <g class="callout-group" data-pin="J8.4" data-tags="gpio,gpio,strap" data-name="GPIO25 is a strapping pin (SDIO edge select)">
     <path d="M 951.1 269.0 L 1009 319 L 1029 319" class="leader-line"/>
     <circle cx="951.1" cy="269.0" r="4.5" class="pin-dot pin-dot-gpio"/>
     <g><rect x="1029.0" y="305.0" width="32.0" height="28.0" class="pin-num-bg"/><text x="1045.0" y="319.0" class="pin-num-text">4</text></g>
-    <g class="tag-gpio"><rect x="1067.0" y="305.0" width="73.6" height="28.0" class="badge-bg"/><text x="1103.8" y="319.0" class="badge-text" text-anchor="middle">GPIO25</text></g>
-    <g class="tag-gpio"><rect x="1146.6" y="305.0" width="82.2" height="28.0" class="badge-bg"/><text x="1187.7" y="319.0" class="badge-text" text-anchor="middle">Free IO</text></g>
-    <g class="tag-strap"><rect x="1234.8" y="305.0" width="108.0" height="28.0" class="badge-bg"/><text x="1288.8" y="319.0" class="badge-text" text-anchor="middle">Boot Strap</text></g>
+    <g class="tag-gpio"><rect x="1067.0" y="305.0" width="82.2" height="28.0" class="badge-bg"/><text x="1108.1" y="319.0" class="badge-text" text-anchor="middle">GPIO25*</text></g>
+    <g class="tag-gpio"><rect x="1155.2" y="305.0" width="82.2" height="28.0" class="badge-bg"/><text x="1196.3" y="319.0" class="badge-text" text-anchor="middle">Free IO</text></g>
+    <g class="tag-strap"><rect x="1243.4" y="305.0" width="108.0" height="28.0" class="badge-bg"/><text x="1297.4" y="319.0" class="badge-text" text-anchor="middle">SDIO Strap</text></g>
   </g>
   <g class="callout-group" data-pin="J8.5" data-tags="uart,uart" data-name="GPIO11">
     <path d="M 951.1 288.4 L 1009 367 L 1029 367" class="leader-line"/>
@@ -364,13 +364,13 @@ svg {
     <g class="tag-gpio"><rect x="1067.0" y="449.0" width="73.6" height="28.0" class="badge-bg"/><text x="1103.8" y="463.0" class="badge-text" text-anchor="middle">GPIO24</text></g>
     <g class="tag-gpio"><rect x="1146.6" y="449.0" width="82.2" height="28.0" class="badge-bg"/><text x="1187.7" y="463.0" class="badge-text" text-anchor="middle">Free IO</text></g>
   </g>
-  <g class="callout-group" data-pin="J8.8" data-tags="gpio,gpio,strap" data-name="GPIO27">
+  <g class="callout-group" data-pin="J8.8" data-tags="gpio,gpio,strap" data-name="GPIO27 is a boot strap. With BOOT held at reset, GPIO26 and GPIO27 both low disables USB flashing, and GPIO27 low silences the ROM boot log">
     <path d="M 951.1 346.6 L 1009 511 L 1029 511" class="leader-line"/>
     <circle cx="951.1" cy="346.6" r="4.5" class="pin-dot pin-dot-gpio"/>
     <g><rect x="1029.0" y="497.0" width="32.0" height="28.0" class="pin-num-bg"/><text x="1045.0" y="511.0" class="pin-num-text">8</text></g>
-    <g class="tag-gpio"><rect x="1067.0" y="497.0" width="73.6" height="28.0" class="badge-bg"/><text x="1103.8" y="511.0" class="badge-text" text-anchor="middle">GPIO27</text></g>
-    <g class="tag-gpio"><rect x="1146.6" y="497.0" width="82.2" height="28.0" class="badge-bg"/><text x="1187.7" y="511.0" class="badge-text" text-anchor="middle">Free IO</text></g>
-    <g class="tag-strap"><rect x="1234.8" y="497.0" width="108.0" height="28.0" class="badge-bg"/><text x="1288.8" y="511.0" class="badge-text" text-anchor="middle">Boot Strap</text></g>
+    <g class="tag-gpio"><rect x="1067.0" y="497.0" width="82.2" height="28.0" class="badge-bg"/><text x="1108.1" y="511.0" class="badge-text" text-anchor="middle">GPIO27*</text></g>
+    <g class="tag-gpio"><rect x="1155.2" y="497.0" width="82.2" height="28.0" class="badge-bg"/><text x="1196.3" y="511.0" class="badge-text" text-anchor="middle">Free IO</text></g>
+    <g class="tag-strap"><rect x="1243.4" y="497.0" width="151.0" height="28.0" class="badge-bg"/><text x="1318.9" y="511.0" class="badge-text" text-anchor="middle">USB-flash strap</text></g>
   </g>
   <g class="callout-group" data-pin="J8.9" data-tags="gpio,gpio" data-name="GPIO5">
     <path d="M 951.1 366.1 L 1009 559 L 1029 559" class="leader-line"/>

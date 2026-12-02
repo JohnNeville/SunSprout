@@ -35,14 +35,17 @@ battery pack itself.
 
 - **Connector:** JST PH 2-pin (`Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal`),
   labeled "BATTERY" in the schematic.
-- **Required part:** the Li-ion/Li-Po battery pack itself (cell + any pack-level protection),
-  sourced separately — standard JST-PH 2-pin battery cable.
+- **Required part:** a Li-ion/Li-Po/LiFePO4 battery pack with a built-in protection board
+  (PCM/BMS) rated for 3 A to 5 A continuous current, sourced separately, with a standard
+  JST-PH 2-pin battery cable. The board has only a slow 2 A resettable fuse (`F1`) on the battery
+  input, so the pack's own protection is the short-circuit protection. Bare cells are not
+  supported. See [Battery input fuse](modules/battery-input-fuse.md).
 - **Status:** external to this board by design; no action needed here beyond having a pack with
   a matching JST-PH connector.
 
 ## J7 / J8 — expansion headers (optional)
 
-- **Connectors:** 2.54mm pin headers (1x08 and 1x10), both marked DNP — the board ships without
+- **Connectors:** 2.54mm pin headers (two 1x09), both marked DNP — the board ships without
   them.
 - **Required part:** standard 2.54mm pin header strip, hand-soldered, only if you want the free
   GPIOs or the debug UART broken out. See [docs/modules/esp32-c5-mcu.md](modules/esp32-c5-mcu.md)

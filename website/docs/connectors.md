@@ -19,17 +19,25 @@ not intermate.
 |---|---|---|---|
 | USB-C port | USB-C receptacle | Power input, firmware flashing and log output | Any standard USB-C cable |
 | Solar input (`SOLAR`) | 2.54mm screw terminal | DC / small solar panel input. Pin 1 is `+` (marked on the silkscreen), pin 2 is ground | Bare-wire or ferrule termination |
-| Battery (`BATT +` / `BATT −`) | JST PH, 2-pin | Single-cell battery input. Pin 1 is `BATT+`, pin 2 is `BATT−` | Single-cell Li-ion/Li-Po/LiFePO4 pack with a JST-PH cable. Check polarity against the silkscreen before connecting |
+| Battery (`BATT +` / `BATT −`) | JST PH, 2-pin | Single-cell battery input. Pin 1 is `BATT+`, pin 2 is `BATT−` | Single-cell Li-ion/Li-Po/LiFePO4 pack with a JST-PH cable. **The pack must have its own protection board (PCM/BMS), rated for 3 A to 5 A continuous current. The hub has only a slow 2 A resettable fuse (`F1`), so bare cells are not supported.** See [Battery pack protection](#battery-pack-protection) Check polarity against the silkscreen before connecting |
 | STEMMA QT port (`Qwiic Sys`) | JST SH, 4-pin | Internal I2C bus (3.3 V from the always-on rail), for sensors that should share the always-on power-management bus | Any STEMMA QT / Qwiic cable |
 | STEMMA QT port (`Qwiic User`) | JST SH, 4-pin | User I2C bus (3.3 V from the switched rail), for sensors on the switched bus that also feeds the differential buffer | Any STEMMA QT / Qwiic cable |
 | Two 8P8C jacks (`J201`, `J202`) | 8P8C (RJ45-style) | Differential I2C, to a [SparkFun QwiicBus EndPoint](https://www.sparkfun.com/products/16988) for remote sensors | Standard Ethernet patch cable |
-| `VCC_2` injection header (`VCC_2 INJ`, `J2`; not fitted) | 2.54mm header, 3-pin | Optional external supply for the `VCC_2` rail on the 8P8C jacks (pin 2 `VCC_2`, pin 3 its return), plus an always-on `3V3_SYS` pin (pin 1) for powering other hardware. See [Notes](./notes.md#vcc_2-is-a-separate-cuttable-power-rail-on-the-8p8c-jacks) | Standard 2.54mm header strip, hand-soldered |
+| `VCC_2` injection header (`GRN INJ`, `J2`; not fitted) | 2.54mm header, 3-pin | Optional external supply for the `VCC_2` rail on the 8P8C jacks (pin 2 `VCC_2`, pin 3 its return), plus an always-on `3V3_SYS` pin (pin 1) for powering other hardware. See [Notes](./notes.md#vcc_2-is-a-separate-cuttable-power-rail-on-the-8p8c-jacks) | Standard 2.54mm header strip, hand-soldered |
 | Charger thermistor (`CHGR_TS`) | JST PA, 2-pin (`S02B-PASK-2`) | Charger thermistor input (pin 1 ground, pin 2 the charger's `TS` sense node) | Semitec 103AT-11 NTC thermistor (10kΩ @ 25°C), mounted on the battery pack. See [below](#terminating-your-own-thermistor-probe) |
 | Fuel-gauge thermistor (`FG_TS`) | JST PA, 2-pin (`S02B-PASK-2`) | Fuel-gauge thermistor input (pin 1 the gauge's 2.5 V bias output, pin 2 its `TS` sense node) | A **second, separate** Semitec 103AT-11 NTC thermistor (10kΩ @ 25°C), also mounted on the pack |
 | Expansion headers (`J7`, `J8`; not fitted) | 2.54mm header | Spare/expansion GPIO breakout, plus the debug UART | Standard 2.54mm header strip, hand-soldered |
 
 To see where each connector sits on the board, open the [interactive BOM](pathname:///ibom/).
 Names in parentheses are printed on the board.
+
+## Solar panel voltage and handling
+
+- Keep the panel's open-circuit voltage in the coldest weather it will see at 24 V or below. That
+  is the charger's recommended maximum. Its overvoltage protection trips at about 26 V, and the
+  parts on this input are rated 30 V. Open-circuit voltage rises as the panel gets colder.
+- A panel in daylight is live. Cover it before you connect or disconnect it, or tighten the screw
+  terminals. Connecting a live source can ring above the input rating.
 
 ## Pinouts
 
@@ -40,7 +48,7 @@ connecting anything.
 
 | Pin | Battery | Solar input |
 |:---:|---|---|
-| 1 | `BATT+` (`VBAT_RAW`) | `+` DC input |
+| 1 | `BATT+` (`VBAT_CONN`) | `+` DC input |
 | 2 | `BATT−` (battery return) | Ground |
 
 **`Qwiic Sys`** (internal bus) and **`Qwiic User`** (user bus) STEMMA QT ports (JST SH, Qwiic order)
@@ -61,7 +69,7 @@ connecting anything.
 | 3 | `VCC_2` (`GRN_P`) | 7 | `DSDA−` |
 | 4 | `VCC_1` (`3V3_USER`) | 8 | `DSDA+` |
 
-**`VCC_2 INJ` header, `J2` (unfitted):** pin 1 `3V3_SYS` (always-on 3.3 V), pin 2 `VCC_2`, pin 3 the `VCC_2` return (`GRN_N`). Pin 1 is next to pin 2 so a jumper joins them, which puts the always-on rail on `VCC_2` (cut `JP2` first).
+**`GRN INJ` header, `J2` (unfitted):** pin 1 `3V3_SYS` (always-on 3.3 V), pin 2 `VCC_2`, pin 3 the `VCC_2` return (`GRN_N`). Pin 1 is next to pin 2 so a jumper joins them, which puts the always-on rail on `VCC_2` (cut `JP2` first).
 
 **Expansion headers `J7` and `J8` (unfitted, 9 pins each)**
 
@@ -79,6 +87,25 @@ connecting anything.
 
 Several of these GPIOs are strapping pins. See [Pins & Signals](./pinout.md) before loading them
 at reset. The thermistor connectors are described below.
+
+## Battery pack protection
+
+The battery pack needs its own protection board (PCM/BMS), rated for 3 A to 5 A continuous
+current. **Bare cells are not supported.** The hub has only a slow 2 A resettable fuse (`F1`)
+in series with the battery connector. It does not stop a short circuit from a bare cell.
+
+- **Protected pack:** choose one rated for 3 A to 5 A continuous current. Its over-current trip
+  should be above about 3 A, and its short-circuit trip should clear a dead short in well under a
+  millisecond. A pack that trips at 2 A or below can cut the battery during a 2 A charge or a
+  user-rail fault, and reset the hub.
+- **Inline board for one LiFePO4 cell:** the BatterySpace PCB-LFP2.5AS1 (product 6086) is rated
+  2.5 A continuous, with over-current detection at 2.5 A to 3.5 A and cut-off at 3.90 V and 2.0 V.
+  That leaves little margin over the hub's peak draw, so a board rated 3 A or more is better. It
+  is a bare disc with undocumented pads, so check the pad names with a meter. No one has tested
+  it with the hub.
+
+The details and the reasons are in the
+[battery input fuse design note](https://github.com/JohnNeville/SunSprout/blob/main/docs/hub/modules/battery-input-fuse.md).
 
 ## Why two separate thermistors
 

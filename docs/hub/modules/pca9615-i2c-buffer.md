@@ -50,10 +50,21 @@ add parts and cost with no benefit, so the buffer takes its power from the exist
 
 ## Power
 
-Both supply pins, `VDD(A)` and `VDD(B)`, connect to the 3V3_USER rail. The `EN` pin also
-connects to that rail, so the buffer is enabled whenever the rail is on.
+Both supply pins, `VDD(A)` and `VDD(B)`, connect to the 3V3_USER rail. The `EN` pin connects
+to that rail through the jumper `JUMP_BUF_EN1`, so the buffer is enabled whenever the rail is on.
 
-The load switch controls the rail. See [tps22918-load-switch.md](tps22918-load-switch.md).
+### Disabling the buffer
+
+| `JUMP_BUF_EN1` | `EN` pin | Use |
+|---|---|---|
+| 1-2 bridged (as built) | 3V3_USER | Normal. At least one satellite or adapter is connected. |
+| 1-2 cut, 2-3 bridged | Ground | No cable is connected. The buffer stays off the user I2C bus. |
+
+With no cable connected, the differential lines float. The datasheet needs a defined idle level on
+them. A bench test with no satellite showed no bus lock-up, so the jumper is a precaution. Cut
+1-2 before you bridge 2-3, or the jumper shorts 3V3_USER to ground.
+
+The load switch controls the rail. See [tps2553-load-switch.md](tps2553-load-switch.md).
 
 | Reference | Value | Function |
 |---|---|---|
@@ -78,7 +89,7 @@ layout rather than collapsing them into one rail:
 `JP2` and `JP3` are cuttable solder-jumper bridges, shorted as fabricated. Cutting both fully
 isolates `VCC_2`/`GRN_N` from this board's 3.3 V rail and ground.
 
-`J2` is a three-pin header marked `VCC_2 INJ`:
+`J2` is a three-pin header marked `GRN INJ`:
 
 | Pin | Net | Use |
 |---|---|---|
@@ -136,7 +147,7 @@ in parallel as devices are chained. A long chain therefore lowers the total pull
 
 ## ESD protection
 
-`U202` protects the four differential lines. See
+`D201` protects the four differential lines. See
 [usblc6-esd-protection.md](usblc6-esd-protection.md).
 
 The two 8P8C jacks are the only connectors on this board that are designed to carry a cable to
