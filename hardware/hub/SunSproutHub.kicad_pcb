@@ -30984,6 +30984,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(zone_connect 1)
 			(net "/BQ25798 Charger/PMID_NET")
 			(pintype "passive")
 			(teardrops
@@ -42090,6 +42091,9 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
+			(zone_connect 1)
+			(thermal_bridge_width 0.25)
+			(thermal_bridge_angle 45)
 			(net "SYS_RAIL")
 			(pintype "passive")
 			(teardrops
@@ -61200,7 +61204,7 @@
 		(name "SW2_Node Vias")
 		(hatch edge 0.5)
 		(priority 3)
-		(connect_pads
+		(connect_pads yes
 			(clearance 0.2)
 		)
 		(min_thickness 0.25)
@@ -64371,7 +64375,7 @@
 		(name "GND Center A")
 		(hatch edge 0.5)
 		(priority 5)
-		(connect_pads
+		(connect_pads yes
 			(clearance 0.2)
 		)
 		(min_thickness 0.25)
@@ -64592,7 +64596,7 @@
 		(name "SW1_Node Vias")
 		(hatch edge 0.5)
 		(priority 3)
-		(connect_pads
+		(connect_pads yes
 			(clearance 0.2)
 		)
 		(min_thickness 0.25)
@@ -136477,5 +136481,37 @@
 			)
 			(checksum "7B5F33F6B5BBF5209C9564C9ED364B69")
 		)
+	)
+	(segment
+		(start 57.7 59.42)
+		(end 57.7 60.5)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "3V3_SYS")
+		(uuid "59e026f6-9068-4ec2-bf5a-7b55871b6135")
+	)
+	(via
+		(at 57.7 60.5)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_SYS")
+		(uuid "12208395-729f-4120-be44-50045f1a3b92")
+	)
+	(segment
+		(start 57.85 50.44)
+		(end 58.85 50.44)
+		(width 0.8)
+		(layer "F.Cu")
+		(net "3V3_USER")
+		(uuid "b8793eab-71c2-4a19-b43e-b4504be64cd5")
+	)
+	(via
+		(at 58.85 50.44)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_USER")
+		(uuid "e74036a3-343d-4c56-9ed1-e6b4f07701d1")
 	)
 )
