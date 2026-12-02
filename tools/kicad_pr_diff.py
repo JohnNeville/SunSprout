@@ -34,8 +34,6 @@ MARKER = "<!-- kicad-pr-diff -->"
 COMMENT_LIMIT = 60000  # GitHub's hard limit is 65536 characters.
 POS_EPS = 0.005  # mm; below this a footprint has not moved.
 
-# Layers worth a visual overlay. Copper layers come from the board file; these are added.
-EXTRA_LAYERS = ["F.SilkS", "B.SilkS"]
 
 
 # --------------------------------------------------------------------------- export
@@ -53,14 +51,8 @@ def run(cmd, **kw):
     return r
 
 
-def board_layers(pcb: Path):
-    """Copper layer names plus the silkscreen layers, in stackup order."""
-    text = pcb.read_text(errors="replace")
-    block = re.search(r"\(layers\s(.*?)\n\t\)", text, re.S)
-    names = re.findall(r'\(\d+ "([^"]+)" (\w+)', block.group(1)) if block else []
-    cu = [n for n, kind in names if n.endswith(".Cu")]
-    present = {n for n, _ in names}
-    return cu + [n for n in EXTRA_LAYERS if n in present]
+# The two whole-board views compared visually: copper + silkscreen of each side, plus the outline.
+VIEWS = [("Front", "F.Cu,F.SilkS"), ("Back", "B.Cu,B.SilkS")]
 
 
 def cmd_export(args):
@@ -83,15 +75,13 @@ def cmd_export(args):
             entry["schematic"] = r.returncode == 0 and (d / "schematic.pdf").exists()
         if pcb.exists():
             shutil.copy(pcb, d / "board.kicad_pcb")
-            layers = board_layers(pcb)
             entry["layers"] = []
-            for layer in layers:
-                fname = layer.replace(".", "_")
-                r = run(["kicad-cli", "pcb", "export", "pdf", "--mode-single",
-                         "--black-and-white", "--cl", "Edge.Cuts", "-l", layer,
-                         "-o", str(d / f"pcb-{fname}.pdf"), str(pcb)])
-                if r.returncode == 0 and (d / f"pcb-{fname}.pdf").exists():
-                    entry["layers"].append([layer, f"pcb-{fname}.pdf"])
+            for view, layers in VIEWS:
+                fname = f"pcb-{view.lower()}.pdf"
+                r = run(["kicad-cli", "pcb", "export", "pdf", "--mode-single", "--black-and-white",
+                         "--cl", "Edge.Cuts", "-l", layers, "-o", str(d / fname), str(pcb)])
+                if r.returncode == 0 and (d / fname).exists():
+                    entry["layers"].append([view, fname])
         manifest[name] = entry
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     print(f"exported {len(manifest)} project(s) to {out}")
@@ -642,41 +632,14 @@ def cmd_report(args):
             any_change = True
             continue
         s_short, s_full, p_short, p_full = [], [], [], []
-        changed_sheets, changed_layers = [], []
+        changed_layers = []
 
         # Schematic: text diff, then page overlays.
         bn, hn = base_out / proj / "netlist.xml", head_out / proj / "netlist.xml"
-        sheets_b, sheets_h = [], []
         if bn.exists() and hn.exists():
             nb, nh = load_netlist(bn), load_netlist(hn)
-            sheets_b, sheets_h = nb["sheets"], nh["sheets"]
             _, s_short = diff_netlists(nb, nh, compact=True)
             _, s_full = diff_netlists(nb, nh)
-        sch_imgs = []
-        bpdf, hpdf = base_out / proj / "schematic.pdf", head_out / proj / "schematic.pdf"
-        if bpdf.exists() and hpdf.exists():
-            bp = rasterize(bpdf, 150, work / f"{proj}-sch-base")
-            hp = rasterize(hpdf, 150, work / f"{proj}-sch-head")
-            bnames = [n for _, n in sheets_b]
-            hnames = [n for _, n in sheets_h]
-            if len(bp) != len(bnames) or len(hp) != len(hnames):  # fall back to page numbers
-                bnames = [f"/page {i + 1}" for i in range(len(bp))]
-                hnames = [f"/page {i + 1}" for i in range(len(hp))]
-            bmap, hmap = dict(zip(bnames, bp)), dict(zip(hnames, hp))
-            for name in hnames + [n for n in bnames if n not in hmap]:
-                tag = re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_") or "root"
-                o = img / f"{proj}-sch-{tag}.png"
-                res = overlay(bmap.get(name), hmap.get(name), o, img, f"{proj}-sch-{tag}", max_crops=3)
-                if res:
-                    sch_imgs.append((name, o, res))
-                    changed_sheets.append(f"`{name.strip('/') or '/'}`")
-        if s_short:
-            s_short.append("- 🖼️ **Changed sheets:** " + ", ".join(changed_sheets)) if changed_sheets else None
-        if s_full or sch_imgs:
-            s_full = s_full + ["\n**Sheet overlays**"] if s_full else ["**Sheet overlays**"]
-            for name, o, (frac, crops, n) in sch_imgs:
-                s_full.append(f"\n*{name}* — {n} changed area{'s' if n != 1 else ''}\n\n"
-                              + "\n\n".join(f"![]({c.relative_to(out)})" for c in [o] + crops))
 
         # PCB.
         bb, hb = base_out / proj / "board.kicad_pcb", head_out / proj / "board.kicad_pcb"
@@ -689,23 +652,22 @@ def cmd_report(args):
             if layer not in bl or layer not in hl:
                 changed_layers.append(f"`{layer}` (added/removed)")
                 continue
-            bp = rasterize(base_out / proj / bl[layer], 300, work / f"{proj}-{layer}-base")
-            hp = rasterize(head_out / proj / hl[layer], 300, work / f"{proj}-{layer}-head")
+            bp = rasterize(base_out / proj / bl[layer], 200, work / f"{proj}-{layer}-base")
+            hp = rasterize(head_out / proj / hl[layer], 200, work / f"{proj}-{layer}-head")
             if not bp or not hp:
                 continue
             tag = layer.replace(".", "_")
             o = img / f"{proj}-pcb-{tag}.png"
-            res = overlay(bp[0], hp[0], o, img, f"{proj}-pcb-{tag}", max_crops=3)
+            res = overlay(bp[0], hp[0], o)
             if res:
                 pcb_imgs.append((layer, o, res))
                 changed_layers.append(f"`{layer}`")
         if p_short and changed_layers:
-            p_short.append("- 🖼️ **Changed layers:** " + ", ".join(changed_layers))
+            p_short.append("- 🖼️ **Visual changes on:** " + ", ".join(changed_layers))
         if p_full or pcb_imgs:
-            p_full = p_full + ["\n**Layer overlays**"] if p_full else ["**Layer overlays**"]
+            p_full = p_full + ["\n**Layer overlays**"] if p_full else ["**Board overlays**"]
             for layer, o, (frac, crops, n) in pcb_imgs:
-                p_full.append(f"\n*{layer}* — {n} changed area{'s' if n != 1 else ''}\n\n"
-                              + "\n\n".join(f"![]({c.relative_to(out)})" for c in [o] + crops))
+                p_full.append(f"\n*{layer}* — {n} changed area{'s' if n != 1 else ''}\n\n![]({o.relative_to(out)})")
 
         for lines_s, lines_f, label in ((s_short, s_full, "Schematic"), (p_short, p_full, "PCB")):
             if lines_s or lines_f:
