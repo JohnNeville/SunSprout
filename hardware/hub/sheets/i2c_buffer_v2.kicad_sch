@@ -5646,6 +5646,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL05B104KB54PNC"
+			(at 232.41 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 232.41 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "58e2c068-141f-4ff3-8ed9-2d3bb645c3aa")
 		)
@@ -6138,7 +6160,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "GRN_P"
 			(at 154.94 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6487,7 +6509,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "GRN_N"
 			(at 154.94 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7059,6 +7081,28 @@
 			)
 		)
 		(property "Supplier Part Site" ""
+			(at 110.49 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A476MQYNNNE"
+			(at 110.49 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 110.49 71.12 0)
 			(hide yes)
 			(show_name no)

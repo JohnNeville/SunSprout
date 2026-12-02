@@ -35,7 +35,7 @@
 			)
 		)
 	)
-	(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at U202. NOT YET REWIRED: pin functions differ from the old 2-channel part, GND and VBUS swap position and each I/O channel is a single pad not dual-pad. Pin assignments must be corrected in the schematic editor before this nets correctly."
+	(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at U202. Pins 4 and 6 (IO3, IO4) are unused."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

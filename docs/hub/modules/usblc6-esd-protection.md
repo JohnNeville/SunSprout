@@ -53,8 +53,11 @@ data pins are not connected.
 `D5` protects these lines at the connector. The protection sits between the connector and the
 MCU, so it clamps a discharge before it reaches the MCU.
 
-An additional part, `D3`, protects the USB `VBUS` rail. `D3` is a PESD5V0S1BA bidirectional TVS
-diode. It protects the power line, not the data lines.
+An additional part, `D3`, protects the USB `VBUS` rail. `D3` is a Hongjiacheng H5VND5B (LCSC C20615818)
+bidirectional 5 V TVS diode in SOD-523. It protects the power line, not the data lines.
+Its datasheet gives VRWM 5 V, breakdown 5.6 V min to 8 V max at 1 mA and a clamp of 15 V at 8 A. The
+breakdown minimum is only 0.1 V above 5.5 V, so a charger that sends more than the USB 5.25 V limit
+would push `D3` into conduction.
 
 ### The star point on D+ and D-
 

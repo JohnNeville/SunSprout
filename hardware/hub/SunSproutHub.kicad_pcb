@@ -4757,7 +4757,7 @@
 				)
 			)
 		)
-		(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at U202. NOT YET REWIRED: pin functions differ from the old 2-channel part, GND and VBUS swap position and each I/O channel is a single pad not dual-pad. Pin assignments must be corrected in the schematic editor before this nets correctly."
+		(property "Description" "USB D+/D- ESD protection, consolidated onto the same 4-channel part used at U202. Pins 4 and 6 (IO3, IO4) are unused."
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -11049,6 +11049,32 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
+		(property "MPN" "0603WAF1503T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79ab25e6-ec34-4a9d-bb32-f62bcdfa7c52")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a006afc2-06db-4c2b-8dae-36d40d44b566")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/44a6526a-83eb-4f03-aa3f-7046e5f0d8f5")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
@@ -13235,6 +13261,32 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
+		(property "MPN" "CL05B104KB54PNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6adb8c7c-64af-4eda-852f-e818fac85c4f")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dc5381fd-9eac-457e-a0db-752571a7ea6e")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/5388c7ab-7733-469c-874d-a79b32ac2a77")
 		(sheetname "/")
 		(sheetfile "SunSproutHub.kicad_sch")
@@ -13512,6 +13564,32 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
+		(property "MPN" "CL05B104KB54PNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a491055e-a89c-46b4-9a72-294281661ab4")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6379b19-37c3-476c-84f3-d57a8b7f757c")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/b9168fec-c503-44c7-b7b7-9f2c657dc47e/4429d8ee-0617-47d3-a5bf-39de21dcc841")
 		(sheetname "/User I2C/")
 		(sheetfile "sheets/i2c_buffer_v2.kicad_sch")
@@ -14790,6 +14868,32 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
+		(property "MPN" "CL21A476MQYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd581181-226b-4336-a01b-07f586344f78")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8e523be-ef1d-44c0-8b98-1043e3957399")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/af5af209-93e4-4139-97dd-33673843fde9")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
@@ -16169,6 +16273,32 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
+		(property "MPN" "CL21A476MQYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7ec569b-1b2f-41c7-bf35-cf7ed8a31c9b")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "703fa0a2-7b28-4b40-843f-b971524a2b33")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/13e6cc2b-ba5a-471c-a649-1b847c63536f")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
@@ -18087,6 +18217,32 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
+		(property "MPN" "0603WAF4703T5E"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8dfe00d7-726e-4318-a687-07020d610de8")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d113e98b-22ad-4d69-a3c2-528ce8aac41e")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/fb862e16-e48b-4a07-b928-2ecbf3ceb944")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
@@ -18585,6 +18741,32 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
+		(property "MPN" "CL21A476MQYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d139625-050e-40fa-b65c-b41da0abdbdb")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6db0bd61-78c9-4a98-a2ab-4a5c594a949e")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/cff50284-210d-44db-95d9-d3f2285ea76a")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
@@ -19496,6 +19678,32 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
+		(property "MPN" "CL05B104KB54PNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2aeacf1b-09c6-407b-aad3-c05bdafc1e3a")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a209b128-a4a1-40f4-ae99-ebac66683406")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/7b79db6d-2aa9-40bf-a948-5491c9a326e4")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
@@ -22096,6 +22304,32 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
+		(property "MPN" "CL05B104KB54PNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "25501b67-fcad-4e65-869c-b0c44bd40008")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e07fddff-7305-440b-baa1-fba771482dad")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/bf276da2-a934-469c-a14b-6d2edeb698fa/730ba12c-fb30-449c-853c-1950e1a2c39f")
 		(sheetname "/TPS Power Regulation/")
 		(sheetfile "sheets/TPS63070_PowerRegulation_v2.kicad_sch")
@@ -26873,7 +27107,7 @@
 				)
 			)
 		)
-		(property "Value" "PESD5V0S1BA"
+		(property "Value" "H5VND5B"
 			(at 0.5 -2.53 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -26898,7 +27132,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "5 V bidirectional ESD diode, SOD-523, VRWM 5 V, VBR 5.6-8 V at 1 mA, VC 15 V at 8 A"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26963,6 +27197,32 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(property "MPN" "H5VND5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7c2a2a30-66c8-4c4d-9acb-f844c2bfc856")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3aad650b-5b13-45e4-846f-5d767b405ceb")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/20991697-56e1-4379-ab3d-a9cd99c0d9c4")
 		(sheetname "/")
 		(sheetfile "SunSproutHub.kicad_sch")
@@ -28496,6 +28756,32 @@
 			)
 		)
 		(property ki_fp_filters "C_*")
+		(property "MPN" "CL21A476MQYNNNE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "56a10a28-3cc3-4b05-b160-1c0ab5500525")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "faa3ecb6-2226-43ea-8cd4-0111bd708892")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/b9168fec-c503-44c7-b7b7-9f2c657dc47e/e583c753-d171-4cd8-ad3a-73be9070c72e")
 		(sheetname "/User I2C/")
 		(sheetfile "sheets/i2c_buffer_v2.kicad_sch")
@@ -41303,6 +41589,32 @@
 			)
 		)
 		(property ki_fp_filters "R_*")
+		(property "MPN" "FMF06FTHR010-LH"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b89771b3-855e-475a-b7b6-54364771fc2b")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Manufacturer" "PSA(Prosperity Dielectrics)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e72aa3a0-2f80-416f-930c-6352e4521ef3")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.05)
+				)
+			)
+		)
 		(path "/3a0e399f-7a0a-4d50-8ecb-e7abcc14a097/b6ee6d02-cd9b-4a12-9947-c836bbaafd59")
 		(sheetname "/BQ34Z100 Fuel Gauge/")
 		(sheetfile "sheets/bq34z100_fuel_gauge_v2.kicad_sch")
@@ -45792,7 +46104,7 @@
 				(justify bottom mirror)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "GRN_P"
 			(at 0 -1.143 90)
 			(layer "B.Fab")
 			(uuid "f46dbb23-2b4d-41d9-b426-9a726e17b910")
@@ -46363,7 +46675,7 @@
 				(justify top mirror)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "GRN_N"
 			(at 0 -1.143 90)
 			(layer "B.Fab")
 			(uuid "6add9d0b-0943-4f4b-97bc-483e296f7441")
