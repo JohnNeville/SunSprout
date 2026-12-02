@@ -53,13 +53,25 @@ The module runs from the always-on 3V3_SYS rail. It therefore stays on while the
 | `C2` | 1 µF | Filter capacitor on the `EN` pin. |
 | `SW2` | — | Boot-mode button. Pulls GPIO28 low. |
 | `R2` | 10 kΩ | Pull-up on GPIO28 to the 3.3 V rail. |
-| `C21` | 1 µF | Filter capacitor on GPIO28. |
+| `C21` | 100 nF | Debounce capacitor on GPIO28. Kept small on purpose; see below. |
 
 The `EN` filter uses 10 kΩ with 1 µF. These are the values that the module manufacturer
 specifies in its hardware design guidelines. An earlier revision used 100 nF here. The change to
 1 µF matched the specified time constant.
 
 Hold GPIO28 low during a reset to enter download mode.
+
+### Why C21 is smaller than C2
+
+At a cold power-up, EN and GPIO28 both charge from 3V3_SYS through 10 kΩ. The chip samples
+GPIO28 when EN passes 0.75 × VDD, and the pin must already read high then. With 1 µF on both
+pins, GPIO28 led EN by about 2.5 ms, and only because of the internal 45 kΩ pull-up. A 10 %
+capacitor mismatch, or cold X5R, could remove that lead and make the chip boot into download
+mode. With 100 nF on GPIO28 (time constant about 1 ms) it is high about 12 ms before EN
+releases, whatever the tolerances. Espressif's design guidelines for the ESP32-C5 warn against a
+large capacitor on GPIO28 for the same reason. `C2` stays at 1 µF, which is the value the
+guidelines recommend on `EN`. A 1 ms time constant still debounces SW2, which only matters at
+reset.
 
 ## Assigned pins
 
