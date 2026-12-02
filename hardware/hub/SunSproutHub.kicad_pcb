@@ -48202,7 +48202,7 @@
 			(justify right mirror)
 		)
 	)
-	(gr_text "GPIO7*"
+	(gr_text "GPIO7"
 		(at 29.93 48.232 0)
 		(layer "B.SilkS")
 		(uuid "7f636c6d-efda-411c-b16b-8021550f51ef")
