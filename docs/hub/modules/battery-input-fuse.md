@@ -47,11 +47,19 @@ For these reasons the battery pack must have its own protection board. See
 
 ## Battery pack protection
 
-The pack must have a protection board (PCM/BMS). The board must trip on a short circuit at
-about 3 A or less. Use one of these:
+The pack must have a protection board (PCM/BMS) rated for 3 A to 5 A continuous current.
 
-- **A protected pack** with a short-circuit trip of about 3 A or less. Most protected 18650
-  packs trip at 5 A to 10 A. Read the datasheet before you buy.
+The trip level must not be low. The hub draws about 2.4 A from a 3.0 V battery for up to 7.5 ms
+when the user rail is shorted, until `U5` latches off (see
+[the TPS2553 note](tps2553-load-switch.md)), and charging can be set up to 2 A. A pack that trips
+at 2 A or below within a few milliseconds would cut the battery and reset the hub before `U5`
+acts, or trip during charging. A typical protection board rated for 3 A to 5 A trips on
+over-current at about 3.5 A to 7 A after about 10 ms, and on a short circuit at about 10 A to
+20 A within a few hundred microseconds. That still clears a dead short on the battery lead far
+faster than `F1` can, and it stays out of the way of the user-rail fault. Use one of these:
+
+- **A protected pack** rated for 3 A to 5 A continuous current. Check the datasheet for the
+  over-current and short-circuit trip values.
 - **An inline protection board** between a raw cell and `J4`. For a single LiFePO4 cell, the
   BatterySpace PCB-LFP2.5AS1 (product 6086, about 3 USD) is one example. Its datasheet gives:
 
@@ -71,8 +79,10 @@ Notes on the inline board:
 - **It is a bare disc.** The supplier does not document the pads. Solder it between the
   cell negative terminal and the pack negative lead (`B-` to `P-`). Confirm the pad
   names with a meter before you connect a cell.
-- **Its trip current is above the board rating.** The over-current detection ranges up to 3.5 A.
-  `F1` stays in series to limit a sustained fault.
+- **Its margin is small.** It is rated 2.5 A continuous, with over-current detection from
+  2.5 A to 3.5 A after 7.2 ms to 11 ms. A 2.4 A user-rail fault lasting 7.5 ms is close to
+  that, so a board rated 3 A or more is a safer choice. `F1` stays in series to limit a
+  sustained fault.
 - **The over-discharge cut-off is low for LiFePO4.** The board cuts off at 2.0 V. Set the
   firmware to shut the hub down before that voltage.
 - **The supplier warns** that it is for people with experience of lithium packs.

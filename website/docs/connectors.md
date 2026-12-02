@@ -19,7 +19,7 @@ not intermate.
 |---|---|---|---|
 | USB-C port | USB-C receptacle | Power input, firmware flashing and log output | Any standard USB-C cable |
 | Solar input (`SOLAR`) | 2.54mm screw terminal | DC / small solar panel input. Pin 1 is `+` (marked on the silkscreen), pin 2 is ground | Bare-wire or ferrule termination |
-| Battery (`BATT +` / `BATT −`) | JST PH, 2-pin | Single-cell battery input. Pin 1 is `BATT+`, pin 2 is `BATT−` | Single-cell Li-ion/Li-Po/LiFePO4 pack with a JST-PH cable. **The pack must have its own protection board (PCM/BMS) that trips on a short circuit at about 3 A or less. The hub has only a slow 2 A resettable fuse (`F1`), so bare cells are not supported.** See [Battery pack protection](#battery-pack-protection) Check polarity against the silkscreen before connecting |
+| Battery (`BATT +` / `BATT −`) | JST PH, 2-pin | Single-cell battery input. Pin 1 is `BATT+`, pin 2 is `BATT−` | Single-cell Li-ion/Li-Po/LiFePO4 pack with a JST-PH cable. **The pack must have its own protection board (PCM/BMS), rated for 3 A to 5 A continuous current. The hub has only a slow 2 A resettable fuse (`F1`), so bare cells are not supported.** See [Battery pack protection](#battery-pack-protection) Check polarity against the silkscreen before connecting |
 | STEMMA QT port (`Qwiic Sys`) | JST SH, 4-pin | Internal I2C bus (3.3 V from the always-on rail), for sensors that should share the always-on power-management bus | Any STEMMA QT / Qwiic cable |
 | STEMMA QT port (`Qwiic User`) | JST SH, 4-pin | User I2C bus (3.3 V from the switched rail), for sensors on the switched bus that also feeds the differential buffer | Any STEMMA QT / Qwiic cable |
 | Two 8P8C jacks (`J201`, `J202`) | 8P8C (RJ45-style) | Differential I2C, to a [SparkFun QwiicBus EndPoint](https://www.sparkfun.com/products/16988) for remote sensors | Standard Ethernet patch cable |
@@ -90,15 +90,19 @@ at reset. The thermistor connectors are described below.
 
 ## Battery pack protection
 
-The battery pack needs its own protection board (PCM/BMS) that trips on a short circuit at about
-3 A or less. **Bare cells are not supported.** The hub has only a slow 2 A resettable fuse (`F1`)
+The battery pack needs its own protection board (PCM/BMS), rated for 3 A to 5 A continuous
+current. **Bare cells are not supported.** The hub has only a slow 2 A resettable fuse (`F1`)
 in series with the battery connector. It does not stop a short circuit from a bare cell.
 
-- **Protected pack:** check the datasheet for the short-circuit trip. Many protected 18650 packs
-  trip at 5 A to 10 A, which is too high.
-- **Inline board for one LiFePO4 cell:** the BatterySpace PCB-LFP2.5AS1 (product 6086) trips at
-  2.5 A to 3.5 A and cuts off at 3.90 V and 2.0 V. It is a bare disc with undocumented pads, so
-  check the pad names with a meter. No one has tested it with the hub.
+- **Protected pack:** choose one rated for 3 A to 5 A continuous current. Its over-current trip
+  should be above about 3 A, and its short-circuit trip should clear a dead short in well under a
+  millisecond. A pack that trips at 2 A or below can cut the battery during a 2 A charge or a
+  user-rail fault, and reset the hub.
+- **Inline board for one LiFePO4 cell:** the BatterySpace PCB-LFP2.5AS1 (product 6086) is rated
+  2.5 A continuous, with over-current detection at 2.5 A to 3.5 A and cut-off at 3.90 V and 2.0 V.
+  That leaves little margin over the hub's peak draw, so a board rated 3 A or more is better. It
+  is a bare disc with undocumented pads, so check the pad names with a meter. No one has tested
+  it with the hub.
 
 The details and the reasons are in the
 [battery input fuse design note](https://github.com/JohnNeville/SunSprout/blob/main/docs/hub/modules/battery-input-fuse.md).
