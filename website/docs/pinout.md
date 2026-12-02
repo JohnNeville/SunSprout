@@ -92,7 +92,7 @@ which aren't fitted at the factory — solder a 2.54mm header strip to use them.
 
 Note the strapping-pin caveats on GPIO7, GPIO25, GPIO26, and GPIO27 above: the
 MCU samples these at reset to select a boot mode, so check what each strap does before loading
-one down at boot. GPIO7, GPIO25, GPIO26, and GPIO27 are marked `*` on the board silkscreen. **USB flashing:** with SW2 (BOOT) held at reset, GPIO26 and GPIO27 both low selects a UART/SDIO download mode that turns USB Serial/JTAG off, and GPIO27 low also silences the ROM boot log, so do not let a peripheral hold either pin low at reset. (GPIO28 is dedicated to the SW2 download boot button with an internal and external pull-up).
+one down at boot. GPIO7, GPIO25, GPIO26, and GPIO27 are marked `*` on the board silkscreen and in the interactive pinout, where GPIO26 and GPIO27 carry a "USB-flash strap" badge. **USB flashing:** with SW2 (BOOT) held at reset, GPIO26 and GPIO27 both low selects a UART/SDIO download mode that turns USB Serial/JTAG off, and GPIO27 low also silences the ROM boot log, so do not let a peripheral hold either pin low at reset. (GPIO28 is dedicated to the SW2 download boot button with an internal and external pull-up).
 
 ## Special-function pins
 
