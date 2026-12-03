@@ -26,6 +26,7 @@ not intermate.
 | `VCC_2` injection header (`VCC_2 INJ`, `J2`; not fitted) | 2.54mm header, 3-pin | Optional external supply for the `VCC_2` rail on the 8P8C jacks (pin 2 `VCC_2`, pin 3 its return), plus an always-on `3V3_SYS` pin (pin 1) for powering other hardware. See [Notes](./notes.md#vcc_2-is-a-separate-cuttable-power-rail-on-the-8p8c-jacks) | Standard 2.54mm header strip, hand-soldered |
 | Charger thermistor (`CHGR_TS`) | JST PA, 2-pin (`S02B-PASK-2`) | Charger thermistor input (pin 1 ground, pin 2 the charger's `TS` sense node) | Semitec 103AT-11 NTC thermistor (10kΩ @ 25°C), mounted on the battery pack. See [below](#terminating-your-own-thermistor-probe) |
 | Fuel-gauge thermistor (`FG_TS`) | JST PA, 2-pin (`S02B-PASK-2`) | Fuel-gauge thermistor input (pin 1 the gauge's 2.5 V bias output, pin 2 its `TS` sense node) | A **second, separate** Semitec 103AT-11 NTC thermistor (10kΩ @ 25°C), also mounted on the pack |
+| Antenna (on the `ESP32-C5-WROOM-1U` module) | U.FL (IPEX MHF1) | Wi-Fi antenna. The module has no antenna of its own. See [Antenna](#antenna) | Dual-band 2.4 GHz and 5 GHz Wi-Fi antenna with a U.FL lead |
 | Expansion headers (`J7`, `J8`; not fitted) | 2.54mm header | Spare/expansion GPIO breakout, plus the debug UART | Standard 2.54mm header strip, hand-soldered |
 
 To see where each connector sits on the board, open the [interactive BOM](pathname:///ibom/).
@@ -114,6 +115,19 @@ pigtail instead.
 **A 3D-printer hotend thermistor will not work here**, despite the familiar-looking connector.
 Those are 100 kΩ, B ≈ 3950 parts; the charger's thermistor divider is sized for 10 kΩ. Borrow the
 connector ecosystem, not the part.
+
+## Antenna
+
+The `ESP32-C5-WROOM-1U` module has a U.FL (IPEX MHF1) socket and no antenna on the module, so Wi-Fi needs an external antenna.
+
+- **Use a dual-band antenna rated for both 2.4 GHz and 5 GHz Wi-Fi**, 50 Ω. The ESP32-C5 uses both bands, and an antenna made only for 2.4 GHz works poorly on 5 GHz.
+- **Connect the antenna before powering the board.** Without one, Wi-Fi will not connect reliably.
+- **For an enclosure**, use a U.FL to RP-SMA bulkhead lead and mount the antenna outside the box. Metal boxes block the signal. Many Wi-Fi antennas are RP-SMA (reverse-polarity SMA) rather than plain SMA, so check that the lead and the antenna match.
+- **U.FL connectors are made for only a few dozen connect cycles.** Connect the lead once and strain-relieve it rather than swapping antennas often.
+
+The `ESP32-C5-WROOM-1U` module carries its own radio certifications; see [Espressif's certificates page](https://www.espressif.com/en/support/documents/certificates) for the module. The assembled hub has not been tested or certified.
+
+The antenna and leads used in the author's own roof-deck installation will be listed here once that installation is finished.
 
 ## Why two STEMMA QT ports
 
