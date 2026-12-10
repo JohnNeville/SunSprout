@@ -60,7 +60,7 @@ Set these on JLCPCB's PCB options page after uploading the gerber zip.
 | Surface finish | **ENIG** | The board file specifies it. It suits the fine-pitch ICs and the module's ground pad. |
 | Via covering | **Epoxy filled and capped** | The board has vias in pads. They are through vias; there are no blind, buried or micro vias. This is why the hub is a six-layer order. |
 | Board size | 56 × 85 mm | Check this against the size JLCPCB reads from the zip. |
-| Panel | **Single boards**, not a panel of your own | The USB-C receptacle and the two 8P8C jacks sit on the board edge on purpose (the USB-C shell overhangs it slightly). If JLCPCB asks to add process edges for assembly, accept them. |
+| Panel | **Single boards** | The USB-C receptacle and the 8P8C jacks sit on the board edge on purpose. |
 
 Leave impedance control off. Select the stackup by name; the calculator also lists lettered
 variants of it, which are not the one to order.
@@ -94,32 +94,6 @@ Not every part is assembled:
 - The **`GRN INJ` header** is also left unfitted.
 - Every other connector (USB-C, solar terminal, battery, thermistors, STEMMA QT ports and the
   8P8C jacks) is part of the placement file. Check each one in the 3D view.
-
-### What drives the assembly cost
-
-- **Extended parts.** JLCPCB charges a setup fee for each distinct part that is not in its Basic
-  (or Preferred) library. About 19 of the 48 part lines are Extended, mostly the ICs, the module,
-  the inductors and the connectors. The quote lists the fee.
-- **Through-hole parts.** The 8P8C jacks, the battery and thermistor connectors, the solar screw
-  terminal and the USB-C shell pins are through-hole. JLCPCB solders these as a separate,
-  separately priced step, and it can rule out its cheapest assembly tier.
-- **Fine-pitch leadless ICs.** The charger and the buck-boost regulator are leadless packages
-  that cannot be reworked by hand. Let the assembler fit them.
-
-### If a part is out of stock
-
-Stock at JLCPCB changes daily; check it on the part-matching screen on the day you order. At the
-last check (late November 2026) the differential I2C buffer (`PCA9615`, `U201`) and the two
-STEMMA QT sockets (`J6`, `J203`) were out of stock, and the 8P8C jacks (`J201`, `J202`) were low.
-For a part that is short:
-
-- Let JLCPCB source it (its global sourcing or parts pre-order service; it adds cost and days),
-  or send them the part yourself.
-- Or leave it unfitted and solder it yourself after the boards arrive. The 8P8C jacks are
-  through-hole and easy. The `PCA9615` is a 0.5 mm pitch TSSOP-10 and the STEMMA QT sockets are
-  1 mm pitch: both are doable with a fine iron and flux.
-- Do not swap in a different part without checking its footprint and pinout against the
-  board.
 
 The BOM is tuned for small runs, with few distinct part numbers; see
 [Design files](../design-files.md#a-note-on-the-bom).
