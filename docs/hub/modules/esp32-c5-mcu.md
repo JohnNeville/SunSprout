@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Reference | `U1` |
-| Part | Espressif ESP32-C5-WROOM-1U-N8R8-V1.2 |
+| Part | Espressif ESP32-C5-WROOM-1U-N16R8-V1.2 |
 | Schematic sheet | Main sheet |
 
 ## Function
@@ -22,7 +22,7 @@ pins. Those pins were not load-bearing for this design.
 Three properties decided the change:
 
 - **Dual-band Wi-Fi 6 and CAN FD.** These extend what the board can do in the field.
-- **PSRAM headroom.** The `N8R8` variant has 8 MB of flash and 8 MB of PSRAM.
+- **PSRAM headroom.** The `N16R8` variant has 16 MB of flash and 8 MB of PSRAM.
 - **An exposed U.FL antenna connector.** This was the deciding factor.
 
 ### Why the -1U variant

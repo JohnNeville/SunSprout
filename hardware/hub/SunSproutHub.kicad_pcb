@@ -31116,7 +31116,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C54951858"
+		(property "LCSC Part" "C54951857"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31181,7 +31181,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESP32-C5-WROOM-1U-N8R8-V1.2"
+		(property "MPN" "ESP32-C5-WROOM-1U-N16R8-V1.2"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
