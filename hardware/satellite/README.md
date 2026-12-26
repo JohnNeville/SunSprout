@@ -7,7 +7,7 @@ from a [SunSproutHub](../hub/), converts the differential pair back to standard 
 reads four capacitive soil-moisture probes plus one 1-Wire soil-temperature probe. For the
 design reasoning behind each part, see [docs/satellite/modules/](../../docs/satellite/modules/).
 
-**Status: Complete 4-layer PCB layout.** The project schematic and PCB layout are fully completed, featuring a 4-layer stackup (JLC04161H-7628), controlled-impedance differential I2C routing, dedicated inner reference planes (`In1.Cu` and `In2.Cu`), ESD protection, cable power decoupling, and complete DFM rule verification with 0 DRC violations.
+**Status: Complete 4-layer PCB layout.** The project schematic and PCB layout are fully completed, featuring a 4-layer stackup (JLC04161H-7628), differential I2C routing (calculated at about 110 Ω on this stackup, against a 100 Ω cable), dedicated inner reference planes (`In1.Cu` and `In2.Cu`), ESD protection, cable power decoupling, and complete DFM rule verification with 0 DRC violations.
 
 ## Layout & Architecture
 

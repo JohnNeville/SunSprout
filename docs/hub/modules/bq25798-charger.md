@@ -52,7 +52,7 @@ The clamp diodes did nothing, so the design removed them.
 
 `Q3` is the ship FET. It sits in series in the battery path, between the reverse-polarity FET
 `Q1` and the charger `BAT` pins. The charger opens `Q3` to disconnect the pack from the board.
-The battery path is therefore `VBAT_RAW` → `Q1` → `VBAT_PROTECTED` → `Q3` → `VBAT`.
+The battery path is therefore `VBAT_CONN` → `F1` → `VBAT_RAW` → `Q1` → `VBAT_PROTECTED` → `Q3` → `VBAT`.
 
 The `SDRV` pin is a gate-driver output. An internal charge pump drives the gate to about 5 V
 above the battery voltage. The absolute maximum voltage from `SDRV` to `BAT` is 6 V. The AO3400A
@@ -67,9 +67,10 @@ to the bill of materials.
 
 ### Why the design added a ship FET
 
-An earlier revision had no ship FET. It fitted `C319`, a 1 nF capacitor, from `SDRV` to ground.
-That is the no-ship-FET variant in the datasheet. Ship mode, shutdown mode and the system power
-reset were all unavailable in that revision. The design deleted `C319` and fitted `Q3`. See
+An earlier revision had no ship FET. It fitted a 1 nF capacitor from `SDRV` to ground. That is
+the no-ship-FET variant in the datasheet. Ship mode, shutdown mode and the system power reset were
+all unavailable in that revision. The design removed that capacitor and fitted `Q3`. The reference
+`C319` now belongs to a `BAT` capacitor. See
 [Ship mode, shutdown mode and the system power reset](#ship-mode-shutdown-mode-and-the-system-power-reset).
 
 ## Configuration resistors
@@ -190,7 +191,7 @@ of the datasheet. Each capacitor carries its own placement note in the schematic
 | `SYS` | `C313` | 100 nF | Highest placement priority. `C308` pairs in parallel with it. |
 | `VBUS` | `C301`, `C302` | 10 µF each | Bulk capacitors. The datasheet allows them further from the pin. |
 | `VBUS` | `C303` | 100 nF | Must sit close to the pin. |
-| `BAT` | `C314`, `C315` | 10 µF each | Both sit close to the `BAT` and ground pins. |
+| `BAT` | `C314`, `C315`, `C319` | 10 µF each | `C314` and `C315` sit close to the `BAT` and ground pins. The datasheet asks for two, so `C319` is extra and harmless. |
 | `REGN` | `C316` | 4.7 µF | Decouples the internal LDO. `REGN` drives the gate drivers and biases the `ILIM_HIZ`, `TS` and `STAT` pins. |
 | `BTST1` | `C317` | 47 nF | Bootstrap capacitor for the buck-side high-side FET driver. |
 | `BTST2` | `C318` | 47 nF | Bootstrap capacitor for the boost-side high-side FET driver. |
@@ -239,6 +240,13 @@ writes these values while an adapter supplies the board, the charger ignores the
 Three events end ship mode: firmware writes `SDRV_CTRL[1:0]` back to `00`, the user plugs in an
 adapter, or the `QON` pin goes low for the exit time. The charger then turns `Q3` on and resets
 `SDRV_CTRL[1:0]` to `00`.
+
+### Shutdown or ship mode
+
+Shutdown stops the I2C interface, and only an adapter wakes the charger from it. Ship mode keeps
+the interface alive and also wakes on the `QON` button, `SW3`. Shutdown draws less current, but it
+gives up the button wake. Choose shutdown only when an adapter will be available to wake the board.
+The firmware offers both and changes neither by default.
 
 ### The system power reset
 
@@ -299,25 +307,18 @@ constant of about 20 ms.
 The charger reads the USB D+ and D- lines for BC1.2 charger detection. The MCU also uses these
 lines for its native USB port.
 
-`R9` (D+) and `R11` (D-) are **unpopulated**. They are empty 0603 pads that would connect the
-shared data lines to the charger pins. With nothing fitted, the charger is disconnected from the
-USB bus and cannot load or disturb USB enumeration, which matters when flashing over the native
-USB port.
+The charger's `D+` and `D-` pins (pins 6 and 7) are not connected: they float, and the board has no
+pads or resistors for them. The charger is cut off from the USB bus, so it cannot load or disturb
+USB enumeration, which matters when flashing over the native USB port.
 
 The charger therefore sees no BC1.2 signalling from the host, and its D+/D- detection cannot
 identify the adapter. The input current limit does not rely on it: the hardware clamp set by
-`R302`/`R303` on `ILIM_HIZ` still caps the input at roughly 2 A. The datasheet does not say whether
-unused D+/D- pins should float or be grounded. They are analog I/O pins, so a floating input can
-read as anything. Ground them with `JUMP_CHGR_GND2` if you want a defined state.
+`R302`/`R303` on `ILIM_HIZ` still caps the input at roughly 2 A.
 
-`JUMP_CHGR_GND2` is a 3-pad solder jumper, open by default. It ties both charger data pins to
-ground. Only close it while `R9` and `R11` are unpopulated. If either one is fitted, closing the
-jumper shorts that USB data line to ground.
-
-The first prototype (commit `1645733`) fitted 0 Ω links in these positions. They caused USB enumeration failures (`error -71` disconnect loops) when flashing over the native USB port, and removing them fixed it. Testing 10 kΩ in these positions is tracked in `hardware/hub/TODO.md`.
-
-To restore charger detection, fit a resistor on each pad. Use 10 kΩ if you want the charger
-isolated from the signal path, and leave `JUMP_CHGR_GND2` open.
+The first prototype (commit `1645733`) fitted 0 Ω links between the data lines and the charger.
+They caused USB enumeration failures (`error -71` disconnect loops) when flashing over the native
+USB port, and removing them fixed it. Testing showed that charger detection from the host does not
+work on this design, and the design does not need it, so revision 2.0 removes the connection.
 
 ## Charge enable
 
@@ -331,6 +332,14 @@ charger sinks the current through the `STAT` pin.
 
 ## Interrupt
 
-The `INT` pin drives the `CHG_INT` net. `R24` is a 10 kΩ pull-up. The net connects to GPIO8 on
-the MCU. The pulse is short. Firmware can also read the fault registers over I2C if it misses
-the pulse.
+The `INT` pin drives the `CHG_INT` net, which ends at the test point `TP21` on the back of the
+board. It is not connected to the MCU, and it has no pull-up. GPIO8, which carried it before, now
+carries the user-rail fault signal (see [tps2553-load-switch.md](tps2553-load-switch.md)).
+
+The firmware reads the charger fault registers over I2C. `INT` is a 256 µs active-low pulse, so
+polling is the reliable method anyway.
+
+To use the interrupt, solder a wire from `TP21` to a free GPIO (`GPIO0` and `GPIO1` on `J7`, or
+`GPIO5` and `GPIO24` on `J8`) and enable that pin's internal pull-up in firmware. An external
+pull-up is not fitted, so nothing drains current through the line during deep sleep. `GPIO0` to
+`GPIO8` can also wake the board from deep sleep.

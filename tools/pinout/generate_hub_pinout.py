@@ -29,7 +29,7 @@ J7_PINS = [
     {"pin": 2, "board_y": 15.61, "tags": [("GND", "gnd")]},
     {"pin": 3, "board_y": 18.15, "tags": [("GPIO0", "lp-gpio"), ("LP_GPIO0 / Wake", "lp-gpio")]},
     {"pin": 4, "board_y": 20.69, "tags": [("GPIO1", "gpio"), ("Free IO", "gpio")]},
-    {"pin": 5, "board_y": 23.23, "tags": [("GPIO7", "gpio"), ("Free IO", "gpio"), ("SDIO Strap", "strap")]},
+    {"pin": 5, "board_y": 23.23, "tags": [("GPIO7*", "gpio"), ("Free IO", "gpio"), ("JTAG Strap", "strap")], "note": "GPIO7 is a strapping pin (JTAG source select, only matters if the JTAG-select eFuse is burned)"},
     {"pin": 6, "board_y": 25.77, "tags": [("GPIO9", "i2c-user"), ("SDA_USER", "i2c-user")]},
     {"pin": 7, "board_y": 28.31, "tags": [("GPIO10", "i2c-user"), ("SCL_USER", "i2c-user")]},
     {"pin": 8, "board_y": 30.85, "tags": [("GND", "gnd")]},
@@ -39,12 +39,12 @@ J7_PINS = [
 J8_PINS = [
     {"pin": 1, "board_y": 13.82, "tags": [("3V3_USER", "pwr"), ("Switched 3.3V", "pwr")]},
     {"pin": 2, "board_y": 16.36, "tags": [("GND", "gnd")]},
-    {"pin": 3, "board_y": 18.90, "tags": [("GPIO26", "gpio"), ("Free IO", "gpio"), ("Boot Strap", "strap")]},
-    {"pin": 4, "board_y": 21.44, "tags": [("GPIO25", "gpio"), ("Free IO", "gpio"), ("Boot Strap", "strap")]},
+    {"pin": 3, "board_y": 18.90, "tags": [("GPIO26*", "gpio"), ("Free IO", "gpio"), ("USB-flash strap", "strap")], "note": "GPIO26 is a boot strap. With BOOT held at reset, GPIO26 and GPIO27 both low disables USB flashing"},
+    {"pin": 4, "board_y": 21.44, "tags": [("GPIO25*", "gpio"), ("Free IO", "gpio"), ("SDIO Strap", "strap")], "note": "GPIO25 is a strapping pin (SDIO edge select)"},
     {"pin": 5, "board_y": 23.98, "tags": [("GPIO11", "uart"), ("U0TXD (Console)", "uart")]},
     {"pin": 6, "board_y": 26.52, "tags": [("GPIO12", "uart"), ("U0RXD (Console)", "uart")]},
     {"pin": 7, "board_y": 29.06, "tags": [("GPIO24", "gpio"), ("Free IO", "gpio")]},
-    {"pin": 8, "board_y": 31.60, "tags": [("GPIO27", "gpio"), ("Free IO", "gpio"), ("Boot Strap", "strap")]},
+    {"pin": 8, "board_y": 31.60, "tags": [("GPIO27*", "gpio"), ("Free IO", "gpio"), ("USB-flash strap", "strap")], "note": "GPIO27 is a boot strap. With BOOT held at reset, GPIO26 and GPIO27 both low disables USB flashing, and GPIO27 low silences the ROM boot log"},
     {"pin": 9, "board_y": 34.14, "tags": [("GPIO5", "gpio"), ("Free IO", "gpio")]},
 ]
 
@@ -201,7 +201,7 @@ def generate_pinout_svg(board_image_path: str, output_svg_path: str, css_path: s
         elbow_x = BOARD_X - 35
         
         tags_csv = ",".join(t[1] for t in p["tags"])
-        primary_name = p["tags"][0][0]
+        primary_name = p.get("note", p["tags"][0][0])
         
         svg_lines.append(f'  <g class="callout-group" data-pin="J7.{p["pin"]}" data-tags="{tags_csv}" data-name="{primary_name}">')
         svg_lines.append(f'    <path d="M {pin_cx:.1f} {pin_cy:.1f} L {elbow_x} {label_y} L {end_x} {label_y}" class="leader-line"/>')
@@ -231,7 +231,7 @@ def generate_pinout_svg(board_image_path: str, output_svg_path: str, css_path: s
         elbow_x = BOARD_X + BOARD_PIX_W + 35
         
         tags_csv = ",".join(t[1] for t in p["tags"])
-        primary_name = p["tags"][0][0]
+        primary_name = p.get("note", p["tags"][0][0])
         
         svg_lines.append(f'  <g class="callout-group" data-pin="J8.{p["pin"]}" data-tags="{tags_csv}" data-name="{primary_name}">')
         svg_lines.append(f'    <path d="M {pin_cx:.1f} {pin_cy:.1f} L {elbow_x} {label_y} L {start_x} {label_y}" class="leader-line"/>')

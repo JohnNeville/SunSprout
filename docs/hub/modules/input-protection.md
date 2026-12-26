@@ -74,11 +74,11 @@ different part of the path.
 
 | Net | Position |
 |---|---|
-| `VBAT_RAW` | The battery connector `J4`. This is the drain of `Q1`. |
+| `VBAT_RAW` | The battery path after the fuse `F1`. This is the drain of `Q1`. |
 | `VBAT_PROTECTED` | The pack side. This is the source of `Q1` and the drain of the ship FET `Q3`. |
 | `VBAT` | The system side. This is the source of `Q3`. It feeds the charger `BAT` pins. |
 
-The full path is `VBAT_RAW` → `Q1` → `VBAT_PROTECTED` → `Q3` → `VBAT`.
+The full path is `VBAT_CONN` → `F1` → `VBAT_RAW` → `Q1` → `VBAT_PROTECTED` → `Q3` → `VBAT`.
 
 `Q1` blocks a reversed battery. `Q3` is the ship FET. The charger opens `Q3` in ship mode, in
 shutdown mode and during the system power reset. The two FETs have different jobs, so do not
@@ -155,6 +155,23 @@ The clamp protects the gate. Two other limits are unchanged:
 
 Under a reverse fault the gate and source both sit near ground, so neither `D2` nor `R19` carries
 current. A reversed input draws only the FET's leakage.
+
+## Solar hot-plug damper (not fitted)
+
+| Reference | Value | Part |
+|---|---|---|
+| `R25` | 2.2 Ω 1206 | CRCW12062R20FKEAHP |
+| `C31` | 4.7 µF 50 V X7R 1206 | CL31B475KBHNNNE |
+
+Connecting a live source can ring the `VDC` net above the 30 V rating of the parts on it, because
+the cable inductance drives the small capacitor `C28`. The pads for a series resistor and capacitor
+from `VDC` to ground let a builder damp that ringing. The board ships without them.
+
+A simulation with an ideal source gives a peak of about 26 V to 28 V with the damper fitted, and
+about 48 V without it. No board measurement exists. The worst resistor pulse is 100 W to 145 W.
+`R25` is a Vishay CRCW-HP part, rated about 280 W for a single 10 µs pulse. A standard 0805
+resistor has no pulse rating in its datasheet, so do not use one.
+Covering the panel while you connect it avoids the case altogether.
 
 ## Why USB-C has no reverse-polarity protection
 

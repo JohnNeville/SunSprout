@@ -97,26 +97,22 @@ that value. See [Battery charger](modules/bq25798-charger.md).
 `J302` ships with no thermistor. The `TS` divider then sits at 85.5% of `REGN`, which is above
 every JEITA cold threshold — the 0 °C threshold is 73.3% of `REGN`. The charger reads a cell
 colder than its cold cutoff and **suspends charging**. A board with no thermistor does not
-charge, whatever the firmware does.
+charge unless the firmware ignores the `TS` pin.
 
-The charger offers `TS_IGNORE`, bit 0 of `REG18`, to disable the check. **The driver does not
-expose it.** The `ts_resistor_upper`, `ts_resistor_lower`, `ts_nominal_resistance` and `ts_beta`
-options convert the `TS` reading into a reported temperature; none of them writes `REG18`.
+The charger offers `TS_IGNORE`, bit 0 of `REG18`, to disable the check. The driver exposes it
+as the `ts_ignore` option. In the setup firmware, the **TS Enable** setting controls it: **Gauge
+Only** and **None** set the bit.
 
-Two consequences while that remains true:
+With the bit set, a board with no charger thermistor charges, and the charger no longer qualifies
+charging against the battery temperature. The firmware does not replace that protection. Either
+fit the thermistor, or ignore it only where the cell always stays inside its charging temperature
+range, such as an indoor greenhouse.
 
-- The board needs a thermistor on `J302` before it will charge. Fit a Semitec 103AT-11 — a
-  103AT-type 10 kΩ NTC, which is the part the charger datasheet recommends, in the variant
-  that ships on 600 mm of insulated lead you can crimp.
-- The **Battery Temperature** sensor reads implausibly cold on a board with `J302` open,
-  because the driver is solving for a thermistor that is not there. Treat a wildly cold
-  reading as "no thermistor fitted", not as a real measurement.
-
-Adding a `ts_ignore` option to the driver would let a thermistor-less board charge, at the cost
-of giving up temperature qualification entirely. That is the honest way to run without a
-thermistor: `TS_STAT` reports `000` and the configuration says plainly that the check is off.
-Because this board disables the charger watchdog, the bit would persist once written — only a
-register reset clears it.
+While `J302` is open, the **Battery Temperature** sensor reads implausibly cold, because the driver
+solves for a thermistor that is not there. Treat a wildly cold reading as "no thermistor fitted",
+not as a real measurement. To charge a board that has no thermistor ignored, fit a Semitec
+103AT-11 on `J302`. It is a 103AT-type 10 kΩ NTC, which is the part the charger datasheet
+recommends, in the variant that ships on 600 mm of insulated lead you can crimp.
 
 A fixed resistor in place of the thermistor was considered and rejected. It would make the
 charger read a constant 25 °C and publish that as a measurement.

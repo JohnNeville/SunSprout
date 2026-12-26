@@ -23,6 +23,11 @@ build the tested prototype with its known issues, or the current design with its
   protection off). Otherwise the charger won't charge.
 - **Set the charge current in the firmware to suit your pack, and never above 2000 mA.** The
   hardware input-current limit only restricts it loosely, so the firmware ceiling is what holds it.
+- **Use a protected pack.** The battery input has only a slow 2 A resettable fuse (`F1`). The pack needs
+  its own protection board (PCM/BMS) rated for 3 A to 5 A continuous current. Bare cells are
+  not supported. The
+  charger's battery over-current backstop trips at about 9.3 A and is off by default, so it is not
+  a substitute.
 - **Check polarity.** The reverse-polarity protection was changed after the prototype and the
   new design is untested on hardware.
 
@@ -99,7 +104,7 @@ EndPoint. See [Notes](./notes.md) for how the buses differ.
 
 | Source | Connector | Notes |
 |---|---|---|
-| USB-C | USB-C receptacle | 5V only, no USB-PD. The charger's USB source detection is disconnected by default (its two connecting resistors are left unpopulated), so the input limit comes from the hardware clamp; see [Notes](notes.md#the-charger-is-disconnected-from-the-usb-data-lines-by-default). |
+| USB-C | USB-C receptacle | 5V only, no USB-PD. The charger's USB data pins are not connected, so the input limit comes from the hardware clamp; see [Notes](notes.md#the-charger-is-not-connected-to-the-usb-data-lines). |
 | DC / small solar panel | Screw terminal marked `SOLAR` | Can be connected at the same time as USB-C. |
 | Battery | JST PH 2-pin connector marked `BATT +` / `BATT −` | Single cell. Check pack polarity against the silkscreen before connecting. |
 
