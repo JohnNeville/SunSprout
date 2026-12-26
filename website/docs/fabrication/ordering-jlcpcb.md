@@ -91,7 +91,7 @@ carefully, since a rotated part cannot be reworked after you pay:
   board. Pay particular attention to the charger, the fuel gauge, the buck-boost regulator,
   the load switch and the differential I2C buffer.
 - **Diode and LED polarity.** The cathode bar or marking should match the silkscreen.
-- **The ESP32-C5 module.** It is the `ESP32-C5-WROOM-1U-N8R8`, the version with a U.FL
+- **The ESP32-C5 module.** It is the `ESP32-C5-WROOM-1U-N16R8`, the version with a U.FL
   antenna connector. Check that it is centred on its pads and rotated as in the interactive
   BOM, with the U.FL connector on the side shown there.
 - **The USB-C receptacle and the connectors.** Each should sit at the board edge in the

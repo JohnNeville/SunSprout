@@ -21974,7 +21974,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/6c6fce4367275d84ec6a99bf09f1250f.pdf?productCode=C265016"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C173752.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -21998,7 +21998,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C265016"
+		(property "LCSC Part" "C173752"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22062,7 +22062,7 @@
 				)
 			)
 		)
-		(property "MPN" "S2B-PH-K(LF)(SN)"
+		(property "MPN" "S2B-PH-K-S(LF)(SN)"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31116,7 +31116,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C54951858"
+		(property "LCSC Part" "C54951857"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31181,7 +31181,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESP32-C5-WROOM-1U-N8R8-V1.2"
+		(property "MPN" "ESP32-C5-WROOM-1U-N16R8-V1.2"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -101,8 +101,8 @@ reset, boot select (SW2), debug UART and native USB respectively — and aren't 
 reassignment. (GPIO0 is in the low-power domain `LP_GPIO0` and is broken out on header J7 pin 3).
 
 **GPIO15 is a module-level reservation, not a board one.** This design uses the
-`ESP32-C5-WROOM-1U-N8R8` variant, where the `R8` denotes 8 MB of PSRAM packaged inside the
-module alongside the 8 MB of flash. That PSRAM's chip-select is wired to GPIO15 *within the
+`ESP32-C5-WROOM-1U-N16R8` variant, where the `R8` denotes 8 MB of PSRAM packaged inside the
+module alongside the 16 MB of flash. That PSRAM's chip-select is wired to GPIO15 *within the
 module*, so the pin never reaches the module's edge as a usable IO no matter what the host
 board does. This board leaves it unconnected, and the firmware doesn't enable the PSRAM either
 — so it is neither routed nor in use here. A module variant without in-package PSRAM would free
